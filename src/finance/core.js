@@ -180,13 +180,13 @@
   function widgetLayout(settings,simple,screen,context={}){
     const mode=simple?'simple':'pro',home=screen==='home';
     const debts=Array.isArray(settings.proDebts)?settings.proDebts:[],lines=Array.isArray(settings.proCreditLines)?settings.proCreditLines:[];
-    const defs=home?(simple?['month','payments','recent','assistant','categories','daily','trend','budget']:['assistant','daily','month','trend','payments','categories','budget','recent']):(simple?['calendar','payments','fact','forecast','daily','simulator','credit','debts','lines','loan']:['credit','calendar','fact','forecast','payments','daily','simulator','debts','loan','lines']);
+    const defs=home?(simple?['month','payments','recent','assistant','categories','daily','trend','budget']:['assistant','daily','month','trend','payments','categories','budget','recent']):(simple?['calendar','payments','goals','recurring','fact','forecast','daily','simulator','credit','debts','lines','loan']:['credit','calendar','goals','recurring','fact','forecast','payments','daily','simulator','debts','loan','lines']);
     const saved=(home?settings.proWidgetOrder:settings.proPlanWidgetOrder)?.[mode];
     const order=[...new Set([...(Array.isArray(saved)?saved.filter(k=>defs.includes(k)):[]),...defs])];
     const prefs=settings.proWidgetVisibility?.[mode]?.[screen]||{};
     const legacy={categories:'category',recent:'recent',budget:'budget',assistant:'assistant'};
     return order.map(key=>{
-      let auto=home?(!simple||!['daily','trend','categories','budget'].includes(key)):(!simple||['calendar','payments'].includes(key));
+      let auto=home?(!simple||!['daily','trend','categories','budget'].includes(key)):(!simple||['calendar','payments','goals'].includes(key));
       if(home&&legacy[key]&&settings.proWidgets?.[legacy[key]]&&!Object.prototype.hasOwnProperty.call(prefs,key))auto=false;
       if(!home&&['credit','debts','lines','loan'].includes(key)){
         auto=!simple&&(key==='credit'?debts.length+lines.length>0:key==='lines'?lines.length>0:debts.some(d=>Number(d.balance)>0));
@@ -196,5 +196,41 @@
       return {key,choice,auto,available,visible:available&&(choice==='on'||(choice==='auto'&&auto))};
     });
   }
-  return Object.freeze({monthSummary,calculateLoan,walletFlow,accountDelta,validateBackup,dashboardOverview,normalizeWidgetOrder,historyView,financeInsights,loanSchedule,forecastCalendar,creditOverview,comparePeriods,storageKey,demoDatabase,widgetLayout});
+  function savingsGoal(account,balance,txs,today){
+    const target=Number(account.goal)||0,remaining=Math.max(0,target-balance),done=target>0&&remaining===0,progress=target>0?Math.min(100,Math.max(0,balance/target*100)):0;
+    const now=new Date(today+'T00:00:00Z'),start=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth()-3,1)).toISOString().slice(0,10),end=today.slice(0,7)+'-01';
+    const monthlyRate=accountDelta(account.id,txs.filter(t=>t.date>=start&&t.date<end))/3;
+    const months=done?0:monthlyRate>0?Math.ceil(remaining/monthlyRate):null;
+    const due=typeof account.goalDue==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(account.goalDue)&&Number.isFinite(Date.parse(account.goalDue))&&new Date(account.goalDue+'T00:00:00Z').toISOString().slice(0,10)===account.goalDue?account.goalDue:null;
+    const overdue=!done&&!!due&&due<today;
+    let requiredMonthly=done?0:null;
+    if(due&&!done&&!overdue){
+      const d=new Date(due+'T00:00:00Z'),n=Math.max(1,(d.getUTCFullYear()-now.getUTCFullYear())*12+d.getUTCMonth()-now.getUTCMonth()+(d.getUTCDate()>now.getUTCDate()?1:0));
+      requiredMonthly=Math.ceil(remaining/n*100)/100;
+    }
+    return {target,balance,remaining,progress,done,monthlyRate,months,due,overdue,requiredMonthly};
+  }
+  function recurringExpenses(txs,today){
+    const index=d=>Number(d.slice(0,4))*12+Number(d.slice(5,7))-1,current=index(today),groups=new Map();
+    for(const t of txs){
+      if(t.type!=='exp'||t.date>today||index(t.date)<current-5||!(t.sum>0))continue;
+      const name=String(t.note||'').trim().replace(/\s+/g,' ');if(!name)continue;
+      const key=name.toLocaleLowerCase('ru-RU');if(!groups.has(key))groups.set(key,{name,rows:[]});groups.get(key).rows.push(t);
+    }
+    const result=[];
+    for(const {name,rows} of groups.values()){
+      const ordered=[...rows].sort((a,b)=>a.date.localeCompare(b.date)),last=ordered[ordered.length-1],lastMonth=index(last.date);
+      if(lastMonth<current-1)continue;
+      const months=new Map();for(const t of ordered){const k=index(t.date);if(!months.has(k))months.set(k,[]);months.get(k).push(t);}
+      const recent=[];for(let m=lastMonth;m>=lastMonth-2;m--){const entries=months.get(m);if(!entries||entries.length!==1)break;recent.unshift(entries[0]);}
+      if(recent.length!==3)continue;
+      const sums=recent.map(t=>t.sum),mean=sums.reduce((a,b)=>a+b,0)/3;
+      if(sums.some(v=>Math.abs(v-mean)>Math.max(1,mean*.15)))continue;
+      if(recent.slice(1).some((t,i)=>{const gap=(Date.parse(t.date)-Date.parse(recent[i].date))/86400000;return gap<24||gap>38;}))continue;
+      const monthly=Math.round(mean*100)/100;
+      result.push({name,monthly,annual:Math.round(monthly*1200)/100,last:last.date,day:Number(last.date.slice(8)),category:last.cat||'Другое',count:3});
+    }
+    return result.sort((a,b)=>b.monthly-a.monthly);
+  }
+  return Object.freeze({monthSummary,calculateLoan,walletFlow,accountDelta,validateBackup,dashboardOverview,normalizeWidgetOrder,historyView,financeInsights,loanSchedule,forecastCalendar,creditOverview,comparePeriods,storageKey,demoDatabase,widgetLayout,savingsGoal,recurringExpenses});
 });
