@@ -1,5 +1,5 @@
 // Kassa Pro: cache only this application's own resources.
-const CACHE = 'kassa-preview-v3-cache-10';
+const CACHE = 'kassa-preview-v3-cache-11';
 const ROOT = new URL('./', self.location.href);
 const HOME = new URL('index.html', ROOT).href;
 self.addEventListener('install', e => {
