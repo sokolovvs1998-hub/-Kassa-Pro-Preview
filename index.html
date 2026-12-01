@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#102436">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Касса Beta">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon.svg">
@@ -359,7 +359,30 @@ body.pro-home #monthView>#dueBox{display:none}
 body.pro-ledger #proDashboard,body.pro-ledger #monthView>#dueBox{display:none}
 body.pro-ledger #monthView>h2:not([data-sec=proHistory]),body.pro-ledger #monthView>h2:not([data-sec=proHistory])+div{display:none!important}
 body.pro-ledger #monthView>h2[data-sec=proHistory],body.pro-ledger #monthView>h2[data-sec=proHistory]+div{display:block!important}
-body.pro-tools #proDashboard{display:none}
+body.pro-tools #proDashboard,body.pro-tools #dueBox{display:none}
+body.pro-tools #monthView>h2,body.pro-tools #monthView>h2+div{display:none!important}
+body.pro-tools[data-tool="plans"] #monthView>h2[data-tool="plans"],body.pro-tools[data-tool="plans"] #monthView>h2[data-tool="plans"]+div{display:block!important}
+body.pro-tools[data-tool="tpl"] #monthView>h2[data-tool="tpl"],body.pro-tools[data-tool="tpl"] #monthView>h2[data-tool="tpl"]+div{display:block!important}
+body.pro-tools[data-tool="subs"] #monthView>h2[data-tool="subs"],body.pro-tools[data-tool="subs"] #monthView>h2[data-tool="subs"]+div{display:block!important}
+body.pro-tools[data-tool="chart"] #monthView>h2[data-tool="chart"],body.pro-tools[data-tool="chart"] #monthView>h2[data-tool="chart"]+div{display:block!important}
+body.pro-tools[data-tool="cal"] #monthView>h2[data-tool="cal"],body.pro-tools[data-tool="cal"] #monthView>h2[data-tool="cal"]+div{display:block!important}
+body.pro-tools[data-tool="six"] #monthView>h2[data-tool="six"],body.pro-tools[data-tool="six"] #monthView>h2[data-tool="six"]+div{display:block!important}
+body.pro-tools[data-tool="advice"] #monthView>h2[data-tool="advice"],body.pro-tools[data-tool="advice"] #monthView>h2[data-tool="advice"]+div{display:block!important}
+body.pro-tools[data-tool="plans"] #dueBox{display:block}
+#moreMenu[hidden],#morePanelHeader[hidden],#toolPageHeader[hidden],.more-panel[hidden]{display:none!important}
+.more-intro{padding:20px;background:var(--card);border:1px solid var(--line);border-radius:22px;margin-bottom:20px}
+.more-intro h2{font-size:23px;margin:9px 0 6px;color:var(--ink);letter-spacing:-.03em}.more-intro p{font-size:14px;color:var(--ink2);line-height:1.55}
+.more-mode{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:16px;padding:8px 12px;border-radius:12px;background:var(--sav-bg);color:var(--sav);font-size:13px;font-weight:600}.more-mode button{border:0;background:none;color:inherit;font:inherit;min-height:44px}
+.more-group{margin:0 0 20px}.more-group h3{font-size:13px;color:var(--ink2);margin:0 0 9px;padding-left:4px;font-weight:600}
+.more-list{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.more-entry{appearance:none;display:flex;align-items:center;gap:12px;text-align:left;width:100%;min-height:76px;padding:12px;background:transparent;color:var(--ink);border:0;border-bottom:1px solid var(--line);font:inherit}
+.more-entry:last-child{border-bottom:0}.more-entry:active{background:var(--sav-bg)}.more-icon{width:42px;height:42px;flex:0 0 42px;border-radius:13px;background:var(--sav-bg);color:var(--sav);display:grid;place-items:center}
+.more-icon svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8}.more-entry-text{display:grid;gap:4px;flex:1;min-width:0}.more-entry-text strong{font-size:15px;line-height:1.35;overflow-wrap:anywhere}.more-entry-text small{font-size:12px;line-height:1.45;color:var(--ink2)}.more-chevron{color:var(--ink2);font-size:23px}
+.more-page-head{margin:0 0 16px}.more-page-head button{background:var(--card);color:var(--sav);border:1px solid var(--line);border-radius:12px;padding:8px 14px;min-height:44px;font:inherit;font-weight:600}.more-page-head h2{font-size:22px;color:var(--ink);margin:14px 0}
+body[data-font="large"] .more-entry-text strong{font-size:18px}body[data-font="xl"] .more-entry-text strong{font-size:20px}body[data-font="large"] .more-entry-text small,body[data-font="xl"] .more-entry-text small{font-size:15px}
+#faqWrap .faq-search{width:100%;min-height:48px;padding:12px;border-radius:12px;background:var(--bg);color:var(--ink);border:1px solid var(--line);font:inherit;margin:8px 0 14px;box-sizing:border-box}
+#faqWrap details{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px}#faqWrap summary{font-weight:600;cursor:pointer;min-height:32px}
+#faqWrap details[hidden],#faqWrap .faq-group[hidden],#faqEmpty[hidden]{display:none!important}#faqWrap .faq-intro{color:var(--ink2);font-size:14px;line-height:1.5}#faqWrap details p{margin:8px 0;line-height:1.55;color:var(--ink2)}#faqWrap details button{min-height:44px}#faqWrap .faq-group{font-size:13px;color:var(--ink2);margin:16px 0 8px}
 body.pro-tools #monthView>h2[data-sec=proHistory],body.pro-tools #monthView>h2[data-sec=proHistory]+div{display:none!important}
 .pro-simple .pro-extra{display:none}
 /* PRO 2.3 settings and planning */
@@ -654,7 +677,21 @@ body[data-font="xl"].pro-home #proDashboard .pro-actions button:not(#proAdd){fon
 
 /* V3 ledger: account filter and summary of the selected operations */
 .v3-history-account{display:flex;align-items:center;gap:12px;margin:6px 0 10px}
-.v3-history-account label{font-size:14px;color:var(--ink2)}
+.v3-history-account label{font-size:14px;color:var(--ink2);min-width:76px}
+.v3-ledger-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.v3-ledger-actions button{white-space:normal;min-height:44px}
+#ledgerDates[hidden]{display:none!important}
+#ledgerDateError:empty{display:none}
+#ledgerMore{width:100%;margin:12px 0;min-height:44px}
+#proRecoveryCopies summary{cursor:pointer;padding:12px 0;color:var(--sav)}#proCategoryRules select{width:100%;min-height:44px;background:var(--card);color:var(--ink)}
+#storageWarning[hidden]{display:none!important}#storageWarning{position:fixed;left:12px;right:12px;bottom:calc(95px + env(safe-area-inset-bottom));z-index:90;background:var(--card);color:var(--ink);border:2px solid var(--exp);border-radius:16px;padding:12px;box-shadow:0 6px 24px #0003;display:grid;gap:8px}#storageWarning strong{color:var(--exp)}#storageWarning span{font-size:13px}#storageWarning button{min-height:44px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:6px}#storageWarning .v3-ledger-actions{margin:0;grid-template-columns:repeat(3,minmax(0,1fr))}
+#ledgerBulk[hidden]{display:none!important}#ledgerBulk summary{cursor:pointer;padding:8px 0;color:var(--sav);font-weight:600}
+.v3-category-drill{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;border:0;background:transparent;color:var(--ink);font:inherit;text-align:left;padding:10px 0;cursor:pointer;min-height:44px}
+.v3-category-drill>span{min-width:0;overflow-wrap:anywhere;flex:1}
+.v3-category-drill small{display:block;color:var(--ink2);font-size:12px;margin-top:3px}
+.v3-category-drill strong{text-align:right;max-width:48%;overflow-wrap:anywhere}
+.v3-category-drill:focus-visible{outline:2px solid var(--sav);outline-offset:3px}
+.v3-category-drill+.pro-mini{margin-bottom:5px}
 .v3-history-account select{flex:1;min-width:0;min-height:48px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:8px;font:inherit}
 .v3-history-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
 .v3-history-summary>div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;min-width:0}
@@ -715,7 +752,9 @@ body[data-font="xl"] .v3-calendar-grid{grid-template-columns:repeat(5,minmax(0,1
 #proDemoBadge{border:1px solid var(--sav);border-radius:16px;background:var(--sav-bg);color:var(--ink);font-size:11px;padding:7px;min-height:32px}
 #proDemoBadge[hidden]{display:none!important}
 .v3-compare-presets,.v3-compare-inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.v3-credit-forecast{display:flex!important;align-items:center;gap:8px;min-height:44px}.v3-credit-forecast input{width:20px!important;height:20px;min-height:0!important;flex:0 0 20px}
 .v3-compare-presets button{min-height:48px;margin:0}
+.v3-compare-presets button[aria-pressed=true]{background:var(--sav);color:var(--card);border-color:var(--sav)}
 .v3-compare-inputs label{display:flex;flex-direction:column;gap:6px;min-width:0;font-size:13px;color:var(--ink2)}
 .v3-compare-inputs input{width:100%;min-width:0;max-width:100%;min-height:48px;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;box-sizing:border-box}
 .v3-compare-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
@@ -755,7 +794,8 @@ body.pro-privacy .v3-compare-bars{visibility:hidden}
 .v3-import-learn{display:flex;align-items:center;gap:8px;margin:12px 0;font-size:13px}
 .v3-import-warning{color:var(--exp);font-size:13px;margin:8px 0}
 
-#proInvestmentV3 .pro-switch,#proDebtBlock .pro-switch{min-height:48px}
+#proCapitalHistory .pro-switch,#proInvestmentV3 .pro-switch,#proDebtBlock .pro-switch{min-height:48px}
+#proCapitalHistory details{margin:10px 0}#proCapitalHistory summary{padding:10px 0;color:var(--sav);cursor:pointer}body.pro-privacy #proCapitalHistory .pro-chart{visibility:hidden}
 #proInvestmentV3 details,#proDebtBlock details{margin:10px 0}
 #proInvestmentV3 summary,#proDebtBlock summary{padding:10px 0;color:var(--sav);font-weight:600;cursor:pointer}
 .v3-loan-payment label{display:flex;flex-direction:column;gap:6px}
@@ -774,7 +814,7 @@ body.pro-privacy .v3-compare-bars{visibility:hidden}
 
 <div id="proScroll">
 <header>
-  <div class="pro-brand"><span>КАССА <small>PRO</small></span><small id="proModeTag">PRO</small><small style="font-size:10px;font-weight:700;color:var(--sav)">BETA 3.1.0</small><button id="proDemoBadge" type="button" aria-label="Выйти из деморежима" hidden>ДЕМО · Выйти</button></div>
+  <div class="pro-brand"><span>КАССА <small>PRO</small></span><small id="proModeTag">PRO</small><small style="font-size:10px">PREVIEW</small><button id="proDemoBadge" type="button" aria-label="Выйти из деморежима" hidden>ДЕМО · Выйти</button></div>
   <div class="month-nav">
     <button id="prevM" aria-label="Назад">‹</button>
     <div class="month-name num" id="monthName"></div>
@@ -799,31 +839,31 @@ body.pro-privacy .v3-compare-bars{visibility:hidden}
 
 <main>
   <div id="monthView">
-    <section class="pro-panel" id="proDashboard" aria-label="Финансовый обзор"></section>
+    <section class="pro-panel" id="proDashboard" aria-label="Финансовый обзор"></section><div id="toolPageHeader" class="more-page-head" hidden><button type="button" id="toolBack">‹ Все разделы</button><h2 id="toolPageTitle"></h2></div>
     <div id="dueBox"></div>
 
-    <h2 data-sec="tpl">Быстрые траты <span class="h-btns"><button id="tplBtn">настроить</button></span></h2>
+    <h2 data-sec="tpl" data-tool="tpl">Быстрые траты <span class="h-btns"><button id="tplBtn">настроить</button></span></h2>
     <div class="chips" id="tplChips" style="padding:0 2px 2px"></div>
 
     <h2>Счета и копилки <span class="h-btns"><button id="addAccBtn">＋ счёт</button></span></h2>
     <div id="accList"></div>
 
-    <h2 data-sec="advice">Советы <span class="h-btns"><button id="aiBtn">🤖 Спросить у ИИ</button></span></h2>
+    <h2 data-sec="advice" data-tool="advice">Советы <span class="h-btns"><button id="aiBtn">🤖 Спросить у ИИ</button></span></h2>
     <div class="card" id="advice"></div>
 
-    <h2 data-sec="plans">План на месяц <span class="h-btns"><button id="addPlanBtn">＋ платёж</button></span></h2>
+    <h2 data-sec="plans" data-tool="plans">План на месяц <span class="h-btns"><button id="addPlanBtn">＋ платёж</button></span></h2>
     <div id="plansList"></div>
 
-    <h2 data-sec="six">Прогноз на 6 месяцев</h2>
+    <h2 data-sec="six" data-tool="six">Прогноз на 6 месяцев</h2>
     <div class="card" id="sixForecast"></div>
 
-    <h2 data-sec="cal">Календарь трат</h2>
+    <h2 data-sec="cal" data-tool="cal">Календарь трат</h2>
     <div class="card" id="calendar"></div>
 
-    <h2 data-sec="subs">Регулярные списания</h2>
+    <h2 data-sec="subs" data-tool="subs">Регулярные списания</h2>
     <div class="card" id="subs"></div>
 
-    <h2 data-sec="chart">Расходы по категориям <span class="h-btns"><button id="budgetBtn">Лимиты</button></span></h2>
+    <h2 data-sec="chart" data-tool="chart">Расходы по категориям <span class="h-btns"><button id="budgetBtn">Лимиты</button></span></h2>
     <div class="card" id="chart"><div class="plans-empty">В этом месяце расходов пока нет.</div></div>
 
     <h2 data-sec="proHistory">Операции</h2>
@@ -831,7 +871,7 @@ body.pro-privacy .v3-compare-bars{visibility:hidden}
       <input type="text" id="searchIn" placeholder="Поиск в выбранном месяце…">
       <button class="search-clear" id="searchClear" aria-label="Очистить">✕</button>
     </div>
-    <div id="proHistoryFilters" class="pro-history-filters"></div><div class="v3-history-account"><label for="proHistoryAccount">Счёт</label><select id="proHistoryAccount"></select></div><div id="proHistoryMeta" class="pro-history-meta"></div><div id="proHistorySummary" class="v3-history-summary"></div><div class="pro-block" id="proTransferReview"></div><button class="pro-switch" id="proHistoryAdd" style="width:100%;margin:8px 0">＋ Записать операцию</button><div id="history"></div>
+    <div id="proHistoryFilters" class="pro-history-filters"></div><div class="v3-history-account"><label for="proHistoryAccount">Счёт</label><select id="proHistoryAccount"></select></div><div class="v3-history-account"><label for="proHistoryCategory">Категория</label><select id="proHistoryCategory"></select></div><div class="v3-history-account"><label for="ledgerMode">Период</label><select id="ledgerMode"><option value="month">Выбранный месяц</option><option value="year">Выбранный год</option><option value="all">Всё время</option><option value="custom">Свои даты</option></select></div><div id="ledgerDates" class="v3-compare-inputs" hidden><label>С<input id="ledgerFrom" type="date"></label><label>По<input id="ledgerTo" type="date"></label><button type="button" class="pro-switch" id="ledgerApply">Применить</button></div><p class="pro-caption" id="ledgerDateError" role="status"></p><div id="proHistoryMeta" class="pro-history-meta"></div><div class="v3-ledger-actions"><button type="button" class="pro-switch" id="ledgerExport">↓ CSV по фильтрам</button><button type="button" class="pro-switch" id="ledgerClear">Сбросить фильтры</button></div><div id="proHistorySummary" class="v3-history-summary"></div><details id="ledgerBulk" class="pro-block" hidden></details><div class="pro-block" id="proTransferReview"></div><button class="pro-switch" id="proHistoryAdd" style="width:100%;margin:8px 0">＋ Записать операцию</button><div id="history"></div>
   </div>
 
   <div id="proPlanView" style="display:none"><section id="proPlanning" class="pro-plans"></section></div>
@@ -844,7 +884,7 @@ body.pro-privacy .v3-compare-bars{visibility:hidden}
       <div class="balance num" id="mixTotal" style="color:var(--ink);margin-bottom:0">0 ₽</div>
     </div>
     <h2>Мои счета</h2>
-    <div class="backup"><button id="proNewAccount">＋ Новый счёт</button><button id="proWalletEdit">Изменить наличные</button></div><div id="capList"></div><div class="pro-block" id="proGoals"></div><section class="pro-block" id="proInvestmentV3"></section>
+    <div class="backup"><button id="proNewAccount">＋ Новый счёт</button><button id="proWalletEdit">Изменить наличные</button></div><div id="capList"></div><section class="pro-block" id="proCapitalHistory"></section><div class="pro-block" id="proGoals"></div><section class="pro-block" id="proInvestmentV3"></section>
     <p class="hint">Тапни по счёту, чтобы изменить его. Инвестиции считаются по текущей стоимости, если она указана.</p>
   </div>
 
@@ -876,53 +916,52 @@ body.pro-privacy .v3-compare-bars{visibility:hidden}
   </div>
 
   <div id="setView" style="display:none">
-    <h2>Демонстрационный режим</h2><div class="card"><p class="pro-caption" id="proDemoText"></p><button class="pro-switch" id="proDemoToggle"></button></div><h2>Режим приложения</h2><div class="card"><div class="pro-settings-row"><label for="proMode">Простой режим</label><input type="checkbox" role="switch" id="proMode"></div><button id="proViewHome" class="pro-switch">Посмотреть главную</button><p class="hint">Простой режим оставляет баланс, доходы, расходы, счета, историю и платежи. Расширенные инструменты скрыты, данные сохраняются.</p></div>
-    <h2>Внешний вид и конфиденциальность</h2><div class="card" id="proSecurityCard" style="display:none"><div class="pro-settings-row"><label for="proBio">Защита входа (лицо, отпечаток или PIN)</label><input type="checkbox" role="switch" id="proBio"></div><p class="pro-caption" id="proBioHint">Проверка при новом запуске приложения средствами Android.</p></div><div class="card"><div class="pro-settings-row"><label for="proFont">Размер шрифта</label><select id="proFont"><option value="normal">Обычный</option><option value="large">Крупный</option><option value="xl">Очень крупный</option></select></div><div class="pro-settings-row"><label for="proPrivacy">Скрывать суммы главной</label><input type="checkbox" role="switch" id="proPrivacy"></div><button class="pro-switch" id="proOpenCapital">Все счета и капитал</button></div>
-    <h2 id="proWidgetSettingsTitle">Виджеты</h2><div class="card" id="proWidgetOrder"></div><h2>Виджеты раздела «Планы»</h2><div class="card" id="proPlanWidgetOrder"></div>
-    <h2>Оформление</h2>
+    <section id="moreMenu" aria-label="Каталог инструментов"></section>
+    <div id="morePanelHeader" class="more-page-head" hidden><button type="button" id="moreBack">‹ Все разделы</button><h2 id="morePanelTitle"></h2></div>
+    <section class="more-panel" data-more-section="appearance" hidden><h2>Режим приложения</h2><div class="card"><div class="pro-settings-row"><label for="proMode">Простой режим</label><input type="checkbox" role="switch" id="proMode"></div><button id="proViewHome" class="pro-switch">Посмотреть главную</button><p class="hint">Простой режим оставляет баланс, доходы, расходы, счета, историю и платежи. Расширенные инструменты скрыты, данные сохраняются.</p></div>
+<h2>Внешний вид и конфиденциальность</h2><div class="card" id="proSecurityCard" style="display:none"><div class="pro-settings-row"><label for="proBio">Защита входа (лицо, отпечаток или PIN)</label><input type="checkbox" role="switch" id="proBio"></div><p class="pro-caption" id="proBioHint">Проверка при новом запуске приложения средствами Android.</p></div><div class="card"><div class="pro-settings-row"><label for="proFont">Размер шрифта</label><select id="proFont"><option value="normal">Обычный</option><option value="large">Крупный</option><option value="xl">Очень крупный</option></select></div><div class="pro-settings-row"><label for="proPrivacy">Скрывать суммы главной</label><input type="checkbox" role="switch" id="proPrivacy"></div><button class="pro-switch" id="proOpenCapital">Все счета и капитал</button></div>
+<h2>Оформление</h2>
     <div class="backup">
       <button id="palBtn">🎨 Цветовая схема</button>
       <button id="baseCurBtn">💱 Основная валюта</button>
     </div>
-    <p class="hint">Светлая/тёмная тема — кнопкой 🌓 в самом верху.</p>
-
-    <h2>Разделы главного экрана</h2>
+    <p class="hint">Светлая/тёмная тема — кнопкой 🌓 в самом верху.</p></section>
+<section class="more-panel" data-more-section="widgets" hidden><h2 id="proWidgetSettingsTitle">Виджеты</h2><div class="card" id="proWidgetOrder"></div><h2>Виджеты раздела «Планы»</h2><div class="card" id="proPlanWidgetOrder"></div>
+<h2>Разделы главного экрана</h2>
     <div class="card">
       <p class="hint" style="text-align:left;margin:0 0 10px">Выключи то, чем не пользуешься — экран станет короче.</p>
       <div class="chips" id="secChips"></div>
-    </div>
-
-    <h2>Банк</h2>
+    </div></section>
+<section class="more-panel" data-more-section="bank" hidden><h2>Банк</h2>
     <div class="backup">
       <button id="bankBtn">⬇️ Загрузить выписку из банка</button>
     </div>
-    <p class="hint">Как выгрузить файл из своего банка — смотри в FAQ ниже.</p>
-
-    <h2>Данные</h2>
+    <p class="hint">Инструкция по импорту доступна в справочном центре.</p>
+<h2>Правила категорий</h2><div class="card" id="proCategoryRules"></div></section>
+<section class="more-panel" data-more-section="data" hidden><h2>Данные</h2>
     <div class="backup">
       <button id="exportBtn">↓ Создать резервную копию</button><button id="exportEncryptedBtn">Защищённая копия с паролем</button>
       <button id="importBtn">↑ Восстановить из копии</button><button id="restoreCheckpointBtn" hidden>Вернуть предыдущее состояние</button>
       <button id="csvBtn">Экспорт в Excel (CSV)</button>
     </div>
-    <input type="file" id="importFile" accept=".json,.kassa,application/json" style="display:none"><p class="pro-caption" id="backupCheckpointStatus"></p><p class="pro-caption">Защищённая копия шифруется паролем. Без него восстановление невозможно. Обычная база и обычный JSON пока не зашифрованы.</p>
-    <p class="hint">Данные хранятся только на этом телефоне.<br>Время от времени делай бэкап в файл.</p>
-
-    <h2>Помощь</h2>
-    <div class="backup">
-      <button id="faqBtn">❓ FAQ — инструкция</button>
-    </div>
-
-    <h2>Проверка истории</h2><div class="card" id="proDataAudit"></div><h2>Диагностика</h2>
+    <input type="file" id="importFile" accept=".json,.kassa,application/json" style="display:none"><p class="pro-caption" id="backupCheckpointStatus"></p><div id="proRecoveryCopies"></div><p class="pro-caption">Защищённая копия шифруется паролем. Без него восстановление невозможно. Обычная база и обычный JSON пока не зашифрованы.</p>
+    <p class="hint">Данные хранятся только на этом телефоне.<br>Время от времени делай бэкап в файл.</p></section>
+<section class="more-panel" data-more-section="diagnostics" hidden><h2>Проверка истории</h2><div class="card" id="proDataAudit"></div><h2>Диагностика</h2>
     <div class="card" id="diag"></div>
     <div class="backup" style="margin-top:8px">
       <button id="diagCopyBtn">📋 Скопировать отчёт о сбоях</button>
     </div>
-
-    <h2>Опасная зона</h2>
+<h2>Опасная зона</h2>
     <div class="backup">
       <button id="resetBtn" style="border-color:var(--exp);color:var(--exp)">🗑 Начать заново</button>
     </div>
-    <p class="hint">Удаление данных. Перед этим лучше сделать бэкап.</p>
+    <p class="hint">Удаление данных. Перед этим лучше сделать бэкап.</p></section>
+<section class="more-panel" data-more-section="help" hidden><h2>Справочный центр</h2>
+    <div class="backup">
+      <button id="faqBtn">Открыть справку</button>
+    </div>
+<h2>Демонстрационный режим</h2><div class="card"><p class="pro-caption" id="proDemoText"></p><button class="pro-switch" id="proDemoToggle"></button></div></section>
+
   </div>
 </main>
 </div>
@@ -938,6 +977,7 @@ body.pro-privacy .v3-compare-bars{visibility:hidden}
   <button onclick="document.getElementById('errBanner').style.display='none'" style="border:none;background:none;color:#fff;font-size:16px;cursor:pointer;padding:0 2px">✕</button>
 </div>
 
+<div id="storageWarning" role="alert" hidden><strong>Изменения не сохранены</strong><span id="storageWarningText"></span><div class="v3-ledger-actions"><button type="button" id="storageDraft">Выгрузить черновик</button><button type="button" id="storageRetry">Повторить запись</button><button type="button" id="storageReload">Перезагрузить базу</button></div></div>
 <button class="fab" id="addBtn" aria-label="Добавить операцию" title="Добавить операцию">＋</button>
 <div id="snack" style="display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(86px + env(safe-area-inset-bottom));background:var(--ink);color:var(--card);padding:12px 18px;border-radius:14px;font-size:14px;z-index:60;box-shadow:0 8px 24px rgba(0,0,0,.3);display:none;align-items:center;gap:14px">
   <span>Запись удалена</span>
@@ -1053,109 +1093,7 @@ body.pro-privacy .v3-compare-bars{visibility:hidden}
 <!-- Модалка FAQ -->
 <div class="sheet-wrap" id="faqWrap">
   <div class="sheet">
-    <h3>❓ Как пользоваться «Кассой»</h3>
-    <style>
-      #faqWrap details{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px}
-      #faqWrap summary{font-weight:600;font-size:15px;cursor:pointer;padding:2px 0}
-      #faqWrap details div{font-size:14px;line-height:1.6;color:var(--ink2);padding-top:8px}
-      #faqWrap details div b{color:var(--ink)}
-      #faqWrap .sub details{margin-top:8px;background:var(--bg)}
-    </style>
-
-    <details><summary>🚀 Быстрый старт</summary><div>
-      1. Открой <b>⚙️ Настройки → 🏦</b> и своё текущее положение: тапни строку <b>«На руках · изменить»</b> на главном экране и введи, сколько у тебя сейчас денег в кошельке и на картах.<br>
-      2. Зайди в <b>«Счета и копилки»</b>, тапни по каждому счёту и укажи <b>остаток</b> — сколько там уже лежит.<br>
-      3. Добавь <b>плановые платежи</b> (зарплата, аренда, кредит) — появятся прогнозы.<br>
-      4. Дальше просто записывай траты кнопкой <b>«＋ Добавить»</b> или быстрыми шаблонами. Всё остальное приложение посчитает само.
-    </div></details>
-
-    <details><summary>➕ Как записывать операции</summary><div>
-      Кнопка <b>«＋ Добавить»</b> внизу. Три типа:<br>
-      <b>− Расход</b> — обычная трата. В поле «Откуда деньги» можно выбрать копилку — тогда спишется с неё, а не с рук.<br>
-      <b>＋ Доход</b> — поступление. «Куда положить» — на руки или сразу в копилку.<br>
-      <b>🏦 Копилка</b> — движение денег между своими местами: Отложить / Взять (копилки), Вложить / Вывести (инвестиции), Перевод (из копилки в копилку).<br>
-      Тап по любой записи в истории — <b>редактирование</b>. Удалил случайно — внизу появится кнопка <b>«Вернуть»</b>.
-    </div></details>
-
-    <details><summary>💳 Несколько банков и счетов — как вести</summary><div>
-      <b>Заведи каждый счёт отдельно:</b> «Счета и копилки» → <b>＋ счёт</b> → вид <b>💳 Счёт/карта</b> → название («Сбер зарплатная»), банк и текущий остаток. Так можно завести хоть 3 счёта в Сбере, 2 в Т-Банке и 1 в Альфе.<br><br>
-      <b>При загрузке выписки</b> выбираешь банк <i>и конкретный счёт</i> — операции лягут именно на него. Если счёта ещё нет, прямо там есть кнопка <b>＋ новый счёт</b>.<br><br>
-      <b>Ничего не перемешается:</b> каждая операция помнит свой счёт и банк. Повторы ловятся <i>внутри одного счёта</i> — одинаковые суммы в один день на разных счетах остаются разными тратами.<br><br>
-      <b>Где что видно:</b> в шапке «💳 На счетах» — общая сумма по картам, ниже в списке — каждый счёт со своим балансом. Во вкладке <b>Капитал</b> — всё вместе: кошелёк, карты, копилки, инвестиции.<br><br>
-      <b>👛 Кошелёк</b> — это деньги вне счетов (наличные). Если не хочешь возиться со счетами, можно грузить всё туда, как раньше.
-    </div></details>
-
-    <details><summary>🏦 Счета, копилки и валюта</summary><div>
-      <b>«＋ счёт»</b> в разделе «Счета и копилки». Виды: накопления (Отпуск, Подушка…) и инвестиции (Брокер, Вклад…).<br>
-      У счёта можно задать: <b>валюту</b> (₽/$/€), <b>остаток</b> (что уже лежит), <b>цель</b> (для копилок — появится прогресс) или <b>текущую стоимость</b> (для инвестиций — посчитается прибыль).<br>
-      Валютный счёт живёт в своей валюте, а в общие итоги пересчитывается по курсу — курс задаётся при валютных операциях и хранится в приложении.
-    </div></details>
-
-    <details><summary>📅 Планы, прогнозы, автозапись</summary><div>
-      <b>«План на месяц»</b> — регулярные платежи: название, сумма, число месяца. Если дата выпадает на выходной, можно включить перенос: <b>«на пятницу до»</b> (зарплата) или <b>«на понедельник после»</b> (списания).<br>
-      Когда дата наступает, вверху появляется карточка <b>«По плану — пора записать»</b>: ✓ — записать одним тапом, ✕ — пропустить месяц.<br>
-      <b>«Прогноз на 6 месяцев»</b> показывает, сколько будет на руках вперёд, если жить по плану.
-    </div></details>
-
-    <details><summary>🥧 Лимиты, советы и ИИ</summary><div>
-      <b>«Лимиты»</b> в разделе категорий — задай потолок трат («Еда — 15 000»), полоска покажет заполнение и предупредит о перерасходе.<br>
-      <b>«Советы»</b> — приложение само подмечает: тратишь больше, чем зарабатываешь; на сколько месяцев хватит подушки; какая категория выросла.<br>
-      <b>«🤖 Спросить у ИИ»</b> — собирает готовый отчёт по твоим финансам. Скопируй его и вставь в Claude или другой ИИ-чат — получишь персональный разбор.
-    </div></details>
-
-    <details><summary>💼 Вкладки «Год» и «Капитал»</summary><div>
-      <b>Год</b> — доходы/расходы по месяцам (тап по столбику открывает месяц), сколько отложено, анализ года.<br>
-      <b>Капитал</b> — всё состояние: на руках + копилки + инвестиции. Переключателями выбирай, что суммировать.
-    </div></details>
-
-    <details><summary>💾 Бэкап и перенос на другой телефон</summary><div>
-      Данные хранятся <b>только на этом телефоне</b> и никуда не отправляются. Поэтому:<br>
-      • Раз в месяц жми <b>⚙️ → «⬇ Бэкап»</b> — сохранится файл.<br>
-      • На новом телефоне (или у мамы) — <b>«⬆ Восстановить»</b> и выбери этот файл.<br>
-      • <b>«📊 В Excel»</b> — выгрузка всех операций таблицей для своих расчётов.<br>
-      Если почистить данные браузера — записи пропадут. Бэкап — твоя страховка.
-    </div></details>
-
-    <details><summary>🗑 Как начать заново</summary><div>
-      ⚙️ Настройки → внизу <b>«Начать заново»</b>. Два варианта:<br>
-      • <b>Только операции</b> — сотрёт историю трат, но оставит счета, копилки с остатками, планы, лимиты и оформление. Удобно, если хочешь переписать историю, не настраивая всё заново.<br>
-      • <b>Вообще всё</b> — приложение станет как при первом запуске.<br><br>
-      Перед удалением там же есть кнопка <b>сохранить бэкап</b> — файл можно будет загрузить обратно через «Восстановить». Без бэкапа данные не вернуть.
-    </div></details>
-
-    <details><summary>📲 Установка на телефон</summary><div>
-      <b>iPhone:</b> открой сайт в Safari → кнопка «Поделиться» → <b>«На экран „Домой“»</b>.<br>
-      <b>Android:</b> открой в Chrome → меню ⋮ → <b>«Установить приложение»</b>.<br>
-      После этого работает как обычное приложение, в том числе без интернета.
-    </div></details>
-
-    <details><summary>🏧 Как выгрузить выписку из банка</summary><div class="sub">
-      Общий принцип везде один: в банке найти <b>историю операций или выписку</b>, сохранить её <b>файлом CSV или Excel</b>, затем в «Кассе»: ⚙️ → <b>«⬇️ Загрузить выписку из банка»</b>. Если банк даёт только Excel (.xlsx) — открой его в Excel или Google Таблицах и пересохрани как CSV. Пункты меню в банках иногда переименовывают, но логика та же.
-      <details><summary>Сбербанк</summary><div>
-        Проще через сайт: зайди в <b>СберБанк Онлайн в браузере</b> (web.sberbank.ru) → выбери карту → <b>«Выписки и справки»</b> → «Выписка по счёту» → период → сохранить. Если скачался Excel или PDF: Excel пересохрани в CSV; из PDF данные придётся переносить руками — лучше выбирай Excel.
-      </div></details>
-      <details><summary>Т-Банк (Тинькофф)</summary><div>
-        Самый удобный: зайди на <b>tbank.ru в браузере</b> → карта → <b>«Выписка»</b> или история операций → период → скачать, среди форматов есть <b>CSV</b> — бери его. Файл подходит для загрузки как есть.
-      </div></details>
-      <details><summary>ВТБ</summary><div>
-        <b>ВТБ Онлайн в браузере</b> → счёт/карта → <b>«Выписка»</b> → период → скачать (Excel/CSV). Excel пересохрани как CSV.
-      </div></details>
-      <details><summary>Альфа-Банк</summary><div>
-        <b>Альфа-Клик в браузере</b> → счёт → <b>«Выписка по счёту»</b> → период → сохранить в Excel/CSV. Excel пересохрани как CSV.
-      </div></details>
-      <details><summary>Другой банк</summary><div>
-        Ищи слова «Выписка», «История операций», «Сохранить/Отправить/Экспорт». Годится любой файл-таблица, где есть колонки <b>дата</b>, <b>сумма</b> (расходы с минусом) и <b>описание</b>. «Касса» сама найдёт нужные колонки.
-      </div></details>
-      <details><summary>❗ У меня выгружается только PDF</summary><div>
-        <b>Ничего страшного — «Касса» читает и PDF.</b> Просто выбери PDF-файл в «Загрузить выписку из банка», приложение вытащит операции само.<br><br>
-        Два условия:<br>
-        • PDF должен быть <b>обычный, из банка</b> (в нём текст можно выделить пальцем). Если это <b>фотография или скан</b> — там нет текста, только картинка, прочитать не получится.<br>
-        • Для чтения PDF первый раз нужен <b>интернет</b> — подгружается небольшая библиотека, дальше работает и офлайн.<br><br>
-        <b>Но CSV всё же лучше</b> — он разбирается точнее. Хитрость: в мобильном приложении банка обычно только PDF, а вот в <b>веб-версии банка через браузер</b> в форматах почти всегда есть CSV или Excel. Загляни туда.<br><br>
-        Если после загрузки PDF какие-то операции легли не в ту категорию — просто тапни по записи и поправь, приложение запомнит твою правку для этой записи.
-      </div></details>
-    </div></details>
-
+    <h3>Справочный центр</h3><p class="faq-intro">Короткие ответы по текущей версии. Найди нужную тему или сразу открой соответствующий раздел.</p><input type="search" id="faqSearch" class="faq-search" placeholder="Например: выписка, кредит, копия" aria-label="Поиск по справке"><p id="faqEmpty" class="pro-caption" hidden>Ничего не найдено. Попробуй другое слово.</p><h4 class="faq-group">Начало работы</h4><section class="faq-items"><details><summary>Как начать вести учёт?</summary><div><p>В «Ещё → Счета и капитал» добавь карты, кошелёк и накопления. Укажи начальные остатки на дату начала учёта, а не текущие остатки, если импортируешь прошлые операции. Не учитывай одни деньги дважды. Затем записывай доходы и расходы на главной.</p><button class="pro-link" type="button" data-faq-go="capital">Открыть раздел →</button></div></details><details><summary>Простой или расширенный режим?</summary><div><p>В простом режиме остаются ежедневные операции, баланс, счета и платежи. Расширенный показывает дополнительные инструменты. Переключение не удаляет историю.</p><button class="pro-link" type="button" data-faq-go="appearance">Открыть раздел →</button></div></details><details><summary>Как записать и исправить операцию?</summary><div><p>На главной нажми «Записать операцию». Выбери тип, сумму, дату и счёт. В истории нажми запись, чтобы исправить её или удалить. Переводы между своими счетами записывай как перемещения, а не доход и расход.</p><button class="pro-link" type="button" data-faq-go="home">Открыть раздел →</button></div></details></section><h4 class="faq-group">Счета и планирование</h4><section class="faq-items"><details><summary>Как настроить регулярные платежи?</summary><div><p>В «Ещё → Регулярные платежи» добавь ожидаемый доход или расход с числом месяца. План не списывает деньги сам. В день платежа подтверди запись либо пропусти её.</p><button class="pro-link" type="button" data-faq-go="plans">Открыть раздел →</button></div></details><details><summary>Что показывает прогноз?</summary><div><p>В «Планах» доступны календарь, прогноз остатка на 30 дней и бюджет до поступления. Это оценка по внесённым обязательствам; незаписанные покупки в ней не учитываются. Симулятор покупки не меняет историю.</p><button class="pro-link" type="button" data-faq-go="planning">Открыть раздел →</button></div></details><details><summary>Как пользоваться накоплениями и инвестициями?</summary><div><p>В «Счета и капитал» создай счёт накоплений и укажи цель. Стоимость инвестиционного счёта обновляй вручную; взносы не равны прибыли. Сохранённые оценки капитала показывают изменение активов за вычетом долга.</p><button class="pro-link" type="button" data-faq-go="capital">Открыть раздел →</button></div></details><details><summary>Как учитывать кредиты и кредитные карты?</summary><div><p>В «Планах» есть кредитный центр и калькулятор досрочного погашения. Кредитный лимит не считается собственными деньгами. Минимальный платёж можно включить в прогноз, если он ещё не записан отдельным планом. Остатки обновляй по данным банка.</p><button class="pro-link" type="button" data-faq-go="planning">Открыть раздел →</button></div></details></section><h4 class="faq-group">Выписки и история</h4><section class="faq-items"><details><summary>Как импортировать выписку?</summary><div><p>Открой «Ещё → Импорт и категории», выбери банк и счёт, затем файл CSV или текстовый PDF. Проверь суммы, направление и категории до подтверждения. XLSX нужно пересохранить в CSV. Текстовый PDF поддерживается не во всех форматах; скан без текста не читается. В Android библиотека PDF входит в APK; в веб-версии для первой загрузки нужен интернет.</p><button class="pro-link" type="button" data-faq-go="bank">Открыть раздел →</button></div></details><details><summary>Как не задвоить операции?</summary><div><p>Повторный импорт точных совпадений отфильтровывается. Похожие операции не выбираются автоматически: проверь их вручную. Одинаковые покупки могут быть реальными. Перевод между собственными счетами можно объединить в истории, сохранив исходные записи.</p><button class="pro-link" type="button" data-faq-go="history">Открыть раздел →</button></div></details><details><summary>Как изменить категории и выгрузить операции?</summary><div><p>В истории выбери период, счёт, тип и категорию. Для нескольких записей раскрой «Массовое изменение категорий»: оно действует на все подходящие операции, а не только видимые. CSV выгружается по выбранным фильтрам. Правила для новых выписок редактируются в разделе импорта.</p><button class="pro-link" type="button" data-faq-go="history">Открыть раздел →</button></div></details></section><h4 class="faq-group">Безопасность и перенос</h4><section class="faq-items"><details><summary>Как сохранить или перенести данные?</summary><div><p>В «Ещё → Резервные копии и экспорт» создай JSON или защищённую копию с паролем. На новом устройстве выбери «Восстановить из копии». Это заменяет базу целиком: проверь число записей и сначала сохрани текущие данные. CSV предназначен для таблиц, а не для полного восстановления.</p><button class="pro-link" type="button" data-faq-go="data">Открыть раздел →</button></div></details><details><summary>Что делать, если данные не сохранились?</summary><div><p>Не закрывай приложение. Выгрузи черновик, если появилось предупреждение. При конфликте двух вкладок не перезаписывай новую базу. В разделе резервных копий доступны предыдущие состояния; восстановление заменяет всю историю.</p><button class="pro-link" type="button" data-faq-go="data">Открыть раздел →</button></div></details><details><summary>Где хранятся данные и есть ли встроенный ИИ?</summary><div><p>Данные хранятся локально. Android Beta использует SQLite, веб-версия — хранилище браузера. Обычная база и JSON не зашифрованы; защищённая копия шифруется паролем. Локальные финансовые подсказки не являются ИИ-чатом. Отдельный отчёт можно скопировать для внешнего ИИ только по своему желанию.</p><button class="pro-link" type="button" data-faq-go="help">Открыть раздел →</button></div></details><details><summary>Как установить и обновить приложение?</summary><div><p>Android Beta устанавливается отдельным подписанным APK. Не удаляй рабочую кассу; перед обновлением сделай резервную копию. На iPhone доступна веб-версия, когда она опубликована: Safari → Поделиться → На экран «Домой». Очистка данных браузера может удалить историю.</p><button class="pro-link" type="button" data-faq-go="help">Открыть раздел →</button></div></details></section>
     <button class="cancel-btn" id="faqCancelBtn" style="margin-top:8px">Закрыть</button>
   </div>
 </div>
@@ -1164,7 +1102,7 @@ body.pro-privacy .v3-compare-bars{visibility:hidden}
 <div class="sheet-wrap" id="bankWrap">
   <div class="sheet">
     <h3>⬇️ Выписка из банка</h3>
-    <p class="hint" style="text-align:left;margin:0 0 12px">Подходит <b>CSV</b> или <b>PDF</b> из банка (PDF — обычный, не скан/фото). Выписки из разных банков <b>складываются</b>: загружай хоть Сбер, хоть Т-Банк, хоть все сразу — операции дополняют друг друга, ничего не затирается. Повторная загрузка того же файла дублей не создаст. Файл обрабатывается на телефоне и никуда не отправляется.</p>
+    <p class="hint" style="text-align:left;margin:0 0 12px">Подходит <b>CSV</b> или <b>PDF</b> из банка (PDF — обычный, не скан/фото). Выписки из разных банков <b>складываются</b>: загружай хоть Сбер, хоть Т-Банк, хоть все сразу — операции дополняют друг друга, ничего не затирается. Точные совпадения исключаются; похожие записи требуют подтверждения. Файл обрабатывается на телефоне и никуда не отправляется.</p>
     <div class="field">
       <label>Из какого банка выписка</label>
       <div class="chips" id="bankChips"></div>
@@ -1294,7 +1232,8 @@ body.pro-privacy .v3-compare-bars{visibility:hidden}
   </div>
 </div>
 
-<script src="./src/finance/core.js?v=3.1.0"></script>
+<script src="./src/finance/core.js"></script>
+<script src="./src/finance/sqlite-storage.js"></script>
 <script>
 'use strict';
 // ============ ДАННЫЕ ============
@@ -1303,7 +1242,17 @@ function proScrollTop(){if(window.KassaAndroid){document.getElementById('proScro
 const BASE_KEY = 'kassa_pro_v3_preview';
 const DEMO_MODE = new URLSearchParams(location.search).get('demo')==='1';
 const KEY = KassaFinance.storageKey(BASE_KEY,DEMO_MODE);
-const storage=KassaFinance.createStorageAdapter(localStorage,KEY);
+let storage,storageBackend;
+const nativeStorage=window.KassaAndroid;
+function openStorage(){
+  if(nativeStorage&&typeof nativeStorage.sqliteEnabled==='function'&&nativeStorage.sqliteEnabled()){
+    return KassaSQLiteStorage.createStorage(localStorage,{
+      read:scope=>{const raw=nativeStorage.sqliteRead(scope);if(typeof raw!=='string')throw Error('SQLite: ошибка чтения');return raw===''?null:raw;},
+      compareAndSet:(scope,expected,next)=>nativeStorage.sqliteCompareAndSet(scope,expected!==null,expected===null?'':expected,next)
+    },KEY);
+  }
+  return localStorage;
+}
 const BASE_CATS = {
   exp: [
     {n:'Еда', i:'🍞'}, {n:'Кафе', i:'☕️'}, {n:'Транспорт', i:'🚌'},
@@ -1328,18 +1277,21 @@ const PIE_COLORS = ['#C4452F','#D98E2B','#0E8A5F','#1F5FA8','#7B4FA3','#B03A6B',
 const uid = () => Date.now()+'_'+Math.random().toString(36).slice(2,7);
 const $ = id => document.getElementById(id);
 
-let DB;
-try{const raw=storage.read();DB=load(DEMO_MODE&&raw===null?JSON.stringify(KassaFinance.demoDatabase(proISO(new Date()))):raw);}catch(e){showStorageRecovery(e);throw e;}
+let DB,storageDirty=false;
+try{storageBackend=openStorage();storage=KassaFinance.createStorageAdapter(storageBackend,KEY);const raw=storage.read();DB=load(DEMO_MODE&&raw===null?JSON.stringify(KassaFinance.demoDatabase(proISO(new Date()))):raw);}catch(e){showStorageRecovery(e);throw e;}
 let viewYear, viewMonth, viewMode = 'month';
 let formType = 'exp', formCat = BASE_CATS.exp[0].n, formAcc = '';
 let planType = 'exp', editingId = null, editingAccId = null, accKind = 'sav';
-let searchQ = '';let proHistoryFilter='all';let proHistoryAccount='';
-let proPage='home';
+let searchQ = '';let proHistoryFilter='all';let proHistoryAccount='';let proHistoryCategory=null;
+let ledgerMode='month',ledgerFrom='',ledgerTo='',ledgerLimit=100,ledgerSignature='';
+let proPage='home',moreSection='menu',toolSection='plans';
+const TOOL_TITLES={plans:'Регулярные платежи',tpl:'Шаблоны операций',subs:'Регулярные списания',chart:'Категории и лимиты',cal:'Календарь расходов',six:'Прогноз на полгода',advice:'Финансовые подсказки'};
+const MORE_TITLES={appearance:'Оформление и режим',widgets:'Настройка виджетов',bank:'Импорт и категории',data:'Резервные копии и экспорт',diagnostics:'Диагностика и управление данными',help:'Справка и деморежим'};
 let proEditingPlan=null;
 
 const CURRENCIES = ['₽','$','€'];
 
-function load(stored=localStorage.getItem(KEY)){
+function load(stored){
   const defaults={cur:'₽',rates:{'$':90,'€':100},mix:{hand:true,sav:true,inv:true},handStart:0,theme:'auto',collapsed:{},palette:'premium',hidden:{}};
   let db={txs:[],plans:[],budgets:{},customCats:{exp:[],inc:[]},accounts:[],templates:[],rules:[],settings:defaults};
   if(stored!==null){
@@ -1368,11 +1320,17 @@ function showStorageRecovery(error){
   const status=screen.querySelector('#recoveryStatus');
   status.textContent=String(error.message||error);
   const input=screen.querySelector('#recoveryFile');
-  screen.querySelector('#recoveryExport').onclick=()=>{try{const raw=localStorage.getItem(KEY);if(raw===null)throw Error('Исходные данные недоступны');download('kassa-pro-recovery-raw.json',raw,'application/json');}catch(e){status.textContent=e.message;}};
+  screen.querySelector('#recoveryExport').onclick=()=>{try{const raw=storage?storage.read():localStorage.getItem(KEY);if(raw===null)throw Error('Исходные данные недоступны');download('kassa-pro-recovery-raw.json',raw,'application/json');}catch(e){status.textContent=e.message;}};
   screen.querySelector('#recoveryImport').onclick=()=>input.click();
+  if(!storage){
+    screen.querySelector('#recoveryExport').textContent='Сохранить старые исходные данные WebView';
+    const retry=screen.querySelector('#recoveryImport');
+    retry.textContent='Повторить запуск';
+    retry.onclick=()=>location.reload();
+  }
   const checkpointBtn=screen.querySelector('#recoveryCheckpoint');
-  try{const raw=localStorage.getItem(KEY+'_last_good');if(raw!==null){load(raw);checkpointBtn.hidden=false;}}catch(e){}
-  checkpointBtn.onclick=()=>{try{const next=load(localStorage.getItem(KEY+'_last_good'));if(!confirm('Вернуть предыдущее корректное состояние? Последние изменения могут быть потеряны.'))return;storage.replace(next);location.reload();}catch(e){status.textContent='Не удалось восстановить: '+e.message;}};
+  try{const raw=storage.checkpoint();if(raw!==null){load(raw);checkpointBtn.hidden=false;}}catch(e){}
+  checkpointBtn.onclick=()=>{try{const next=load(storage.checkpoint());if(!confirm('Вернуть предыдущее корректное состояние? Последние изменения могут быть потеряны.'))return;storage.replace(next);location.reload();}catch(e){status.textContent='Не удалось восстановить: '+e.message;}};
   input.onchange=()=>{
     const file=input.files[0];if(!file)return;
     const reader=new FileReader();
@@ -1400,13 +1358,19 @@ function migrate(db){
   });
   delete db._oldGoal; delete db._oldInvestValue;
 }
+function storageWarning(error){
+  storageDirty=true;
+  const box=$('storageWarning');box.hidden=false;
+  $('storageWarningText').textContent=String(error.message||error);
+}
 function save(){
-  try { storage.save(DB); }
-  catch(e){ const b=document.getElementById('errBanner'); if(b){b.querySelector('span').textContent='Не удалось сохранить данные. Не закрывай приложение: сделай резервную копию.';b.style.display='flex';} }
+  try{storage.save(DB);storageDirty=false;$('storageWarning').hidden=true;return true;}
+  catch(e){storageWarning(e);return false;}
 }
 
 // ============ ФОРМАТ И СЧЁТЧИКИ ============
-const fmtC = (n,cur) => new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2}).format(n) + ' ' + cur;
+const moneyFormatter = new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2});
+const fmtC = (n,cur) => moneyFormatter.format(n) + ' ' + cur;
 const fmt = n => fmtC(n, DB.settings.cur);
 const signFmt = n => (n>0?'+':'') + fmt(n);
 const MONTHS = ['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
@@ -1489,7 +1453,7 @@ const WD_RU = ['вс','пн','вт','ср','чт','пт','сб'];
 function plansLeft(now){
   return DB.plans.filter(p => {
     const e = effDate(p, now.getFullYear(), now.getMonth());
-    return p.lastDone!==proISO(now).slice(0,7) && e.getMonth()===now.getMonth() && e.getDate() >= now.getDate();
+    return !KassaFinance.planOccurrenceDone(p,proISO(now).slice(0,7),DB.txs,proISO(e)) && e.getMonth()===now.getMonth() && e.getDate() >= now.getDate();
   });
 }
 
@@ -1531,7 +1495,7 @@ function renderView(){
   document.body.classList.toggle('pro-privacy',!!DB.settings.proPrivacy);
   document.body.classList.toggle('pro-home',viewMode==='month'&&proPage==='home');
   document.body.classList.toggle('pro-ledger',viewMode==='month'&&proPage==='ledger');
-  document.body.classList.toggle('pro-tools',viewMode==='month'&&proPage==='tools');
+  document.body.classList.toggle('pro-tools',viewMode==='month'&&proPage==='tools');document.body.dataset.tool=toolSection;$('toolPageHeader').hidden=!(viewMode==='month'&&proPage==='tools');$('toolPageTitle').textContent=TOOL_TITLES[toolSection]||'Инструменты';
   document.body.classList.toggle("pro-simple",!!DB.settings.proSimple);
   $("proMode").checked=!!DB.settings.proSimple;
   const isYear = viewMode==='year';
@@ -1547,12 +1511,12 @@ function renderView(){
   $('tabHistory').className = (!isYear && !isCap && !isSet && !isPlan && proPage==='ledger')?'on':'';
   $('tabYear').className  = isYear ? 'on' : '';
   $('tabCap').className   = (isCap||isPlan) ? 'on' : '';
-  $('tabSet').className   = isSet ? 'on' : '';
+  $('tabSet').className   = (isSet||(!isYear&&!isCap&&!isPlan&&proPage==='tools')) ? 'on' : '';
   document.querySelectorAll('.mode-tabs button').forEach(b=>{if(b.classList.contains('on'))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
   $('monthName').textContent = isPlan ? 'Финансовый план' : isSet ? 'Настройки' : (isCap ? 'Мой капитал' : (isYear ? viewYear : MONTHS[viewMonth]+' '+viewYear));
   $('prevM').style.visibility = (isCap||isSet||isPlan) ? 'hidden' : 'visible';
   $('nextM').style.visibility = (isCap||isSet||isPlan) ? 'hidden' : 'visible';
-  if (isSet){ safe('настройки', renderSettings); safe('диагностика', renderDiag); }
+  if (isSet){ safe('настройки', renderSettings); safe('диагностика', renderDiag); return; }
 
   $('wallet').textContent = fmt(handTotal());
   const cashN = DB.accounts.filter(a=>a.kind==='cash').length;
@@ -1590,6 +1554,8 @@ function renderView(){
     $('forecast').style.display='none';
     safe('год', renderYear);
     safe('сравнение периодов', renderPeriodComparison);
+  } else if(proPage==='ledger'){
+    safe('история', () => renderHistory(scope));
   } else {
     safe('финансовый обзор', () => renderProDashboard(inc, exp));
     safe('прогноз', () => renderForecast(inc - exp));
@@ -1625,15 +1591,16 @@ function proProjection(horizon=30){
     const base=new Date(today.getFullYear(),today.getMonth()+m,1);
     const ym=proISO(base).slice(0,7);
     DB.plans.forEach(p=>{
-      if(p.lastDone===ym||!Number.isFinite(Number(p.sum))||Number(p.sum)<=0)return;
-      if(DB.txs.some(t=>t.date.slice(0,7)===ym&&t.type===p.type&&t.sum===p.sum&&t.note===p.name+' (по плану)'))return;
+      if(!Number.isFinite(Number(p.sum))||Number(p.sum)<=0)return;
       const d=effDate(p,base.getFullYear(),base.getMonth());
+      if(KassaFinance.planOccurrenceDone(p,ym,DB.txs,proISO(d)))return;
       if(d<today){if(m!==0||p.type==='inc')return;d.setTime(today.getTime());}
       const day=Math.round((d-today)/86400000);
       if(day<=horizon)events.push({day,date:proISO(d),name:p.name,type:p.type,sum:Number(p.sum)});
     });
   }
   events.sort((a,b)=>a.day-b.day||(a.type==='exp'?-1:1)-(b.type==='exp'?-1:1));
+  KassaFinance.creditForecastEvents(Array.isArray(DB.settings.proCreditLines)?DB.settings.proCreditLines:[],proISO(today),horizon,DB.plans).forEach(e=>events.push(e));
   // Future-dated ledger entries are already recorded; include them in the forecast, not today's cash.
   proActualFutureEvents(today,horizon).forEach(e=>events.push(e));
   events.sort((a,b)=>a.day-b.day||(a.type==='exp'?-1:1)-(b.type==='exp'?-1:1));
@@ -1663,7 +1630,7 @@ function renderLoanManager(box,debts){
   $('proDebtAdd').onclick=()=>{try{if(!$('proDebtBalance').value.trim())throw Error('Укажи остаток долга');const d=KassaFinance.loanDetails({...((editing>=0&&debts[editing])||{}),name:$('proDebtName').value,balance:Number($('proDebtBalance').value),annual:$('v3DebtAnnual').value,months:$('v3DebtMonths').value});if(editing<0&&d.balance<=0)throw Error('Для нового кредита укажи положительный остаток');DB.settings.proDebts=editing<0?[...debts,d]:debts.map((x,i)=>i===editing?d:x);save();render();}catch(e){alert(e.message);}};
   box.querySelectorAll('[data-loan-edit]').forEach(b=>b.onclick=()=>{editing=Number(b.dataset.loanEdit);const d=debts[editing];$('v3DebtFormTitle').textContent='Изменить кредит';$('proDebtName').value=d.name;$('proDebtBalance').value=d.balance;$('v3DebtAnnual').value=d.annual??'';$('v3DebtMonths').value=d.months??'';$('proDebtAdd').textContent='Сохранить';$('v3DebtCancel').hidden=false;$('v3DebtForm').scrollIntoView({block:'start'});});
   box.querySelectorAll('[data-loan-delete]').forEach(b=>b.onclick=()=>{if(confirm('Удалить кредит и его историю погашений из учёта?')){DB.settings.proDebts=debts.filter((_,i)=>i!==Number(b.dataset.loanDelete));save();render();}});
-  box.querySelectorAll('[data-loan-calc]').forEach(b=>b.onclick=()=>{const d=debts[Number(b.dataset.loanCalc)];$('proLoanCalc').hidden=false;$('loanPrincipal').value=d.balance;$('loanAnnual').value=d.annual;$('loanMonths').value=d.months;$('loanExtra').value=0;$('loanRun').click();$('proLoanCalc').scrollIntoView({block:'start',behavior:'smooth'});});
+  box.querySelectorAll('[data-loan-calc]').forEach(b=>b.onclick=()=>{const d=debts[Number(b.dataset.loanCalc)];$('proLoanCalc').hidden=false;$('loanPrincipal').value=d.balance;$('loanAnnual').value=d.annual;$('loanMonths').value=d.months;$('loanExtra').value=0;$('loanLump').value=0;$('loanLumpResult').textContent='';$('loanRun').click();$('proLoanCalc').scrollIntoView({block:'start',behavior:'smooth'});});
   box.querySelectorAll('[data-loan-payment]').forEach(b=>b.onclick=()=>{const i=Number(b.dataset.loanPayment),form=b.closest('.pro-form');try{const total=form.querySelector('[data-payment-total]').value,principal=form.querySelector('[data-payment-principal]').value;if(!total.trim()||!principal.trim())throw Error('Введи обе суммы, включая ноль, если основной долг не погашался');const d=KassaFinance.recordLoanPayment(debts[i],{date:form.querySelector('[data-payment-date]').value,total:Number(total),principal:Number(principal)},today);if(!confirm('Сохранить погашение? Остаток долга: '+fmt(d.balance)+'. Денежная операция не создаётся.'))return;DB.settings.proDebts=debts.map((x,j)=>i===j?d:x);save();render();}catch(e){alert(e.message);}});
 }
 function renderProPlanning(){
@@ -1672,21 +1639,21 @@ function renderProPlanning(){
   const min=Math.min(0,...p.points.map(x=>x.balance)),max=Math.max(1,...p.points.map(x=>x.balance)),span=max-min||1;
   const coords=p.points.map((x,i)=>(12+x.day/30*296).toFixed(1)+','+(112-(x.balance-min)/span*96).toFixed(1)).join(' ');
   const row=(k,v)=>'<div class="pro-row"><span>'+esc(k)+'</span><strong class="pro-sensitive">'+esc(v)+'</strong></div>';
-  $('proPlanning').innerHTML='<div class="pro-block" id="proPlanFact"><h3>План и факт · '+esc(MONTHS[now.getMonth()])+'</h3>'+row('Доходы по плану',fmt(pf.plannedIncome))+row('Получено',fmt(pf.income))+row('Расходы по плану',fmt(pf.plannedExpense))+row('Потрачено',fmt(pf.expense))+row('Разница расходов с планом',signFmt(pf.plannedExpense-pf.expense))+'<p class="pro-caption">План — сумма регулярных платежей. Факт — все записанные операции текущего месяца, поэтому незапланированные покупки тоже учитываются.</p></div>'+'<div class="pro-block" id="proForecast30"><h3>План на ближайшие 30 дней</h3><div class="pro-kicker">Остаток по записанным планам</div><svg class="pro-chart" viewBox="0 0 320 132" role="img" aria-label="Прогноз остатка на 30 дней"><path d="M12 112H308" stroke="currentColor" opacity=".2"/><polyline points="'+coords+'" fill="none" stroke="#569bd9" stroke-width="2.5"/><text x="12" y="128">Сегодня</text><text x="260" y="128">30 дней</text></svg>'+row('Прогноз через 30 дней',fmt(p.points.at(-1).balance))+'<p class="pro-caption">Только записанные регулярные платежи, без незапланированных расходов.</p></div>'+
+  $('proPlanning').innerHTML='<div class="pro-block" id="proPlanFact"><h3>План и факт · '+esc(MONTHS[now.getMonth()])+'</h3>'+row('Доходы по плану',fmt(pf.plannedIncome))+row('Получено',fmt(pf.income))+row('Расходы по плану',fmt(pf.plannedExpense))+row('Потрачено',fmt(pf.expense))+row('Разница расходов с планом',signFmt(pf.plannedExpense-pf.expense))+'<p class="pro-caption">План — сумма регулярных платежей. Факт — все записанные операции текущего месяца, поэтому незапланированные покупки тоже учитываются.</p></div>'+'<div class="pro-block" id="proForecast30"><h3>План на ближайшие 30 дней</h3><div class="pro-kicker">Остаток по записанным планам</div><svg class="pro-chart" viewBox="0 0 320 132" role="img" aria-label="Прогноз остатка на 30 дней"><path d="M12 112H308" stroke="currentColor" opacity=".2"/><polyline points="'+coords+'" fill="none" stroke="#569bd9" stroke-width="2.5"/><text x="12" y="128">Сегодня</text><text x="260" y="128">30 дней</text></svg>'+row('Прогноз через 30 дней',fmt(p.points.at(-1).balance))+'<p class="pro-caption">Записанные планы, будущие операции и включённые минимальные платежи по картам. Без незапланированных расходов.</p></div>'+
   '<div class="pro-block" id="proPlanPayments"><h3>Ближайшие платежи</h3>'+(p.events.length?p.events.slice(0,15).map(e=>row(e.date.slice(8)+'.'+e.date.slice(5,7)+' · '+e.name,(e.type==='inc'?'+':'−')+fmt(e.sum))).join(''):'<p class="pro-empty">Добавь зарплату и обязательные платежи.</p>')+'<button class="pro-switch" id="proEditPlans">Управлять платежами</button></div>'+
   '<div class="pro-block" id="proDailyPlan"><h3>Бюджет до поступления</h3>'+row('Доступно',fmt(p.available))+row('Обязательные расходы',fmt(p.obligations))+row('Неснижаемый резерв',fmt(p.reserve))+row('Расчёт на день',p.next?fmt(p.daily):'Укажи доход')+'<div class="pro-form"><label for="proReserve">Резерв, который нельзя тратить</label><input id="proReserve" type="number" min="0" step="0.01" value="'+p.reserve+'"><button class="pro-switch" id="proSaveReserve">Сохранить резерв</button></div></div>'+
   '<div class="pro-block" id="proSimulator"><h3>Симулятор покупки</h3><div class="pro-form"><label for="proPurchase">Стоимость покупки</label><input id="proPurchase" type="number" min="0" step="0.01" placeholder="0"><div id="proPurchaseResult" aria-live="polite"></div></div><p class="pro-caption">Расчёт не создаёт операцию. Учитывает записанные обязательства и резерв.</p></div>'+
   '<div class="pro-block" id="proDebtBlock"></div>';
   const loan=document.createElement('div');loan.className='pro-block';loan.id='proLoanCalc';
-  loan.innerHTML='<h3>Кредитный калькулятор</h3><div class="pro-form"><label for="loanPrincipal">Остаток основного долга</label><input id="loanPrincipal" type="number" min="1" inputmode="decimal"><label for="loanAnnual">Годовая ставка, %</label><input id="loanAnnual" type="number" min="0" max="100" step="0.01"><label for="loanMonths">Оставшийся срок, месяцев</label><input id="loanMonths" type="number" min="1" max="600"><label for="loanExtra">Дополнительно каждый месяц</label><input id="loanExtra" type="number" min="0" value="0"><button class="pro-switch" id="loanRun">Рассчитать</button><div id="loanResult" aria-live="polite">Введи условия кредита.</div></div><p class="pro-caption">Приблизительный расчёт аннуитетного кредита с сокращением срока. Без комиссий, страховки и ежедневного начисления. Не изменяет баланс.</p>';
+  loan.innerHTML='<h3>Кредитный калькулятор</h3><div class="pro-form"><label for="loanPrincipal">Остаток основного долга</label><input id="loanPrincipal" type="number" min="1" inputmode="decimal"><label for="loanAnnual">Годовая ставка, %</label><input id="loanAnnual" type="number" min="0" max="100" step="0.01"><label for="loanMonths">Оставшийся срок, месяцев</label><input id="loanMonths" type="number" min="1" max="600"><label for="loanExtra">Дополнительно каждый месяц</label><input id="loanExtra" type="number" min="0" value="0"><button class="pro-switch" id="loanRun">Рассчитать ежемесячную доплату</button><div id="loanResult" aria-live="polite">Введи условия кредита.</div><h4>Разовое досрочное погашение</h4><label for="loanLump">Взнос сейчас (в основной долг)</label><input id="loanLump" type="number" min="0" step="0.01" value="0" inputmode="decimal"><button type="button" class="pro-switch" id="loanLumpRun">Сравнить два варианта</button><div id="loanLumpResult" aria-live="polite"></div></div><p class="pro-caption">Приблизительный расчёт аннуитетного кредита с сокращением срока. Без комиссий, страховки и ежедневного начисления. Не изменяет баланс.</p>';
   $('proPlanning').appendChild(loan);
   const credit=document.createElement('div');credit.className='pro-block';credit.id='proCreditLines';
   const lines=Array.isArray(DB.settings.proCreditLines)?DB.settings.proCreditLines:[];
-  credit.innerHTML='<h3>Кредитные карты и линии</h3><p class="pro-caption">Кредитный лимит не считается собственными деньгами. Указывай задолженность на текущую дату.</p>'+lines.map((l,i)=>'<div class="pro-block"><h3>'+esc(l.name)+'</h3>'+row('Лимит',fmt(l.limit))+row('Задолженность',fmt(l.used))+row('Доступный кредит',fmt(Math.max(0,l.limit-l.used)))+row('Использовано',Math.round(l.used/l.limit*100)+'%')+(l.due?row('Дата платежа',l.due):'')+row('Минимальный платёж',fmt(l.minimum||0))+(l.graceDue?row('Срок льготного периода',l.graceDue):'')+(l.graceAmount>0?row('Сумма для льготного периода',fmt(l.graceAmount)):'')+'<button class="pro-switch pro-credit-update" data-i="'+i+'">Изменить карту</button> <button class="pro-link pro-credit-delete" data-i="'+i+'">Удалить</button></div>').join('')+'<div class="pro-form" id="v3CreditForm"><h4 id="v3CreditTitle">Новая кредитная карта</h4><label for="creditName">Название карты или линии</label><input id="creditName" maxlength="80"><label for="creditLimit">Кредитный лимит</label><input id="creditLimit" type="number" min="1" inputmode="decimal"><label for="creditUsed">Текущая задолженность</label><input id="creditUsed" type="number" min="0" value="0"><label for="creditMin">Минимальный платёж</label><input id="creditMin" type="number" min="0" value="0"><label for="creditDue">Дата платежа</label><input id="creditDue" type="date"><label for="creditGraceDue">Льготный период до (по данным банка)</label><input id="creditGraceDue" type="date"><label for="creditGraceAmount">Сумма для сохранения льготного периода</label><input id="creditGraceAmount" type="number" min="0" step="0.01"><button class="pro-switch" id="creditAdd">Добавить кредитную линию</button><button class="pro-link" id="creditCancelEdit" hidden>Отмена редактирования</button></div><p class="pro-caption">Долг учитывается в чистом капитале. Платежи для прогноза добавляй в регулярные планы отдельно. Не дублируй эту же задолженность в обычных кредитах.</p>';
+  credit.innerHTML='<h3>Кредитные карты и линии</h3><p class="pro-caption">Кредитный лимит не считается собственными деньгами. Указывай задолженность на текущую дату.</p>'+lines.map((l,i)=>'<div class="pro-block"><h3>'+esc(l.name)+'</h3>'+row('Лимит',fmt(l.limit))+row('Задолженность',fmt(l.used))+row('Доступный кредит',fmt(Math.max(0,l.limit-l.used)))+row('Использовано',Math.round(l.used/l.limit*100)+'%')+(l.due?row('Дата платежа',l.due):'')+row('Минимальный платёж',fmt(l.minimum||0))+(l.forecastMinimum?'<p class="pro-caption">'+(DB.plans.some(p=>p.type==='exp'&&KassaFinance.recurringKey(p.name)===KassaFinance.recurringKey(l.name))?'Учтён одноимённый регулярный план, отдельный прогноз отключён.':'Минимальный платёж включён в прогноз по указанной дате.')+'</p>':'')+(l.graceDue?row('Срок льготного периода',l.graceDue):'')+(l.graceAmount>0?row('Сумма для льготного периода',fmt(l.graceAmount)):'')+'<button class="pro-switch pro-credit-update" data-i="'+i+'">Изменить карту</button> <button class="pro-link pro-credit-delete" data-i="'+i+'">Удалить</button></div>').join('')+'<div class="pro-form" id="v3CreditForm"><h4 id="v3CreditTitle">Новая кредитная карта</h4><label for="creditName">Название карты или линии</label><input id="creditName" maxlength="80"><label for="creditLimit">Кредитный лимит</label><input id="creditLimit" type="number" min="1" inputmode="decimal"><label for="creditUsed">Текущая задолженность</label><input id="creditUsed" type="number" min="0" value="0"><label for="creditMin">Минимальный платёж</label><input id="creditMin" type="number" min="0" value="0"><label for="creditDue">Дата платежа</label><input id="creditDue" type="date"><label for="creditGraceDue">Льготный период до (по данным банка)</label><input id="creditGraceDue" type="date"><label for="creditGraceAmount">Сумма для сохранения льготного периода</label><input id="creditGraceAmount" type="number" min="0" step="0.01"><label class="v3-credit-forecast"><input id="creditForecastMinimum" type="checkbox"> Включить минимальный платёж в прогноз</label><p class="pro-caption">Включай, только если этот платёж ещё не учтён в другом плане или будущей операции. Одноимённые регулярные планы исключают повторный учёт. После оплаты обнови сумму и дату по банку.</p><button class="pro-switch" id="creditAdd">Добавить кредитную линию</button><button class="pro-link" id="creditCancelEdit" hidden>Отмена редактирования</button></div><p class="pro-caption">Долг учитывается в чистом капитале. Минимальный платёж можно включить в прогноз; льготная сумма остаётся напоминанием. Не дублируй задолженность в обычных кредитах.</p>';
   $('proPlanning').appendChild(credit);
   const overview=KassaFinance.creditOverview(debts,lines);
   const creditCenter=document.createElement('section');creditCenter.id='proCreditCenter';creditCenter.className='pro-block';
-  creditCenter.innerHTML='<div class="v3-plan-heading"><h3>Кредитный центр</h3><span>'+esc((debts.length+lines.length)+' продуктов')+'</span></div><div class="pro-kicker">Общая задолженность</div><div class="v3-credit-total pro-sensitive">'+esc(fmt(overview.totalDebt))+'</div>'+(debts.length?row('Кредиты и займы',fmt(overview.loanDebt)):'')+(lines.length?row('Кредитные карты',fmt(overview.creditDebt))+row('Неиспользованные кредитные лимиты',fmt(overview.availableCredit))+row('Минимальные платежи по картам',fmt(overview.minimum)):'')+'<div class="v3-plan-actions"><button class="pro-switch" data-jump="proDebtBlock">Мои кредиты</button><button class="pro-switch" data-jump="proCreditLines">Кредитные карты</button><button class="pro-switch" data-jump="proLoanCalc">Досрочное погашение</button></div><p class="pro-caption">Кредитные лимиты не входят в собственные деньги. Платежи добавляются в прогноз через регулярные планы, чтобы не считать их дважды.</p>';
+  creditCenter.innerHTML='<div class="v3-plan-heading"><h3>Кредитный центр</h3><span>'+esc((debts.length+lines.length)+' продуктов')+'</span></div><div class="pro-kicker">Общая задолженность</div><div class="v3-credit-total pro-sensitive">'+esc(fmt(overview.totalDebt))+'</div>'+(debts.length?row('Кредиты и займы',fmt(overview.loanDebt)):'')+(lines.length?row('Кредитные карты',fmt(overview.creditDebt))+row('Неиспользованные кредитные лимиты',fmt(overview.availableCredit))+row('Минимальные платежи по картам',fmt(overview.minimum)):'')+'<div class="v3-plan-actions"><button class="pro-switch" data-jump="proDebtBlock">Мои кредиты</button><button class="pro-switch" data-jump="proCreditLines">Кредитные карты</button><button class="pro-switch" data-jump="proLoanCalc">Досрочное погашение</button></div><p class="pro-caption">Кредитные лимиты не входят в собственные деньги. Прогноз включает регулярные планы и отдельно включённые минимальные платежи по картам.</p>';
   $('proPlanning').prepend(creditCenter);
   creditCenter.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>$(b.dataset.jump).scrollIntoView({block:'start',behavior:'smooth'}));
   const calendar=document.createElement('section');calendar.id='proCalendarV3';calendar.className='pro-block';
@@ -1702,18 +1669,27 @@ function renderProPlanning(){
   };
   calendar.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>chooseDay(Number(b.dataset.day)));chooseDay(0);
   let creditEditing=-1;
-  $('creditCancelEdit').onclick=()=>{creditEditing=-1;$('v3CreditTitle').textContent='Новая кредитная карта';['creditName','creditLimit','creditDue','creditGraceDue','creditGraceAmount'].forEach(id=>$(id).value='');$('creditUsed').value='0';$('creditMin').value='0';$('creditAdd').textContent='Добавить кредитную линию';$('creditCancelEdit').hidden=true;};
-  $('creditAdd').onclick=()=>{const name=$('creditName').value.trim(),limit=Number($('creditLimit').value),used=Number($('creditUsed').value),minimum=Number($('creditMin').value),due=$('creditDue').value,graceDue=$('creditGraceDue').value,graceAmount=Number($('creditGraceAmount').value);if(!name||![limit,used,minimum,graceAmount].every(Number.isFinite)||limit<=0||used<0||minimum<0||graceAmount<0){alert('Проверь название, лимит и суммы');return;}const next={...(creditEditing>=0?lines[creditEditing]:{}),name,limit,used,minimum,due,graceDue,graceAmount};DB.settings.proCreditLines=creditEditing<0?[...lines,next]:lines.map((l,i)=>i===creditEditing?next:l);save();render();};
-  credit.querySelectorAll('.pro-credit-update').forEach(b=>b.onclick=()=>{creditEditing=Number(b.dataset.i);const l=lines[creditEditing];$('v3CreditTitle').textContent='Изменить кредитную карту';for(const [id,value] of Object.entries({creditName:l.name,creditLimit:l.limit,creditUsed:l.used,creditMin:l.minimum||0,creditDue:l.due||'',creditGraceDue:l.graceDue||'',creditGraceAmount:l.graceAmount||''}))$(id).value=value;$('creditAdd').textContent='Сохранить карту';$('creditCancelEdit').hidden=false;$('v3CreditForm').scrollIntoView({block:'start'});});
+  $('creditCancelEdit').onclick=()=>{creditEditing=-1;$('v3CreditTitle').textContent='Новая кредитная карта';['creditName','creditLimit','creditDue','creditGraceDue','creditGraceAmount'].forEach(id=>$(id).value='');$('creditUsed').value='0';$('creditMin').value='0';$('creditForecastMinimum').checked=false;$('creditAdd').textContent='Добавить кредитную линию';$('creditCancelEdit').hidden=true;};
+  $('creditAdd').onclick=()=>{const name=$('creditName').value.trim(),limit=Number($('creditLimit').value),used=Number($('creditUsed').value),minimum=Number($('creditMin').value),due=$('creditDue').value,graceDue=$('creditGraceDue').value,graceAmount=Number($('creditGraceAmount').value);if(!name||![limit,used,minimum,graceAmount].every(Number.isFinite)||limit<=0||used<0||minimum<0||graceAmount<0){alert('Проверь название, лимит и суммы');return;}const forecastMinimum=$('creditForecastMinimum').checked;if(forecastMinimum&&used>0&&minimum>0&&!due){alert('Для прогноза укажи дату минимального платежа');return;}const next={...(creditEditing>=0?lines[creditEditing]:{}),name,limit,used,minimum,due,graceDue,graceAmount,forecastMinimum};DB.settings.proCreditLines=creditEditing<0?[...lines,next]:lines.map((l,i)=>i===creditEditing?next:l);save();render();};
+  credit.querySelectorAll('.pro-credit-update').forEach(b=>b.onclick=()=>{creditEditing=Number(b.dataset.i);const l=lines[creditEditing];$('v3CreditTitle').textContent='Изменить кредитную карту';for(const [id,value] of Object.entries({creditName:l.name,creditLimit:l.limit,creditUsed:l.used,creditMin:l.minimum||0,creditDue:l.due||'',creditGraceDue:l.graceDue||'',creditGraceAmount:l.graceAmount||''}))$(id).value=value;$('creditForecastMinimum').checked=l.forecastMinimum===true;$('creditAdd').textContent='Сохранить карту';$('creditCancelEdit').hidden=false;$('v3CreditForm').scrollIntoView({block:'start'});});
   credit.querySelectorAll('.pro-credit-delete').forEach(b=>b.onclick=()=>{if(confirm('Удалить кредитную линию из учёта?')){DB.settings.proCreditLines=lines.filter((_,i)=>i!==Number(b.dataset.i));save();render();}});
 
   $('loanRun').onclick=()=>{try{
+    if(['loanPrincipal','loanAnnual','loanMonths','loanExtra'].some(id=>!$(id).value.trim()))throw Error('Заполни все условия кредита');
     const args=['loanPrincipal','loanAnnual','loanMonths','loanExtra'].map(id=>Number($(id).value));
     const v=proLoanCalculate(...args),schedule=KassaFinance.loanSchedule(...args);
     $('loanResult').innerHTML=row('Обычный платёж',fmt(v.payment))+row('Проценты без досрочного',fmt(v.interest))+row('Проценты с досрочным',fmt(v.extraInterest))+row('Экономия',fmt(v.saved))+row('Новый срок',v.months+' мес.')+row('Сокращение срока',v.shorter+' мес.')+'<details class="v3-loan-schedule"><summary>График погашения · '+schedule.length+' мес.</summary><div class="v3-schedule-scroll"><table><thead><tr><th>Мес.</th><th>Платёж</th><th>Долг</th><th>Проценты</th><th>Остаток</th></tr></thead><tbody>'+schedule.map(r=>'<tr><td>'+r.month+'</td>'+[r.payment,r.principal,r.interest,r.balance].map(n=>'<td class="pro-sensitive">'+esc(fmt(n))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div></details>';
   }catch(e){$('loanResult').textContent=e.message;}};
 
-  $('proEditPlans').onclick=()=>{proPage='tools';viewMode='month';DB.settings.hidden.plans=false;DB.settings.collapsed.plans=false;applyAllSecs();render();$('addPlanBtn').scrollIntoView({block:'center'});};
+  $('loanLumpRun').onclick=()=>{try{
+    if(['loanPrincipal','loanAnnual','loanMonths','loanLump'].some(id=>!$(id).value.trim()))throw Error('Заполни условия кредита и сумму взноса');
+    const s=KassaFinance.prepaymentScenarios(...['loanPrincipal','loanAnnual','loanMonths','loanLump'].map(id=>Number($(id).value)));
+    const block=(title,x)=>'<div class="v3-goal"><h4>'+title+'</h4>'+row('Платёж в месяц',fmt(x.payment))+row('Оставшийся срок',x.months+' мес.')+row('Будущие проценты',fmt(x.interest))+row('Экономия процентов',fmt(x.saved))+'</div>';
+    $('loanLumpResult').innerHTML=row('Остаток после взноса',fmt(s.remaining))+row('Проценты без взноса',fmt(s.baseline.interest))+block('Сократить срок',s.shorter)+block('Уменьшить платёж',s.lower)+'<p class="pro-caption">Взнос сразу уменьшает основной долг, до следующего начисления процентов. Аннуитетная модель, без страховок и комиссий. Реальный график уточняй у банка. Деньги не списываются.</p>';
+  }catch(e){$('loanLumpResult').textContent=e.message;}};
+  for(const id of ['loanPrincipal','loanAnnual','loanMonths','loanLump'])$(id).addEventListener('input',()=>{$('loanLumpResult').textContent='';});
+
+  $('proEditPlans').onclick=()=>openTool('plans');
   $('proSaveReserve').onclick=()=>{const v=Number($('proReserve').value);if(!Number.isFinite(v)||v<0)return;DB.settings.proReserve=v;save();render();};
   const simulate=()=>{const v=Number($('proPurchase').value);if(!Number.isFinite(v)||v<0)return;const left=p.free-v;$('proPurchaseResult').innerHTML=row('После покупки и резерва',fmt(left))+row('На день после покупки',p.next?fmt(Math.max(0,left/p.days)):'—')+'<p class="pro-caption">'+(left<0?'Покупка превышает расчётный свободный остаток.':'Покупка помещается в записанный план. Неучтённые расходы могут изменить результат.')+'</p>';};
   $('proPurchase').oninput=simulate;simulate();
@@ -1762,12 +1738,29 @@ function renderProTrend(){
   if(window.KassaReact?.mountTrend){try{window.KassaReact.mountTrend(box,{rows,currency:DB.settings.cur,initial:5,max,onOpen:i=>{viewYear=rows[i].year;viewMonth=rows[i].month;proPage='home';viewMode='month';render();proScrollTop();}});}catch(e){console.warn('React trend fallback',e);}}
   return box;
 }
+function openExpenseCategory(category){
+  ledgerMode='month';proHistoryFilter='exp';proHistoryAccount='';proHistoryCategory=category;searchQ='';
+  $('searchIn').value='';$('searchClear').style.display='none';
+  $('tabHistory').click();
+}
+function renderExpenseCategories(box,{rows,total}){
+  const onOpen=category=>openExpenseCategory(category),onAnalytics=()=>$('tabYear').click();
+  let expanded=false;
+  function fallback(){
+    box.innerHTML='<h3>Куда уходят деньги</h3>'+proExpenseDonut(rows.map(r=>[r.category,r.amount]),total)+(rows.length?rows.slice(0,expanded?rows.length:4).map((r,i)=>'<button type="button" class="v3-category-drill" data-category-index="'+i+'"><span>'+esc(r.category)+'<small>'+r.count+' оп. · '+Math.round(r.share)+'%</small></span><strong class="pro-sensitive">'+esc(fmt(r.amount))+' ›</strong></button><div class="pro-mini"><i style="width:'+Math.min(100,r.share)+'%"></i></div>').join(''):'<p class="pro-empty">Пока нет расходов.</p>')+(rows.length>4?'<button type="button" class="pro-link" id="proMoreCategories" aria-expanded="'+expanded+'">'+(expanded?'Свернуть':'Все категории · '+rows.length)+'</button> ':'')+'<button type="button" class="pro-link" id="proAnalytics">Вся аналитика →</button>';
+    box.querySelectorAll('[data-category-index]').forEach(b=>b.onclick=()=>onOpen(rows[Number(b.dataset.categoryIndex)].category));
+    const more=box.querySelector('#proMoreCategories');if(more)more.onclick=()=>{expanded=!expanded;fallback();box.querySelector('#proMoreCategories')?.focus();};
+    box.querySelector('#proAnalytics').onclick=onAnalytics;
+  }
+  fallback();
+  if(window.KassaReact?.mountExpenses){try{window.KassaReact.mountExpenses(box,{rows,total,currency:DB.settings.cur,onOpen,onAnalytics});}catch(e){console.warn('React expenses fallback',e);}}
+}
 function renderProDashboard(inc,exp){
+  window.KassaReact?.unmountAll?.();
   const scope=monthTx(viewYear,viewMonth), balances=proMonthBalances(viewYear,viewMonth), {liquid,saved,invested}=balances;
   const projection=proProjection();
   const overview=KassaFinance.dashboardOverview(balances,!!DB.settings.proSimple,proDebts(),Array.isArray(DB.settings.proCreditLines)?DB.settings.proCreditLines:[],projection.events);
-  const cats=new Map();scope.filter(t=>t.type==='exp').forEach(t=>cats.set(t.cat,(cats.get(t.cat)||0)+t.sum));
-  const top=[...cats].sort((a,b)=>b[1]-a[1]).slice(0,4);
+  const breakdown=KassaFinance.expenseBreakdown(scope);
   const recent=[...scope].sort((a,b)=>b.date.localeCompare(a.date)||String(b.id).localeCompare(String(a.id))).slice(0,4);
   const pct=inc+exp>0?inc/(inc+exp)*100:0;
   const now=new Date(), isCurrent=now.getFullYear()===viewYear&&now.getMonth()===viewMonth;
@@ -1777,10 +1770,10 @@ function renderProDashboard(inc,exp){
   const totalLimit=limit.reduce((sum,[k,v])=>sum+Number(v),0), used=scope.filter(t=>t.type==='exp'&&limit.some(([k])=>k===t.cat)).reduce((sum,t)=>sum+t.sum,0);
   const action=(id,icon,label)=>'<button id="'+id+'">'+proIcon(icon)+label+'</button>';
   $('proDashboard').innerHTML='<div class="pro-hero"><div class="pro-kicker">'+ (overview.showCapital?'Чистый капитал':balances.past?'Расчётный остаток на '+balances.cutoff.slice(8)+'.'+balances.cutoff.slice(5,7):balances.future?'Текущий остаток (не прогноз)':'Доступно сейчас')+'</div><div class="pro-big num">'+esc(fmt(overview.primary))+'</div><div class="pro-hero-foot"><div><div class="pro-kicker">'+(overview.showCapital?'Доступно сейчас':'Накопления')+'</div><strong>'+esc(fmt(overview.showCapital?liquid:saved))+'</strong></div><div class="pro-invest"><div class="pro-kicker">'+(overview.showCapital?'Общий долг':balances.past?'Инвестиции · учётная сумма':'Инвестиции')+'</div><strong>'+esc(fmt(overview.showCapital?overview.debt:invested))+'</strong></div></div>'+(balances.past?'<p class="pro-caption" style="color:#c5e0ea;margin-top:12px">По операциям до конца месяца. Начальные остатки без даты и текущие курсы могут влиять на расчёт.</p>':'')+'</div>'+
-  '<div class="pro-actions">'+action('proAdd','plus','Записать операцию')+action('proBank','bank','Выписка')+action('proAccounts','wallet','Счета')+action('proTools','more',DB.settings.proSimple?'Платежи':'Ещё')+'</div>'+
+  '<div class="pro-actions">'+action('proAdd','plus','Записать операцию')+action('proBank','bank','Выписка')+action('proAccounts','wallet','Счета')+action('proTools','more','Ещё')+'</div>'+
   '<div class="pro-block" id="proDaily"><h3>Свободно до поступления</h3><div class="pro-big pro-sensitive">'+esc(projection.next?fmt(projection.daily)+' / день':'—')+'</div><p class="pro-caption">'+(projection.next?'До дохода '+projection.next.date.slice(8)+'.'+projection.next.date.slice(5,7)+' · обязательства '+esc(fmt(projection.obligations)):'Добавь ожидаемый доход и обязательные платежи.')+'</p><button class="pro-link" id="proGoPlan">План и симулятор покупки →</button></div>'+
   '<div class="pro-block" id="proMonthFlow"><h3>Доходы и расходы · '+esc(MONTHS[viewMonth]+' '+viewYear)+'</h3><div class="pro-flow"><div><div class="pro-kicker">Доходы</div><strong style="color:var(--inc)">'+esc(fmt(inc))+'</strong></div><div><div class="pro-kicker">Расходы</div><strong style="color:var(--exp)">'+esc(fmt(exp))+'</strong></div></div><div class="pro-track">'+(inc+exp>0?'<i style="width:'+pct+'%;background:var(--inc)"></i><i style="width:'+(100-pct)+'%;background:var(--exp)"></i>':'')+'</div><div class="pro-row"><span>Разница доходов и расходов</span><strong>'+esc(signFmt(inc-exp))+'</strong></div></div>'+
-  '<div class="pro-block" id="proCategories"><h3>Куда уходят деньги</h3>'+(top.length?top.map(([k,v])=>'<div class="pro-row"><span>'+esc(k)+'</span><strong>'+esc(fmt(v))+'</strong></div><div class="pro-mini"><i style="width:'+Math.min(100,v/exp*100)+'%"></i></div>').join(''):'<div class="pro-empty">Пока нет расходов. Добавь операцию или загрузи выписку.</div>')+'<button class="pro-link" id="proAnalytics">Вся аналитика →</button></div>'+
+  '<div class="pro-block" id="proCategories"><h3>Куда уходят деньги</h3></div>'+
   '<div class="pro-block" id="proBudget"><h3>Контроль бюджета</h3><div class="pro-row"><span>Расходы в день</span><strong>'+esc(fmt(avg))+'</strong></div><div class="pro-row"><span>Остаток по лимитам</span><strong>'+esc(totalLimit?fmt(totalLimit-used):'Не заданы')+'</strong></div><button class="pro-link" id="proLimits">Настроить лимиты →</button></div>'+
   '<div class="pro-block" id="proRecent"><h3>Последние операции</h3>'+(recent.length?recent.map(t=>'<div class="pro-row"><span>'+esc(t.date.slice(8,10)+'.'+t.date.slice(5,7)+' · '+txLabel(t))+'</span><strong>'+esc((t.type==='inc'?'+':t.type==='exp'?'−':'')+fmt(t.sum))+'</strong></div>').join(''):'<div class="pro-empty">История пока пуста.</div>')+'<button class="pro-link" id="proHistory">Открыть историю →</button></div>';
   $('proDaily').style.display=isCurrent?'':'none';
@@ -1788,7 +1781,7 @@ function renderProDashboard(inc,exp){
   const meta=document.createElement('div');meta.className='pro-period-meta';
   meta.innerHTML='<span>'+esc(MONTHS[viewMonth]+' '+viewYear)+' · '+scope.length+' оп.</span><button id="proMonthHistory">Все операции →</button>';
   $('proMonthFlow').querySelector('h3').after(meta);
-  $('proMonthHistory').onclick=()=>{proHistoryFilter='all';proHistoryAccount='';searchQ='';$('searchIn').value='';$('searchClear').style.display='none';$('tabHistory').click();};
+  $('proMonthHistory').onclick=()=>{ledgerMode='month';proHistoryFilter='all';proHistoryAccount='';proHistoryCategory=null;searchQ='';$('searchIn').value='';$('searchClear').style.display='none';$('tabHistory').click();};
   const future=scope.filter(t=>t.date>proISO(now)).length;
   if(future){const p=document.createElement('p');p.className='pro-caption';p.textContent='В итогах месяца есть будущие записи: '+future+'. В текущем остатке они не учтены.';$('proMonthFlow').appendChild(p);}
   if(!isCurrent){const b=document.createElement('button');b.className='pro-link';b.textContent='Вернуться в текущий месяц';b.onclick=()=>{viewYear=now.getFullYear();viewMonth=now.getMonth();render();proScrollTop();};$('proDashboard').prepend(b);}
@@ -1827,15 +1820,14 @@ function renderProDashboard(inc,exp){
   else $('proDashboard').insertBefore($('proDaily'),$('proMonthFlow'));
   $('proDashboard').insertBefore(renderProTrend(),$('proCategories'));
   applyWidgetLayout('home','proDashboard',{current:isCurrent});
-  $('proCategories').querySelector('h3').insertAdjacentHTML('afterend',proExpenseDonut([...cats].sort((a,b)=>b[1]-a[1]),exp));
+  renderExpenseCategories($('proCategories'),breakdown);
   $('proDashboard').querySelectorAll('.pro-big,.pro-hero-foot strong,.pro-flow strong,.pro-row strong').forEach(e=>e.classList.add('pro-sensitive'));
   $('proGoPlan').onclick=()=>$('tabCap').click();
   $('proAdd').onclick=()=>$('addBtn').click();
   $('proBank').onclick=()=>$('bankBtn').click();
   $('proAccounts').onclick=()=>{viewMode='cap';render();proScrollTop();};
-  $('proTools').onclick=()=>{if(DB.settings.proSimple){$('tabCap').click();return;}proPage='tools';viewMode='month';render();proScrollTop();};
+  $('proTools').onclick=()=>$('tabSet').click();
   $('proHistory').onclick=()=>$('tabHistory').click();
-  $('proAnalytics').onclick=()=>$('tabYear').click();
   $('proLimits').onclick=()=>$('budgetBtn').click();
 }
 $('proMode').onchange=()=>{DB.settings.proSimple=$('proMode').checked;save();render();};
@@ -1851,25 +1843,60 @@ function renderSavingsGoals(box){
   box.querySelector('[data-new-goal]').onclick=()=>{openAccSheet(null);setAccKind('sav');};
 }
 function renderRecurringV3(box){
-  const subs=KassaFinance.recurringExpenses(DB.txs,proISO(new Date())),total=subs.reduce((n,x)=>n+x.monthly,0);
-  const norm=x=>String(x||'').trim().toLowerCase().replace(/\s+/g,' ').replace(/ \(по плану\)$/,'');
-  const inPlan=x=>DB.plans.some(p=>p.type==='exp'&&norm(p.name)===norm(x.name));
-  box.innerHTML='<h3>Регулярные расходы</h3><p class="pro-caption">Возможные ежемесячные списания, подтверждённые тремя месяцами истории. Это не обязательно подписки.</p>'+(subs.length?'<div class="pro-flow"><div><div class="pro-kicker">В месяц</div><strong class="pro-sensitive">'+esc(fmt(total))+'</strong></div><div><div class="pro-kicker">Оценка за год</div><strong class="pro-sensitive">'+esc(fmt(total*12))+'</strong></div></div>'+subs.map((x,i)=>'<div class="v3-goal"><div class="pro-row"><span>'+esc(x.name)+'</span><strong class="pro-sensitive">'+esc(fmt(x.monthly))+' / мес.</strong></div><p class="pro-caption">'+esc(x.category)+' · 3 месяца подряд · последнее '+esc(x.last)+'</p><div class="pro-row"><span>За год</span><strong class="pro-sensitive">'+esc(fmt(x.annual))+'</strong></div>'+(inPlan(x)?'<p class="pro-caption">Уже в плане</p>':'<button class="pro-switch" data-recurring="'+i+'">Добавить в планы</button>')+'</div>').join(''):'<p class="pro-caption">Пока недостаточно совпадений. Добавляй понятные одинаковые заметки к регулярным платежам.</p>');
-  box.querySelectorAll('[data-recurring]').forEach(b=>b.onclick=()=>{const x=subs[Number(b.dataset.recurring)];if(!x||inPlan(x))return;if(!confirm('Добавить ежемесячный платёж «'+x.name+'»?'))return;
-    const now=proISO(new Date()),lastDone=x.last.slice(0,7)===now.slice(0,7)?now.slice(0,7):'';
-    DB.plans.push({id:uid(),type:'exp',name:x.name,sum:x.monthly,day:x.day,shift:'none',lastDone});save();render();
+  const today=proISO(new Date()),all=KassaFinance.recurringStatus(DB.txs,DB.plans,today,DB.settings.proRecurringIgnored);
+  const subs=all.filter(x=>!x.ignored),hidden=all.filter(x=>x.ignored);
+  const total=subs.reduce((n,x)=>n+x.monthly,0),unplanned=subs.filter(x=>!x.planId);
+  box.innerHTML='<h3>Регулярные расходы</h3><p class="pro-caption">Возможные ежемесячные списания за три месяца истории. Проверь их перед добавлением в прогноз.</p>'+(subs.length?'<div class="pro-flow"><div><div class="pro-kicker">В месяц</div><strong class="pro-sensitive">'+esc(fmt(total))+'</strong></div><div><div class="pro-kicker">Оценка за год</div><strong class="pro-sensitive">'+esc(fmt(total*12))+'</strong></div></div><p class="pro-caption">Ещё не в планах: '+unplanned.length+' · '+esc(fmt(unplanned.reduce((n,x)=>n+x.monthly,0)))+' / мес.</p>'+subs.map((x,i)=>'<div class="v3-goal"><div class="pro-row"><span>'+esc(x.name)+'</span><strong class="pro-sensitive">'+esc(fmt(x.monthly))+' / мес.</strong></div><p class="pro-caption">'+esc(x.category)+' · последнее списание '+esc(x.last)+(x.paidThisMonth?' · в этом месяце уже записано':'')+'</p><div class="pro-row"><span>За год</span><strong class="pro-sensitive">'+esc(fmt(x.annual))+'</strong></div>'+(x.planId?'<p class="pro-caption">Уже в плане</p>':'<button type="button" class="pro-switch" data-recurring="'+i+'">Добавить в планы</button>')+'<button type="button" class="pro-link" data-ignore-recurring="'+i+'">Не регулярный расход</button></div>').join(''):'<p class="pro-caption">Пока нет подтверждённых повторяющихся списаний.</p>')+(hidden.length?'<details><summary>Скрытые предложения · '+hidden.length+'</summary>'+hidden.map((x,i)=>'<div class="pro-row"><span>'+esc(x.name)+'</span><button type="button" class="pro-link" data-restore-recurring="'+i+'">Вернуть</button></div>').join('')+'</details>':'');
+  box.querySelectorAll('[data-recurring]').forEach(b=>b.onclick=()=>{
+    const x=subs[Number(b.dataset.recurring)];if(!x||DB.plans.some(p=>p.type==='exp'&&KassaFinance.recurringKey(p.name)===x.key))return;
+    if(!confirm('Добавить ежемесячный платёж «'+x.name+'» на '+fmt(x.monthly)+'?'))return;
+    DB.plans.push({id:uid(),type:'exp',name:x.name,sum:x.monthly,day:x.day,shift:'none',lastDone:x.paidThisMonth?today.slice(0,7):''});
+    save();render();
+  });
+  const ignored=()=>Array.isArray(DB.settings.proRecurringIgnored)?DB.settings.proRecurringIgnored:[];
+  box.querySelectorAll('[data-ignore-recurring]').forEach(b=>b.onclick=()=>{
+    const x=subs[Number(b.dataset.ignoreRecurring)];if(!x)return;
+    DB.settings.proRecurringIgnored=[...new Set([...ignored(),x.key])];save();render();
+  });
+  box.querySelectorAll('[data-restore-recurring]').forEach(b=>b.onclick=()=>{
+    const x=hidden[Number(b.dataset.restoreRecurring)];if(!x)return;
+    DB.settings.proRecurringIgnored=ignored().filter(k=>k!==x.key);save();render();
   });
 }
+
 function renderInvestmentV3(box){
   const today=proISO(new Date()),accounts=DB.accounts.filter(a=>a.kind==='inv'),items=accounts.map(a=>({a,r:KassaFinance.investmentStats(a,DB.txs,today)})).filter(({a,r})=>r.marked||r.netFunding!==0||r.history.length);
   const total=items.reduce((n,{a,r})=>n+r.current*rateOf(a.cur||DB.settings.cur),0);
   const row=(k,v)=>'<div class="pro-row"><span>'+esc(k)+'</span><strong class="pro-sensitive">'+esc(v)+'</strong></div>';
   box.innerHTML='<h3>Инвестиционный портфель</h3>'+(items.length?'<div class="pro-kicker">Учётная стоимость · по введённым оценкам</div><div class="v3-credit-total pro-sensitive">'+esc(fmt(total))+'</div>'+items.map(({a,r})=>{
     const cur=a.cur||DB.settings.cur,money=n=>fmtC(n,cur),last=r.history.at(-1),first=r.history[0],share=total>0?Math.max(0,Math.min(100,r.current*rateOf(cur)/total*100)):0;
-    return '<div class="v3-goal"><div class="pro-row"><span>'+esc(a.name)+'</span><strong class="pro-sensitive">'+esc(money(r.current))+'</strong></div><div class="pro-mini"><i style="width:'+share+'%"></i></div>'+row('Чистые пополнения и старт',money(r.netFunding))+'<p class="pro-caption">'+(r.marked?(last&&last.value===r.current?'Последняя оценка: '+esc(last.date):'Оценка без подтверждённой даты'):'Текущая оценка не введена; показан учётный остаток.')+'</p>'+(r.periodResult!==null?row('Результат между оценками',money(r.periodResult))+'<p class="pro-caption">'+esc(first.date)+' — '+esc(last.date)+' · за вычетом чистого притока средств между датами.</p>':'<p class="pro-caption">Для сравнения нужны минимум две оценки.</p>')+(r.history.length?'<details><summary>История оценок · '+r.history.length+'</summary>'+r.history.slice().reverse().map(v=>row(v.date,money(v.value))).join('')+'</details>':'')+'<button class="pro-switch" data-mark-invest="'+esc(a.id)+'">Обновить стоимость</button></div>';
+    return '<div class="v3-goal"><div class="pro-row"><span>'+esc(a.name)+'</span><strong class="pro-sensitive">'+esc(money(r.current))+'</strong></div><div class="pro-mini"><i style="width:'+share+'%"></i></div>'+row('Чистые пополнения и старт',money(r.netFunding))+'<p class="pro-caption">'+(r.marked?(last&&last.value===r.current?'Последняя оценка: '+esc(last.date):'Оценка без подтверждённой даты'):'Текущая оценка не введена; показан учётный остаток.')+'</p>'+(r.periodResult!==null?row('Результат между оценками',money(r.periodResult))+'<p class="pro-caption">'+esc(first.date)+' — '+esc(last.date)+' · за вычетом чистого притока средств между датами.</p>':'<p class="pro-caption">Для сравнения нужны минимум две оценки.</p>')+(r.history.length?'<details><summary>История оценок · '+r.history.length+'</summary>'+r.history.slice().reverse().map(v=>row(v.date,money(v.value))).join('')+'</details>':'')+(r.fundingSinceMark!==null&&r.fundingSinceMark!==0?row('Чистые движения после оценки',money(r.fundingSinceMark))+'<p class="pro-caption">Обнови рыночную стоимость: текущая оценка не включает эти движения автоматически.</p>':'')+'<button class="pro-switch" data-mark-invest="'+esc(a.id)+'">Обновить стоимость</button></div>';
   }).join(''):'<p class="pro-caption">Добавь инвестиционный счёт и укажи его текущую стоимость.</p>')+'<button class="pro-switch" id="v3NewInvestment">Новый инвестиционный счёт</button><p class="pro-caption">Ручные оценки, без рыночных котировок. Результат между датами не является процентной или годовой доходностью. Валютные итоги используют текущий заданный курс.</p>';
   box.querySelectorAll('[data-mark-invest]').forEach(b=>b.onclick=()=>{const a=accById(b.dataset.markInvest);if(!a)return;const raw=prompt('Текущая стоимость на сегодня',KassaFinance.hasInvestmentValue(a)?a.value:'');if(raw===null||!raw.trim())return;try{Object.assign(a,KassaFinance.markInvestment(a,parseSum(raw),today,today));save();render();}catch(e){alert(e.message);}});
   box.querySelector('#v3NewInvestment').onclick=()=>{openAccSheet(null);setAccKind('inv');};
+}
+function renderCapitalHistory(box){
+  const today=proISO(new Date()),currency=DB.settings.cur;
+  const balances=proMonthBalances(new Date().getFullYear(),new Date().getMonth());
+  const debt=KassaFinance.creditOverview(proDebts(),Array.isArray(DB.settings.proCreditLines)?DB.settings.proCreditLines:[]).totalDebt;
+  const snapshot=KassaFinance.capitalSnapshot({...balances,debt,date:today,currency,today});
+  const history=KassaFinance.capitalHistory(DB.settings.proCapitalSnapshots,currency,today),rows=history.rows;
+  const money=n=>n===null?'—':fmt(n),row=(label,n)=>'<div class="pro-row"><span>'+esc(label)+'</span><strong class="pro-sensitive">'+esc(money(n))+'</strong></div>';
+  const estimated=DB.accounts.filter(a=>a.kind==='inv'&&!KassaFinance.hasInvestmentValue(a)).length;
+  const stale=DB.accounts.filter(a=>a.kind==='inv'&&KassaFinance.hasInvestmentValue(a)&&((a.valuations||[]).filter(v=>v.cur===(a.cur||'₽')).at(-1)?.date!==today)).length;
+  let chart='';
+  if(rows.length>=2){
+    const min=Math.min(...rows.map(r=>r.net)),max=Math.max(...rows.map(r=>r.net)),range=max-min;
+    const coords=rows.map((r,i)=>(12+i/(rows.length-1)*296).toFixed(2)+','+(range?108-(r.net-min)/range*88:64).toFixed(2)).join(' ');
+    chart='<svg class="pro-chart" viewBox="0 0 320 132" role="img" aria-label="Динамика сохранённого чистого капитала"><polyline points="'+coords+'" fill="none" stroke="var(--sav)" stroke-width="2.5"/><text x="12" y="126">'+esc(rows[0].date.slice(5))+'</text><text x="308" y="126" text-anchor="end">'+esc(rows.at(-1).date.slice(5))+'</text></svg>';
+  }
+  box.innerHTML='<h3>Чистый капитал</h3><div class="v3-credit-total pro-sensitive">'+esc(fmt(snapshot.net))+'</div>'+row('Доступные деньги',snapshot.liquid)+row('Накопления',snapshot.saved)+row('Инвестиции',snapshot.invested)+row('Все активы',snapshot.assets)+row('Задолженность',snapshot.debt)+'<p class="pro-caption">Активы минус долги. Независимо от фильтра счетов. Валюты пересчитаны по заданным текущим курсам.'+(estimated?' Счетов инвестиций без оценки: '+estimated+'.':'')+(stale?' Оценок инвестиций не за сегодня: '+stale+'.':'')+'</p><button type="button" class="pro-switch" id="capitalCapture">'+(rows.some(r=>r.date===today)?'Обновить снимок за сегодня':'Сохранить капитал за сегодня')+'</button><h4>История капитала · '+esc(currency)+'</h4>'+chart+(rows.length?row('Изменение с первой оценки',history.change)+row('Изменение с предыдущей оценки',history.lastChange)+'<details><summary>Сохранённые оценки · '+rows.length+'</summary>'+rows.slice().reverse().map(r=>'<div class="v3-goal">'+row(r.date,r.net)+row('Активы',r.assets)+row('Долги',r.debt)+'</div>').join('')+'</details><button type="button" class="pro-link" id="capitalExport">Выгрузить историю CSV</button>':'<p class="pro-caption">Сохрани первую оценку. История не восстанавливается задним числом.</p>')+'<p class="pro-caption">Изменение капитала включает взносы, расходы, долги и изменения оценок. Это не инвестиционная доходность. История разных базовых валют ведётся отдельно.</p>';
+  $('capitalCapture').onclick=()=>{
+    if(rows.some(r=>r.date===today)&&!confirm('Заменить сохранённую оценку за сегодня?'))return;
+    if((estimated||stale)&&!confirm('Не все инвестиционные оценки актуальны. Сохранить приблизительный капитал?'))return;
+    DB.settings.proCapitalSnapshots=KassaFinance.recordCapitalSnapshot(DB.settings.proCapitalSnapshots,snapshot,today);save();render();
+  };
+  if($('capitalExport'))$('capitalExport').onclick=()=>download('kassa-capital-'+today+'.csv',KassaFinance.encodeCsv([['Дата','Валюта','Деньги','Накопления','Инвестиции','Активы','Долг','Чистый капитал'],...rows.map(r=>[r.date,r.currency,r.liquid,r.saved,r.invested,r.assets,r.debt,r.net])]),'text/csv;charset=utf-8');
 }
 function renderCapital(){
   $('proNewAccount').onclick=()=>openAccSheet(null);
@@ -1913,13 +1940,14 @@ function renderCapital(){
     } else if (a.kind==='sav' && a.goal>0){
       sub = `цель ${fmtC(a.goal,cur)} · ${Math.min(100,Math.max(0,Math.round(bal/a.goal*100)))}%`;
     }
-    if (foreign) sub += ` · ≈ ${fmt(accBalanceBase(a))}`;
+    if (foreign) sub += ` · ≈ ${fmt(a.kind==='inv'?invValBase(a):accBalanceBase(a))}`;
     html += `<div class="acc" data-kind="${esc(a.kind)}" data-id="${a.id}" style="${dim(on)}">
       <div class="acc-top"><span>${a.kind==='cash'?'💳':a.kind==='sav'?'🏦':'📈'}</span><span class="acc-name">${esc(a.name)}${foreign?' · '+cur:''}</span><span class="acc-sum num">${sum}</span></div>
       <div class="acc-sub">${sub}</div>
     </div>`;
   });
   $('capList').innerHTML = html;
+  renderCapitalHistory($('proCapitalHistory'));
   renderSavingsGoals($('proGoals'));
   renderInvestmentV3($('proInvestmentV3'));
   $('capList').querySelectorAll('.acc[data-id]').forEach(el =>
@@ -1932,8 +1960,8 @@ function renderDue(){
   const now = new Date();
   const ym = now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
   const due = DB.plans.filter(p => {
-    if (p.lastDone === ym) return false;
     const e = effDate(p, now.getFullYear(), now.getMonth());
+    if(KassaFinance.planOccurrenceDone(p,ym,DB.txs,proISO(e)))return false;
     return e <= now;
   });
   if (!due.length){ box.innerHTML=''; return; }
@@ -1956,7 +1984,7 @@ function renderDue(){
     DB.txs.push({ id: uid(), type: p.type, sum: p.sum,
       cat: p.type==='inc' ? 'Зарплата' : 'Другое',
       note: p.name + ' (по плану)',
-      date: proISO(e) });
+      planId:p.id,planMonth:ym,date: proISO(e) });
     p.lastDone = now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
     save(); render();
   });
@@ -2288,64 +2316,8 @@ function renderCalendar(scope){
 }
 
 // ---- Регулярные списания (подписки) ----
-function findSubs(){
-  const groups = {};
-  DB.txs.filter(t => t.type==='exp').forEach(t => {
-    const k = merchantKey(t.note) || t.cat;
-    if (!k) return;
-    (groups[k] = groups[k] || []).push(t);
-  });
-  const subs = [];
-  Object.entries(groups).forEach(([k, list]) => {
-    // группируем по похожей сумме (±5%)
-    const buckets = [];
-    list.forEach(t => {
-      const b = buckets.find(b => Math.abs(b.sum - t.sum) <= Math.max(b.sum*0.05, 1));
-      if (b){ b.items.push(t); b.sum = (b.sum*(b.items.length-1) + t.sum)/b.items.length; }
-      else buckets.push({sum: t.sum, items: [t]});
-    });
-    buckets.forEach(b => {
-      const months = new Set(b.items.map(t => t.date.slice(0,7)));
-      if (months.size >= 2){
-        const dates = b.items.map(t=>t.date).sort();
-        subs.push({
-          name: k, sum: Math.round(b.sum*100)/100,
-          months: months.size, times: b.items.length,
-          last: dates[dates.length-1],
-          day: +dates[dates.length-1].slice(8,10),
-          cat: b.items[0].cat
-        });
-      }
-    });
-  });
-  return subs.sort((a,b)=>b.sum-a.sum);
-}
 function renderSubs(){
-  const box = $('subs');
-  const subs = findSubs();
-  if (!subs.length){
-    box.innerHTML = '<div class="plans-empty">Пока не вижу повторяющихся списаний. Они появятся, когда наберётся история за 2+ месяца.</div>';
-    return;
-  }
-  const total = subs.reduce((s,x)=>s+x.sum,0);
-  const inPlan = n => DB.plans.some(p => p.name.toLowerCase() === n.toLowerCase());
-  box.innerHTML =
-    `<div class="plans-empty" style="text-align:left;padding:0 0 10px">Нашёл <b>${subs.length}</b> регулярных списаний примерно на <b class="num">${fmt(total)}</b> в месяц. Это подписки, платежи и всё, что списывается стабильно.</div>` +
-    subs.slice(0,10).map((s,i) => `
-      <div class="sub-row">
-        <div class="sub-info">
-          <div class="sub-name">${esc(s.name)}</div>
-          <div class="sub-sub">${s.times} раз · ${s.months} мес · ${esc(s.cat)} · последний ${s.last.slice(8,10)}.${s.last.slice(5,7)}</div>
-        </div>
-        <div class="sub-sum num">${fmt(s.sum)}</div>
-        ${inPlan(s.name) ? '<span style="color:var(--inc);font-size:18px">✓</span>'
-          : `<button class="chip" data-sub="${i}" style="padding:6px 10px">＋ в план</button>`}
-      </div>`).join('');
-  box.querySelectorAll('[data-sub]').forEach(b => b.onclick = () => {
-    const s = subs[+b.dataset.sub];
-    DB.plans.push({ id: uid(), type:'exp', name: s.name, sum: s.sum, day: s.day, shift:'none' });
-    save(); render();
-  });
+  renderRecurringV3($('subs'));
 }
 
 // ---- Категории: пирог + лимиты ----
@@ -2403,13 +2375,53 @@ function renderChart(scope){
 // ---- Год ----
 function renderPeriodComparison(){
   const box=$('proCompare');if(!box)return;
-  const now=new Date(),today=proISO(now),end=new Date(viewYear,11,31),currentEnd=proISO(end)>today?today:proISO(end),currentStart=proISO(new Date(viewYear,0,1));
-  const previousStart=proISO(new Date(viewYear-1,0,1)),previousEnd=proISO(new Date(viewYear-1,Number(currentEnd.slice(5,7))-1,Math.min(Number(currentEnd.slice(8)),new Date(viewYear-1,Number(currentEnd.slice(5,7)),0).getDate())));
-  const validCurrent=currentStart<=today;
-  box.innerHTML='<h3>Сравнение периодов</h3><div class="v3-compare-presets"><button type="button" class="pro-switch" data-range="month">Месяц к месяцу</button><button type="button" class="pro-switch" data-range="year">Год к году</button></div><div class="v3-compare-inputs"><label>Период с<input id="compareFrom" type="date" max="'+today+'" value="'+(validCurrent?currentStart:today)+'"></label><label>По<input id="compareTo" type="date" max="'+today+'" value="'+currentEnd+'"></label><label>Сравнить с<input id="comparePrevFrom" type="date" max="'+today+'" value="'+(validCurrent?previousStart:today)+'"></label><label>По<input id="comparePrevTo" type="date" max="'+today+'" value="'+(validCurrent?previousEnd:today)+'"></label></div><button id="compareRun" class="pro-switch">Сравнить</button><div id="compareResult" aria-live="polite"></div>';
-  const calc=()=>{try{const range=(a,b)=>({from:$(a).value,to:$(b).value}),r=KassaFinance.comparePeriods(DB.txs,range('compareFrom','compareTo'),range('comparePrevFrom','comparePrevTo'),today);const pct=n=>n===null?'Нет базы сравнения':(n>0?'+':'')+n.toFixed(1)+'%';const metric=(label,a,b,delta)=>'<div class="v3-compare-metric"><span>'+label+'</span><strong class="pro-sensitive">'+esc(fmt(a))+'</strong><small class="pro-sensitive">Было '+esc(fmt(b))+' · '+esc(delta)+'</small></div>';const max=Math.max(1,...r.categories.flatMap(x=>[x.current,x.previous]));$('compareResult').innerHTML='<div class="v3-compare-metrics">'+metric('Доходы',r.current.income,r.previous.income,pct(r.incomeChange))+metric('Расходы',r.current.expense,r.previous.expense,pct(r.expenseChange))+metric('Разница доходов и расходов',r.current.net,r.previous.net,signFmt(r.current.net-r.previous.net))+'</div><p class="pro-caption">'+r.current.days+' дн. против '+r.previous.days+' дн. '+(r.current.days!==r.previous.days?'Периоды разной длины: суммы не нормированы. ':'')+'Будущие записи и внутренние переводы исключены.</p><h4>Изменения по категориям</h4>'+(r.categories.length?r.categories.slice(0,12).map(x=>'<div class="v3-compare-category"><div class="pro-row"><span>'+esc(x.category)+'</span><strong class="pro-sensitive" style="color:'+(x.delta>0?'var(--exp)':'var(--inc)')+'">'+esc(signFmt(x.delta))+'</strong></div><div class="v3-compare-bars"><i style="width:'+100*x.current/max+'%;background:var(--sav)"></i><i style="width:'+100*x.previous/max+'%;background:var(--ink2)"></i></div><small class="pro-sensitive">'+esc(fmt(x.current))+' / '+esc(fmt(x.previous))+'</small></div>').join(''):'<p class="pro-caption">Нет расходов в выбранных периодах.</p>')+'<p class="pro-caption">Цветные полосы — выбранный период, серые — предыдущий.</p>';}catch(e){$('compareResult').textContent=e.message;}};
+  const now=new Date(),today=proISO(now);
+  const y=Math.min(viewYear,now.getFullYear()),end=y===now.getFullYear()?now:new Date(y,11,31);
+  const endYear=end.getFullYear(),endMonth=end.getMonth(),endDay=end.getDate();
+  const priorEnd=new Date(endYear-1,endMonth,Math.min(endDay,new Date(endYear-1,endMonth+1,0).getDate()));
+  box.innerHTML='<h3>Сравнение периодов</h3><div class="v3-compare-presets"><button type="button" class="pro-switch" data-range="month">Месяц к месяцу</button><button type="button" class="pro-switch" data-range="year">Год к году</button></div><div class="v3-compare-inputs"><label>Период с<input id="compareFrom" type="date" max="'+today+'" value="'+proISO(new Date(y,0,1))+'"></label><label>По<input id="compareTo" type="date" max="'+today+'" value="'+proISO(end)+'"></label><label>Сравнить с<input id="comparePrevFrom" type="date" max="'+today+'" value="'+proISO(new Date(y-1,0,1))+'"></label><label>По<input id="comparePrevTo" type="date" max="'+today+'" value="'+proISO(priorEnd)+'"></label></div><button id="compareRun" class="pro-switch">Сравнить</button><div class="v3-compare-presets"><button type="button" class="pro-switch" id="compareTotal" aria-pressed="true">За период</button><button type="button" class="pro-switch" id="compareDaily" aria-pressed="false">В среднем за день</button></div><div id="compareResult" aria-live="polite"></div><button type="button" class="pro-switch" id="compareExport" disabled>↓ Выгрузить отчёт CSV</button>';
+  let report=null,mode='total',expanded=false;
+  const pct=n=>n===null?'Нет базы сравнения':(n>0?'+':'')+n.toFixed(1)+'%';
+  const money=n=>n===null?'—':fmt(n),delta=(a,b)=>a===null||b===null?'—':signFmt(a-b);
+  function openRange(range,category){
+    if(range.from>range.to)return;
+    ledgerMode='custom';ledgerFrom=range.from;ledgerTo=range.to;proHistoryFilter='exp';proHistoryAccount='';proHistoryCategory=category;searchQ='';
+    $('searchIn').value='';$('searchClear').style.display='none';$('tabHistory').click();
+  }
+  function show(){
+    const target=$('compareResult');if(!report)return;
+    const r=report,daily=mode==='daily',a=daily?r.daily.current:r.current,b=daily?r.daily.previous:r.previous;
+    $('compareTotal').setAttribute('aria-pressed',String(!daily));$('compareDaily').setAttribute('aria-pressed',String(daily));
+    const metric=(label,x,z,change)=>'<div class="v3-compare-metric"><span>'+label+'</span><strong class="pro-sensitive">'+esc(money(x))+'</strong><small class="pro-sensitive">Было '+esc(money(z))+' · '+esc(change)+'</small></div>';
+    const rows=r.categories.map(x=>({...x,a:daily?x.currentDaily:x.current,b:daily?x.previousDaily:x.previous})).sort((x,z)=>Math.abs((z.a??0)-(z.b??0))-Math.abs((x.a??0)-(x.b??0)));
+    const max=Math.max(1,...rows.flatMap(x=>[x.a??0,x.b??0]));
+    target.innerHTML='<div class="v3-compare-metrics">'+metric('Доходы',a.income,b.income,pct(daily?r.daily.incomeChange:r.incomeChange))+metric('Расходы',a.expense,b.expense,pct(daily?r.daily.expenseChange:r.expenseChange))+metric('Разница доходов и расходов',a.net,b.net,delta(a.net,b.net))+'</div><p class="pro-caption">'+r.current.days+' дн. против '+r.previous.days+' дн. '+(daily?'Средние за календарный день. ':r.current.days!==r.previous.days?'Периоды разной длины: сравни также средние за день. ':'')+'Будущие записи и внутренние переводы исключены.</p><h4>Изменения по категориям</h4>'+(rows.length?rows.slice(0,expanded?rows.length:8).map((x,i)=>'<div class="v3-compare-category"><div class="pro-row"><span>'+esc(x.category)+'</span><strong class="pro-sensitive" style="color:'+((x.a??0)>(x.b??0)?'var(--exp)':'var(--inc)')+'">'+esc(delta(x.a,x.b))+'</strong></div><div class="v3-compare-bars"><i style="width:'+100*(x.a??0)/max+'%;background:var(--sav)"></i><i style="width:'+100*(x.b??0)/max+'%;background:var(--ink2)"></i></div><small class="pro-sensitive">'+esc(money(x.a))+' / '+esc(money(x.b))+'</small><div class="v3-compare-presets"><button type="button" class="pro-link" data-current="'+i+'">Операции сейчас →</button><button type="button" class="pro-link" data-previous="'+i+'">Операции ранее →</button></div></div>').join(''):'<p class="pro-caption">Нет расходов в выбранных периодах.</p>')+(rows.length>8?'<button type="button" id="compareMore" class="pro-link" aria-expanded="'+expanded+'">'+(expanded?'Свернуть':'Все категории · '+rows.length)+'</button>':'')+'<p class="pro-caption">Цветные полосы — выбранный период, серые — предыдущий.</p>';
+    target.querySelectorAll('[data-current]').forEach(el=>el.onclick=()=>openRange(r.ranges.current,rows[Number(el.dataset.current)].category));
+    target.querySelectorAll('[data-previous]').forEach(el=>el.onclick=()=>openRange(r.ranges.previous,rows[Number(el.dataset.previous)].category));
+    const more=$('compareMore');if(more)more.onclick=()=>{expanded=!expanded;show();$('compareMore')?.focus();};
+  }
+  function calc(){
+    try{
+      const range=(a,b)=>({from:$(a).value,to:$(b).value});
+      report=KassaFinance.periodReport(DB.txs,range('compareFrom','compareTo'),range('comparePrevFrom','comparePrevTo'),today);
+      expanded=false;show();$('compareExport').disabled=false;
+    }catch(e){report=null;$('compareResult').textContent=e.message;$('compareExport').disabled=true;}
+  }
   $('compareRun').onclick=calc;
-  box.querySelectorAll('[data-range]').forEach(b=>b.onclick=()=>{const y=now.getFullYear(),m=now.getMonth(),d=now.getDate(),isMonth=b.dataset.range==='month';$('compareFrom').value=proISO(new Date(y,isMonth?m:0,1));$('compareTo').value=today;$('comparePrevFrom').value=proISO(new Date(isMonth?y:y-1,isMonth?m-1:0,1));const py=isMonth?y:y-1,pm=isMonth?m-1:m;$('comparePrevTo').value=proISO(new Date(py,pm,Math.min(d,new Date(py,pm+1,0).getDate())));calc();});
+  $('compareTotal').onclick=()=>{mode='total';show();};
+  $('compareDaily').onclick=()=>{mode='daily';show();};
+  for(const id of ['compareFrom','compareTo','comparePrevFrom','comparePrevTo'])$(id).onchange=()=>{report=null;$('compareExport').disabled=true;$('compareResult').textContent='Нажми «Сравнить», чтобы обновить отчёт.';};
+  $('compareExport').onclick=()=>{
+    if(!report)return;const r=report;
+    const rows=[['Валюта',DB.settings.cur],['Показатель',r.ranges.current.from+' — '+r.ranges.current.to,r.ranges.previous.from+' — '+r.ranges.previous.to],['Дней',r.current.days,r.previous.days],['Доходы',r.current.income,r.previous.income],['Расходы',r.current.expense,r.previous.expense],['Итог',r.current.net,r.previous.net],['Доходы в день',r.daily.current.income,r.daily.previous.income],['Расходы в день',r.daily.current.expense,r.daily.previous.expense],[],['Категория','Расходы','Расходы ранее','Разница','В день','В день ранее','Разница в день'],...r.categories.map(x=>[x.category,x.current,x.previous,x.delta,x.currentDaily,x.previousDaily,x.dailyDelta])];
+    download('kassa-comparison-'+today+'.csv',KassaFinance.encodeCsv(rows),'text/csv;charset=utf-8');
+  };
+  box.querySelectorAll('[data-range]').forEach(el=>el.onclick=()=>{
+    const isMonth=el.dataset.range==='month',py=isMonth?now.getFullYear():now.getFullYear()-1,pm=isMonth?now.getMonth()-1:now.getMonth();
+    const d=Math.min(now.getDate(),new Date(py,pm+1,0).getDate());
+    $('compareFrom').value=proISO(new Date(now.getFullYear(),isMonth?now.getMonth():0,1));$('compareTo').value=today;
+    $('comparePrevFrom').value=proISO(new Date(py,isMonth?pm:0,1));$('comparePrevTo').value=proISO(new Date(py,pm,d));calc();
+  });
   calc();
 }
 function renderYear(){
@@ -2480,41 +2492,87 @@ function renderYear(){
 }
 
 // ---- История ----
-function renderProTransfers(){
-  const box=$('proTransferReview');if(!box)return;
-  const matches=proTransferCandidates(monthTx(viewYear,viewMonth)).filter(p=>{const a=accById(p.out.src),b=accById(p.in.dst);return a&&b&&(a.cur||DB.settings.cur)===DB.settings.cur&&(b.cur||DB.settings.cur)===DB.settings.cur;});
-  box.style.display=matches.length?'block':'none';
-  box.innerHTML='<h3>Возможные переводы между своими счетами</h3><p class="pro-caption">Совпадают дата и сумма. Подтверди только если обе операции — твой перевод.</p>'+matches.slice(0,15).map((p,i)=>'<div class="pro-row"><span>'+esc(p.out.date+' · '+accById(p.out.src).name+' → '+accById(p.in.dst).name)+'</span><strong>'+esc(fmt(p.out.sum))+'</strong></div><button class="pro-switch pro-pair" data-i="'+i+'">Объединить в перевод</button>').join('');
-  box.querySelectorAll('.pro-pair').forEach(b=>b.onclick=()=>{const p=matches[Number(b.dataset.i)];if(!confirm('Объединить две записи в один внутренний перевод? Остатки счетов сохранятся.'))return;try{storage.safetyCopy('_before_transfer',JSON.stringify(DB));}catch(e){alert('Не удалось создать страховочную копию.');return;}DB.txs=DB.txs.filter(t=>t.id!==p.out.id&&t.id!==p.in.id);DB.txs.push({id:uid(),type:'move',cat:'Перевод',sum:p.out.sum,date:p.out.date,acc:p.out.src,to:p.in.dst,note:'Объединённый банковский перевод',proOriginals:[p.out,p.in]});save();render();});
+function commitGuarded(next,suffix='_before_restore'){
+  try{storage.guardedBatch(next,suffix);DB=next;return true;}catch(e){if(e.code==='STALE_STORAGE')storageWarning(e);alert('Изменения не сохранены. Исходные данные не изменены: '+e.message);return false;}
 }
-function proTransferCandidates(txs){const inc=txs.filter(t=>t.type==='inc'&&t.dst&&t.bank&&/перевод|transfer|сбп|между счет/i.test(t.note||''));return txs.filter(t=>t.type==='exp'&&t.src&&t.bank&&/перевод|transfer|сбп|между счет/i.test(t.note||'')).map(e=>({e,matches:inc.filter(i=>i.dst!==e.src&&i.date===e.date&&Math.round(i.sum*100)===Math.round(e.sum*100))})).filter(x=>x.matches.length===1).filter((x,_,all)=>all.filter(y=>y.matches[0].id===x.matches[0].id).length===1).map(x=>({out:x.e,in:x.matches[0]}));}
+function renderProTransfers(scope){
+  const box=$('proTransferReview');if(!box)return;
+  const ids=new Set(scope.map(t=>t.id));
+  const matches=KassaFinance.transferCandidates(DB.txs).filter(p=>{const a=accById(p.out.src),b=accById(p.in.dst);return ids.has(p.out.id)&&ids.has(p.in.id)&&a&&b&&(a.cur||DB.settings.cur)===DB.settings.cur&&(b.cur||DB.settings.cur)===DB.settings.cur;});
+  box.style.display=matches.length?'block':'none';
+  box.innerHTML='<h3>Возможные переводы между своими счетами</h3><p class="pro-caption">Совпадают дата и сумма. Подтверди только собственный перевод. Неоднозначные пары не предлагаются.</p>'+matches.slice(0,15).map((p,i)=>'<div class="pro-row"><span>'+esc(p.out.date+' · '+accById(p.out.src).name+' → '+accById(p.in.dst).name)+'</span><strong class="pro-sensitive">'+esc(fmt(p.out.sum))+'</strong></div><button class="pro-switch pro-pair" data-i="'+i+'">Объединить в перевод</button>').join('');
+  box.querySelectorAll('.pro-pair').forEach(b=>b.onclick=()=>{
+    const p=matches[Number(b.dataset.i)];if(!confirm('Объединить две записи в один внутренний перевод? Остатки счетов сохранятся.'))return;
+    try{const txs=KassaFinance.mergeTransfer(DB.txs,p.out.id,p.in.id,uid(),DB.accounts,DB.settings.cur);if(commitGuarded({...DB,txs},'_before_transfer'))render();}catch(e){alert(e.message);}
+  });
+}
+function openMergedTransfer(t){
+  if(!confirm('Это объединённый банковский перевод. Восстановить две исходные записи? Для редактирования сначала разъедини перевод.'))return;
+  try{const txs=KassaFinance.splitTransfer(DB.txs,t.id,DB.accounts);if(commitGuarded({...DB,txs},'_before_transfer'))render();}catch(e){alert(e.message);}
+}
+function renderBulkCategory(list){
+  const box=$('ledgerBulk'),eligible=list.filter(t=>['exp','inc'].includes(t.type)),types=[...new Set(eligible.map(t=>t.type))];
+  box.hidden=!eligible.length;
+  if(!eligible.length){box.innerHTML='';return;}
+  box.innerHTML='<summary>Массовое изменение категорий</summary><p class="pro-caption">Изменяет все операции выбранного типа в текущей выборке, включая ещё не показанные. Суммы, даты и счета не меняются.</p><div class="v3-history-account"><label for="bulkType">Тип</label><select id="bulkType">'+types.map(t=>'<option value="'+t+'">'+(t==='inc'?'Доходы':'Расходы')+'</option>').join('')+'</select></div><div class="v3-history-account"><label for="bulkCat">Категория</label><select id="bulkCat"></select></div><button type="button" class="pro-switch" id="bulkApply"></button>';
+  const type=$('bulkType'),cat=$('bulkCat'),apply=$('bulkApply');
+  const update=()=>{cat.replaceChildren(...getCats(type.value).map(x=>new Option(x.n,x.n)));apply.textContent='Изменить '+eligible.filter(t=>t.type===type.value).length+' операций';};
+  type.onchange=update;update();
+  apply.onclick=()=>{
+    const chosen=eligible.filter(t=>t.type===type.value),category=cat.value;if(!category||!chosen.length)return;
+    try{const r=KassaFinance.bulkCategory(DB.txs,chosen.map(t=>t.id),type.value,category);if(!r.changed){alert('Все выбранные операции уже в этой категории.');return;}if(!confirm('Изменить категорию '+r.changed+' операций на «'+category+'»?'))return;
+      if(commitGuarded({...DB,txs:r.rows})){box.open=false;render();}
+    }catch(e){alert(e.message);}
+  };
+}
+
+function proTransferCandidates(txs){return KassaFinance.transferCandidates(txs);}
 function renderHistory(scope){
+  const first=proISO(new Date(viewYear,viewMonth,1)),last=proISO(new Date(viewYear,viewMonth+1,0));
+  const mode=$('ledgerMode'),from=$('ledgerFrom'),to=$('ledgerTo'),error=$('ledgerDateError');
+  mode.value=ledgerMode;$('ledgerDates').hidden=ledgerMode!=='custom';
+  from.value=ledgerFrom||first;to.value=ledgerTo||last;error.textContent='';
+  mode.onchange=()=>{ledgerMode=mode.value;if(ledgerMode==='custom'){ledgerFrom=from.value;ledgerTo=to.value;}render();};
+  $('ledgerApply').onclick=()=>{try{KassaFinance.ledgerScope([],{mode:'custom',from:from.value,to:to.value});ledgerFrom=from.value;ledgerTo=to.value;render();}catch(e){error.textContent=e.message;}};
+  if(ledgerMode!=='month')scope=KassaFinance.ledgerScope(DB.txs,{mode:ledgerMode,year:viewYear,month:viewMonth,from:ledgerFrom,to:ledgerTo});
+  $('ledgerClear').onclick=()=>{ledgerMode='month';ledgerFrom='';ledgerTo='';proHistoryFilter='all';proHistoryAccount='';proHistoryCategory=null;searchQ='';$('searchIn').value='';$('searchClear').style.display='none';render();};
   $('proHistoryAdd').onclick=()=>$('addBtn').click();
   const hist = $('history');
   const filters=[['all','Все'],['inc','Доходы'],['exp','Расходы'],['transfer','Перемещения']];
   $('proHistoryFilters').innerHTML=filters.map(([id,label])=>'<button type="button" data-filter="'+id+'" class="'+(proHistoryFilter===id?'on':'')+'" aria-pressed="'+(proHistoryFilter===id)+'">'+label+'</button>').join('');
-  $('proHistoryFilters').querySelectorAll('button').forEach(b=>b.onclick=()=>{proHistoryFilter=b.dataset.filter;render();});
+  $('proHistoryFilters').querySelectorAll('button').forEach(b=>b.onclick=()=>{proHistoryFilter=b.dataset.filter;proHistoryCategory=null;render();});
   const accounts=$('proHistoryAccount');
   if(proHistoryAccount&&proHistoryAccount!=='@wallet'&&!DB.accounts.some(a=>a.id===proHistoryAccount))proHistoryAccount='';
   accounts.innerHTML='<option value="">Все счета</option><option value="@wallet">Кошелёк</option>'+DB.accounts.map(a=>'<option value="'+esc(a.id)+'">'+esc(a.name)+'</option>').join('');
   accounts.value=proHistoryAccount;accounts.onchange=()=>{proHistoryAccount=accounts.value;render();};
-  const result=KassaFinance.historyView(scope,{type:proHistoryFilter,account:proHistoryAccount,query:searchQ,label:txLabel,via:txVia});
+  const categories=$('proHistoryCategory');
+  const names=[...new Set(scope.filter(t=>['exp','inc'].includes(t.type)&&(proHistoryFilter==='all'||t.type===proHistoryFilter)).map(t=>t.cat||'Без категории'))].sort((a,b)=>a.localeCompare(b,'ru'));
+  if(proHistoryCategory!==null&&!names.includes(proHistoryCategory))names.push(proHistoryCategory);
+  categories.replaceChildren(new Option('Все категории',''),...names.map((name,i)=>new Option(name,String(i))));
+  categories.value=proHistoryCategory===null?'':String(names.indexOf(proHistoryCategory));
+  categories.onchange=()=>{proHistoryCategory=categories.value===''?null:names[Number(categories.value)];render();};
+  const result=KassaFinance.historyView(scope,{type:proHistoryFilter,account:proHistoryAccount,category:proHistoryCategory,query:searchQ,label:txLabel,via:txVia});
+  const signature=JSON.stringify([ledgerMode,viewYear,viewMonth,ledgerFrom,ledgerTo,proHistoryFilter,proHistoryAccount,proHistoryCategory,searchQ]);
+  if(signature!==ledgerSignature){ledgerSignature=signature;ledgerLimit=100;}
+  const period=ledgerMode==='month'?MONTHS[viewMonth]+' '+viewYear:ledgerMode==='year'?String(viewYear):ledgerMode==='all'?'всё время':ledgerFrom+' — '+ledgerTo;
   const list=result.groups.flatMap(g=>g.rows);
-  $('proHistoryMeta').textContent=result.count+' из '+scope.length+' операций · '+MONTHS[viewMonth]+' '+viewYear;
+  $('ledgerExport').disabled=!result.count;
+  $('ledgerExport').onclick=()=>exportTransactions(list,'kassa-operations-'+proISO(new Date())+'.csv');
+  $('proHistoryMeta').textContent=result.count+' из '+scope.length+' операций · '+period;
   $('proHistorySummary').innerHTML='<div><small>Доходы</small><strong class="pro-sensitive" style="color:var(--inc)">'+esc(fmt(result.income))+'</strong></div><div><small>Расходы</small><strong class="pro-sensitive" style="color:var(--exp)">'+esc(fmt(result.expense))+'</strong></div>';
-  renderProTransfers();
+  renderProTransfers(scope);renderBulkCategory(list);
   if (!list.length){
     hist.innerHTML = searchQ
       ? `<div class="empty"><b>🔍</b>Ничего не нашлось по запросу «${esc(searchQ)}».</div>`
-      : `<div class="empty">${proHistoryFilter==='all'?'В этом месяце пока нет операций.':'Нет операций выбранного типа.'}</div>`;
+      : `<div class="empty">${proHistoryFilter==='all'&&proHistoryCategory===null&&!proHistoryAccount?'В этом месяце пока нет операций.':'Нет операций по выбранным фильтрам.'}</div>`;
     return;
   }
-  const days=result.groups;
+  const page=KassaFinance.ledgerPage(result.groups,ledgerLimit),days=page.groups;
   hist.innerHTML = (searchQ ? `<div class="day-head" style="padding-bottom:8px"><span>Найдено записей: ${list.length}</span></div>` : '') +
     days.map(group => {
     const day=group.date, dayTx=group.rows, daySum=group.net;
     return `<div class="day-group">
-      <div class="day-head"><span>${dayLabel(day)}</span><span class="num">${signFmt(daySum)}</span></div>
+      <div class="day-head"><span>${dayLabel(day)}</span><span class="num">${group.partial?'За день: ':''}${signFmt(daySum)}</span></div>
       ${dayTx.map(t => {
         const sub = [txVia(t), t.note].filter(Boolean).join(' · ');
         return `
@@ -2529,6 +2587,9 @@ function renderHistory(scope){
         </div>`;}).join('')}
     </div>`;
   }).join('');
+  if(page.shown<page.total){
+    const more=document.createElement('button');more.type='button';more.id='ledgerMore';more.className='pro-switch';more.textContent='Показать ещё · '+page.shown+' из '+page.total;more.onclick=()=>{ledgerLimit+=100;render();$('ledgerMore')?.focus();};hist.appendChild(more);
+  }
   hist.querySelectorAll('.tx-del').forEach(b => b.onclick = e => {
     e.stopPropagation();
     deleteTx(b.dataset.id);
@@ -2700,6 +2761,7 @@ $('segInc').onclick = () => { formCat=BASE_CATS.inc[0].n; formAcc=''; setType('i
 $('segSav').onclick = () => { formCat=SAV_ACTIONS[0].n; formAcc=null; setType('sav'); };
 
 function openTxSheet(t){
+  if(t?.type==='move'&&Array.isArray(t.proOriginals)){openMergedTransfer(t);return;}
   editingId = t ? t.id : null;
   $('txTitle').textContent = t ? 'Изменить запись' : 'Новая операция';
   $('txDeleteBtn').style.display = t ? 'block' : 'none';
@@ -2798,7 +2860,7 @@ $('saveBtn').onclick = () => {
       });
       if (n) setTimeout(()=>alert('Запомнил: «'+k+'» → '+rec.cat+'.\nОбновил ещё '+n+' похожих операций.'), 60);
     }
-    if(prev&&prev.bank){rec.bank=prev.bank;rec.ref=prev.ref;}if(prev&&prev.proOriginals)rec.proOriginals=prev.proOriginals;
+    if(prev&&prev.bank){rec.bank=prev.bank;rec.ref=prev.ref;}if(prev&&prev.proOriginals)rec.proOriginals=prev.proOriginals;if(prev&&prev.type===rec.type&&prev.planId&&prev.planMonth){rec.planId=prev.planId;rec.planMonth=prev.planMonth;}
     if (i>=0) DB.txs[i] = rec; else DB.txs.push(rec);
   } else DB.txs.push(rec);
   save();
@@ -3086,7 +3148,8 @@ $('tabMonth').onclick = () => { proPage='home';viewMode='month';render();proScro
 $('tabHistory').onclick=()=>{proPage='ledger';viewMode='month';render();proScrollTop();};
 $('tabYear').onclick  = () => { viewMode='year';render();proScrollTop(); };
 $('tabCap').onclick   = () => { viewMode='plan';render();proScrollTop(); };
-$('tabSet').onclick   = () => { viewMode='set';render();proScrollTop(); };
+$('tabSet').onclick   = () => openMore();
+$('toolBack').onclick=()=>$('tabSet').click();
 [['tabMonth','home','Главная'],['tabHistory','history','История'],['tabYear','chart','Аналитика'],['tabCap','calendar','Планы'],['tabSet','settings','Ещё']].forEach(([id,ico,label])=>{$(id).innerHTML=proIcon(ico)+label;});
 $('prevM').onclick = () => {
   if (viewMode==='year'){ viewYear--; }
@@ -3135,7 +3198,7 @@ $('exportEncryptedBtn').onclick=async()=>{
   try{const data=await KassaFinance.encryptBackup(DB,password);download('kassa-pro-protected-'+proISO(new Date())+'.kassa',JSON.stringify(data),'application/json');}catch(e){alert('Не удалось создать защищённую копию: '+e.message);}finally{btn.disabled=false;btn.textContent='Защищённая копия с паролем';}
 };
 $('restoreCheckpointBtn').onclick=()=>{
-  try{const raw=localStorage.getItem(KEY+'_last_good');if(raw===null)throw Error('Предыдущее состояние недоступно');const next=load(raw);
+  try{const raw=storage.checkpoint();if(raw===null)throw Error('Предыдущее состояние недоступно');const next=load(raw);
     if(!confirm('Вернуть предыдущую сохранённую версию? Операций в ней: '+next.txs.length+'. Последние изменения могут быть потеряны.'))return;
     storage.replace(next);DB=next;applyTheme();applyAllSecs();render();
   }catch(e){alert('Восстановление не выполнено: '+e.message);}
@@ -3144,24 +3207,17 @@ $('exportBtn').onclick = () =>
   download('kassa-pro-backup-'+new Date().toISOString().slice(0,10)+'.json',
     JSON.stringify(DB,null,2), 'application/json');
 
-$('csvBtn').onclick = () => {
-  const TYPE_RU = {inc:'Доход', exp:'Расход', save:'В накопления', take:'Из накоплений', invest:'В инвестиции', divest:'Из инвестиций', move:'Перевод'};
-  const rows = [['Дата','Тип','Категория','Счёт','Сумма','Валюта операции','Банк','Заметка']];
-  [...DB.txs].sort((a,b)=>a.date<b.date?-1:1).forEach(t => {
-    const aid = t.acc || t.src || t.dst;
-    const a = aid ? accById(aid) : null;
-    let accName = a ? a.name : 'На руках';
-    if (t.type==='move'){ const b=accById(t.to); accName = (a?a.name:'?')+' → '+(b?b.name:'?'); }
-    rows.push([t.date, TYPE_RU[t.type]||t.type, KIND_OF[t.type]?'—':t.cat,
-      accName,
-      String(t.sum).replace('.',','),
-      t.fx ? (String(t.fx.sum).replace('.',',')+' '+t.fx.cur+' по '+String(t.fx.rate).replace('.',',')) : '—',
-      t.bank || '—',
-      (t.note||'').replace(/[;\n]/g,' ')]);
+function exportTransactions(txs,filename){
+  const types={inc:'Доход',exp:'Расход',save:'В накопления',take:'Из накоплений',invest:'В инвестиции',divest:'Из инвестиций',move:'Перевод'};
+  const rows=[['Дата','Тип','Категория','Счёт','Сумма','Валюта операции','Банк','Заметка']];
+  [...txs].sort((a,b)=>a.date.localeCompare(b.date)||String(a.id).localeCompare(String(b.id))).forEach(t=>{
+    const a=accById(t.acc||t.src||t.dst);
+    const account=t.type==='move'?(a?a.name:'?')+' → '+(accById(t.to)?.name||'?'):(a?a.name:'На руках');
+    rows.push([t.date,types[t.type]||t.type,KIND_OF[t.type]?'—':t.cat,account,t.sum,t.fx?(String(t.fx.sum).replace('.',',')+' '+t.fx.cur+' по '+String(t.fx.rate).replace('.',',')):'—',t.bank||'—',t.note||'']);
   });
-  const csv = '\uFEFF' + rows.map(r=>r.map(v=>{let t=String(v??'');if(/^[=+@\-]/.test(t)&&!/^[-+]?\d+([.,]\d+)?$/.test(t))t="'"+t;return '"'+t.replace(/"/g,'""')+'"';}).join(';')).join('\r\n');
-  download('kassa-'+new Date().toISOString().slice(0,10)+'.csv', csv, 'text/csv;charset=utf-8');
-};
+  download(filename,KassaFinance.encodeCsv(rows),'text/csv;charset=utf-8');
+}
+$('csvBtn').onclick=()=>exportTransactions(DB.txs,'kassa-'+proISO(new Date())+'.csv');
 
 $('importBtn').onclick = () => $('importFile').click();
 $('importFile').onchange = e => {
@@ -3255,7 +3311,7 @@ function renderDiag(){
     'Записей: ' + DB.txs.length,
     'Счетов: ' + DB.accounts.length,
     'Правил: ' + (DB.rules||[]).length,
-    'Хранилище: ' + (storageOk() ? 'работает' : 'недоступно (данные не сохранятся)')
+    'Хранилище: ' + (storageBackend===localStorage?'WebView':'SQLite Beta') + ' · ' + (storageOk() ? 'доступно' : 'недоступно (данные не сохранятся)')
   ];
   box.innerHTML = '<div class="plans-empty" style="text-align:left;padding:0">' + env.join('<br>') + '</div>' +
     (ERR_LOG.length
@@ -3264,7 +3320,7 @@ function renderDiag(){
       : '<div class="plans-empty" style="padding:10px 0 0">✅ Сбоев не зафиксировано.</div>');
 }
 function storageOk(){
-  try { localStorage.setItem('__t','1'); localStorage.removeItem('__t'); return true; }
+  try { if(storageBackend!==localStorage){storage.read();return true;}localStorage.setItem('__t','1'); localStorage.removeItem('__t'); return true; }
   catch(e){ return false; }
 }
 $('diagCopyBtn').onclick = () => {
@@ -3335,14 +3391,25 @@ $('resetGoBtn').onclick = () => {
 
 // ============ FAQ ============
 const faqWrap = $('faqWrap');
-$('faqBtn').onclick = () => faqWrap.classList.add('open');
+function filterFaq(){
+  const q=$('faqSearch').value.trim().toLocaleLowerCase('ru-RU');let total=0;
+  faqWrap.querySelectorAll('.faq-items').forEach(group=>{
+    let n=0;group.querySelectorAll('details').forEach(d=>{const show=!q||d.textContent.toLocaleLowerCase('ru-RU').includes(q);d.hidden=!show;if(show)n++;});group.previousElementSibling.hidden=!n;total+=n;
+  });$('faqEmpty').hidden=total>0;
+}
+$('faqBtn').onclick=()=>{$('faqSearch').value='';filterFaq();faqWrap.classList.add('open');};
+$('faqSearch').oninput=filterFaq;
+faqWrap.querySelectorAll('[data-faq-go]').forEach(b=>b.onclick=()=>{
+  faqWrap.classList.remove('open');const key=b.dataset.faqGo;
+  if(key==='home')$('tabMonth').click();else if(key==='history')$('tabHistory').click();else if(key==='planning')$('tabCap').click();else if(key==='capital'){viewMode='cap';render();proScrollTop();}else if(key==='plans')openTool('plans');else openMore(key);
+});
 $('faqCancelBtn').onclick = () => faqWrap.classList.remove('open');
 faqWrap.onclick = e => { if (e.target===faqWrap) faqWrap.classList.remove('open'); };
 
 // ============ ИМПОРТ ВЫПИСКИ ИЗ БАНКА ============
 const bankWrap = $('bankWrap');
 let bankPending = [];
-let proImportTarget=null;
+let proImportTarget=null,bankReadGeneration=0;
 const BANK_CATS = [
   [/пятерочк|пятёрочк|магнит|перекрест|лента|ашан|дикси|вкусвилл|окей|spar|метро|светофор|верный|продукт|супермарк|grocer/i, 'Еда'],
   [/кафе|ресторан|кофе|coffee|бар |бургер|burger|kfc|макдон|вкусно|шаурм|суши|пицц|pizza|додо|теремок|столов/i, 'Кафе'],
@@ -3405,9 +3472,7 @@ function learnRule(note, cat){
   const k = merchantKey(note);
   if (!k || k.length < 3) return;
   DB.rules = DB.rules || [];
-  const i = DB.rules.findIndex(r => r.key === k);
-  if (i >= 0) DB.rules[i].cat = cat;
-  else DB.rules.push({key: k, cat});
+  DB.rules=KassaFinance.updateCategoryRule(DB.rules,k,cat);
 }
 function mapBankCat(bankCat, desc){
   const learned = ruleFor((bankCat||'') + ' · ' + (desc||''));
@@ -3497,17 +3562,10 @@ function parseBankText(text){
 }
 
 function parseBankCsv(text){
-  const lines = text.split(/\r?\n/).filter(l => l.trim());
-  if (lines.length < 2) return {err: 'Файл пустой или слишком короткий.'};
-  // разделитель — какой чаще в первых строках
-  const probe = lines.find(l=>/дата|date/i.test(l))||lines[0];
-  let sep = ';';
-  const counts = {';': (probe.match(/;/g)||[]).length, ',': (probe.match(/,/g)||[]).length, '\t': (probe.match(/\t/g)||[]).length};
-  sep = Object.entries(counts).sort((a,b)=>b[1]-a[1])[0][0];
-  // строка заголовков — первая, где есть «дата»
-  let hIdx = lines.findIndex(l => /дата|date/i.test(l));
-  if (hIdx < 0) hIdx = 0;
-  const head = splitCsvLine(lines[hIdx], sep).map(h => h.toLowerCase());
+  let parsed;
+  try{parsed=KassaFinance.detectBankCsv(text);}catch(e){return {err:e.message};}
+  const {rows:lines,header:hIdx}=parsed;
+  const head=lines[hIdx].map(h=>h.toLowerCase());
   const find = (...res) => {
     for (const re of res){
       const i = head.findIndex(h => re.test(h));
@@ -3520,10 +3578,11 @@ function parseBankCsv(text){
   const iDesc = find(/описание/, /назначение/, /категория/, /контрагент/, /детали/, /операция/, /description|merchant/);
   const iStatus = find(/статус|status/);
   const iDirection = find(/тип операции|направление|вид операции|^тип$|^direction$|^type$/);
+  const iRef=find(/^id операции$|^идентификатор операции$|^transaction[ _-]?id$|^operation[ _-]?id$/);
   if (iDate < 0 || iSum < 0) return {err: 'Не нашёл колонки «Дата» и «Сумма». Проверь, что это CSV-выписка с заголовками.'};
   const res = [];
   for (let k = hIdx+1; k < lines.length; k++){
-    const cells = splitCsvLine(lines[k], sep);
+    const cells=lines[k];
     if (cells.length < 2) continue;
     if (iStatus >= 0 && cells[iStatus] && /fail|отказ|отмен|cancel/i.test(cells[iStatus])) continue;
     // дата: DD.MM.YYYY или YYYY-MM-DD, возможно со временем
@@ -3541,22 +3600,23 @@ function parseBankCsv(text){
     const type = /расход|списан|дебет|debit|outgoing/.test(direction)?'exp':/доход|зачислен|приход|credit|incoming/.test(direction)?'inc':val < 0 ? 'exp' : 'inc';
     res.push({
       date: iso, type, sum: Math.abs(val),
-      cat: type==='exp' ? autoCat(desc) : 'Другое',
-      note: desc
+      cat: type==='exp' ? (ruleFor(desc)||autoCat(desc)) : 'Другое',
+      note: desc,ref:iRef>=0?String(cells[iRef]||'').trim()||undefined:undefined
     });
   }
   return {rows: res};
 }
 const BANKS = ['Сбер','Т-Банк','ВТБ','Альфа','Другой'];
 let bankPick = 'Сбер';
-let bankAccPick = '';
+let bankAccPick = '';let bankWalletExplicit=false;
 function renderBankChips(){
   $('bankChips').innerHTML = BANKS.map(b =>
     `<button class="chip ${b===bankPick?'sel':''}" data-b="${b}">${b}</button>`).join('');
   $('bankChips').querySelectorAll('.chip').forEach(ch => ch.onclick = () => {
-    bankPick = ch.dataset.b;
+    bankReadGeneration++;bankPending=[];proImportTarget=null;$('bankImportBtn').style.display='none';$('bankResult').textContent='Выбери выписку для этого банка.';
+    bankWalletExplicit=false;bankPick = ch.dataset.b;
     const own = DB.accounts.filter(a=>a.kind==='cash' && a.bank===bankPick);
-    bankAccPick = own.length ? own[0].id : bankAccPick;
+    bankAccPick = own.length ? own[0].id : '';
     renderBankChips(); renderBankAccChips();
   });
   renderBankAccChips();
@@ -3565,7 +3625,7 @@ function renderBankAccChips(){
   const cash = DB.accounts.filter(a=>a.kind==='cash');
   if (bankAccPick && !cash.some(a=>a.id===bankAccPick)) bankAccPick = '';
   // по умолчанию — счёт выбранного банка
-  if (!bankAccPick){
+  if (!bankAccPick&&!bankWalletExplicit){
     const own = cash.find(a=>a.bank===bankPick);
     if (own) bankAccPick = own.id;
   }
@@ -3574,14 +3634,16 @@ function renderBankAccChips(){
     `<button class="chip ${!bankAccPick?'sel':''}" data-a="">👛 Кошелёк</button>` +
     `<button class="chip add" id="bankAccNew">＋ новый счёт</button>`;
   $('bankAccChips').querySelectorAll('.chip[data-a]').forEach(ch => ch.onclick = () => {
-    bankAccPick = ch.dataset.a; renderBankAccChips();
+    bankReadGeneration++;bankPending=[];proImportTarget=null;$('bankImportBtn').style.display='none';$('bankResult').textContent='Выбери выписку для этого счёта.';
+    bankAccPick = ch.dataset.a;bankWalletExplicit=!bankAccPick;renderBankAccChips();
   });
   $('bankAccNew').onclick = () => {
     const name = (prompt('Название счёта (например, «'+bankPick+' основная»):', bankPick + ' основная')||'').trim();
     if (!name) return;
     const a = {id:uid(), name, kind:'cash', bank:bankPick, cur:DB.settings.cur, start:0, goal:0, value:0};
     DB.accounts.push(a);
-    bankAccPick = a.id;
+    bankReadGeneration++;bankPending=[];proImportTarget=null;$('bankImportBtn').style.display='none';$('bankResult').textContent='Выбери выписку для нового счёта.';
+    bankAccPick = a.id;bankWalletExplicit=false;
     save(); renderBankAccChips();
   };
 }
@@ -3592,8 +3654,9 @@ function bankStats(){
   return st;
 }
 $('bankBtn').onclick = () => {
+  bankReadGeneration++;proImportTarget=null;
   bankPending = [];
-  bankAccPick = '';
+  bankAccPick = '';bankWalletExplicit=false;
   renderBankChips();
   const st = bankStats();
   const keys = Object.keys(st);
@@ -3604,8 +3667,9 @@ $('bankBtn').onclick = () => {
   $('bankImportBtn').style.display = 'none';
   bankWrap.classList.add('open');
 };
-$('bankCancelBtn').onclick = () => bankWrap.classList.remove('open');
-bankWrap.onclick = e => { if (e.target===bankWrap) bankWrap.classList.remove('open'); };
+function closeBankImport(){bankReadGeneration++;bankPending=[];proImportTarget=null;bankWrap.classList.remove('open');}
+$('bankCancelBtn').onclick=closeBankImport;
+bankWrap.onclick=e=>{if(e.target===bankWrap)closeBankImport();};
 $('bankPickBtn').onclick = () => $('bankFile').click();
 // подгружаем библиотеку чтения PDF по требованию
 const PDF_CDN = window.KassaAndroid ? './vendor/' : 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
@@ -3671,9 +3735,11 @@ function renderImportReview(found,duplicates,invalid){
 }
 $('bankFile').onchange = e => {
   const f = e.target.files[0]; if (!f) return;
-  bankPending=[]; $("bankImportBtn").style.display="none";
-  const selectedBank=bankPick, selectedAccount=bankAccPick;
+  bankPending=[];proImportTarget=null; $("bankImportBtn").style.display="none";
+  const generation=++bankReadGeneration,selectedBank=bankPick, selectedAccount=bankAccPick;
+  const active=()=>generation===bankReadGeneration&&bankWrap.classList.contains('open');
   const handle = (text, isPdf) => {
+    if(!active())return;
     if(selectedBank!==bankPick||selectedAccount!==bankAccPick){$("bankResult").textContent="Банк или счёт изменился. Выбери файл заново.";return;}
     const p = isPdf ? parseBankText(text) : parseBankCsv(text);
     if (p.err){ $('bankResult').innerHTML = '<div class="plans-empty">⚠️ '+p.err+'</div>'; return; }
@@ -3688,6 +3754,7 @@ $('bankFile').onchange = e => {
     $('bankResult').innerHTML = '<div class="plans-empty">📄 Читаю PDF, подожди пару секунд…</div>';
     pdfToText(f)
       .then(txt => {
+        if(!active())return;
         if (!txt || txt.replace(/\s/g,'').length < 40){
           $('bankResult').innerHTML = '<div class="plans-empty">⚠️ В этом PDF нет текстового слоя — похоже, это скан или картинка. Такой файл прочитать нельзя. Выгрузи выписку в CSV (см. FAQ) или введи операции вручную.</div>';
           return;
@@ -3695,17 +3762,21 @@ $('bankFile').onchange = e => {
         handle(txt, true);
       })
       .catch(() => {
+        if(!active())return;
         $('bankResult').innerHTML = '<div class="plans-empty">⚠️ Не удалось открыть PDF. Для чтения PDF нужен интернет (первый раз загружается библиотека). Проверь связь и попробуй снова — или используй CSV.</div>';
       });
     e.target.value = '';
     return;
   }
   const r1 = new FileReader();
+  r1.onerror=()=>{if(active())$('bankResult').textContent='Не удалось прочитать файл.';};
   r1.onload = () => {
+    if(!active())return;
     const txt = r1.result;
     if (txt.includes('\uFFFD')){
       const r2 = new FileReader();
       r2.onload = () => handle(r2.result, false);
+      r2.onerror=r1.onerror;
       r2.readAsText(f, 'windows-1251');
     } else handle(txt, false);
   };
@@ -3716,13 +3787,13 @@ $('bankImportBtn').onclick = () => {
   if(!bankPending.length||!proImportTarget||proImportTarget.bank!==bankPick||proImportTarget.account!==bankAccPick){alert('Выбери выписку заново: банк или счёт изменился.');return;}
   const selected=bankPending.filter(r=>r.selected);if(!selected.length)return;
   if(!confirm('Добавить '+selected.length+' операций? Проверь суммы доходов и расходов перед импортом.'))return;
-  try{storage.safetyCopy('_before_bank_import',JSON.stringify(DB));}catch(e){alert('Не удалось создать страховочную копию. Импорт отменён.');return;}
+  const next=JSON.parse(JSON.stringify(DB));
   // если банк принёс категорию, которой нет в приложении — заводим её
   const known = new Set(getCats('exp').map(c=>c.n));
   const ICO = {'Наличные':'💵','Переводы':'↔️'};
   selected.forEach(r => {
     if (r.type==='exp' && !known.has(r.cat)){
-      DB.customCats.exp.push({n:r.cat, i:ICO[r.cat]||'🏷'});
+      next.customCats.exp.push({n:r.cat, i:ICO[r.cat]||'🏷'});
       known.add(r.cat);
     }
   });
@@ -3733,11 +3804,11 @@ $('bankImportBtn').onclick = () => {
       if (r.type==='exp') rec.src = bankAccPick;
       else rec.dst = bankAccPick;
     }
-    DB.txs.push(rec);
+    next.txs.push(rec);
   });
-  if($('v3ImportLearn')?.checked){const proposed=new Map();selected.filter(r=>r.type==='exp'&&r.changedCategory).forEach(r=>{const k=merchantKey(r.note);if(!k)return;if(!proposed.has(k))proposed.set(k,new Set());proposed.get(k).add(r.cat);});for(const [k,cats] of proposed)if(cats.size===1){DB.rules=DB.rules.filter(r=>r.key!==k);DB.rules.push({key:k,cat:[...cats][0]});}}
-  save();
-  bankWrap.classList.remove('open');
+  if($('v3ImportLearn')?.checked){const proposed=new Map();selected.filter(r=>r.type==='exp'&&r.changedCategory).forEach(r=>{const k=merchantKey(r.note);if(!k)return;if(!proposed.has(k))proposed.set(k,new Set());proposed.get(k).add(r.cat);});for(const [k,cats] of proposed)if(cats.size===1){next.rules=next.rules.filter(r=>r.key!==k);next.rules.push({key:k,cat:[...cats][0]});}}
+  try{storage.importBatch(next);}catch(e){if(e.code==='STALE_STORAGE')storageWarning(e);alert('Импорт не сохранён. Исходные операции не изменены: '+e.message);return;}
+  DB=next;closeBankImport();
   bankPending = [];
   viewMode = 'month';
   render();
@@ -3889,7 +3960,7 @@ const WIDGET_META={
   home:{assistant:['Финансовый помощник','proAssistant'],daily:['Дневной бюджет','proDaily'],month:['Итоги месяца','proMonthFlow'],trend:['Динамика за полгода','proTrend'],payments:['Ближайшие платежи','proUpcomingV3'],categories:['Категории расходов','proCategories'],budget:['Контроль бюджета','proBudget'],recent:['Последние операции','proRecent']},
   plans:{goals:['Цели накоплений','proSavingsV3'],recurring:['Регулярные расходы','proRecurringV3'],credit:['Кредитный центр','proCreditCenter'],calendar:['Финансовый календарь','proCalendarV3'],fact:['План и факт','proPlanFact'],forecast:['Прогноз на 30 дней','proForecast30'],payments:['Ближайшие платежи','proPlanPayments'],daily:['Бюджет до поступления','proDailyPlan'],simulator:['Симулятор покупки','proSimulator'],debts:['Кредиты и займы','proDebtBlock'],loan:['Кредитный калькулятор','proLoanCalc'],lines:['Кредитные карты и линии','proCreditLines']}
 };
-function openWidgetSettings(){viewMode='set';render();$('proWidgetSettingsTitle').scrollIntoView({block:'start'});}
+function openWidgetSettings(){openMore('widgets');}
 function applyWidgetLayout(screen,containerId,context={}){
   const root=$(containerId);
   KassaFinance.widgetLayout(DB.settings,!!DB.settings.proSimple,screen,context).forEach(w=>{
@@ -3922,16 +3993,69 @@ function renderWidgetSettings(screen,containerId){
     save();renderWidgetSettings(screen,containerId);
   };
 }
+function renderCategoryRules(){
+  const box=$('proCategoryRules'),rules=Array.isArray(DB.rules)?DB.rules:[],keys=[...new Set(rules.map(r=>r.key).filter(k=>typeof k==='string'&&k.trim()))].sort((a,b)=>a.localeCompare(b,'ru'));
+  box.innerHTML='<p class="pro-caption">Правила применяются к новым банковским расходам. Изменение правила не меняет историю.</p>'+(keys.length?keys.map((k,i)=>'<div class="v3-goal"><div class="pro-row"><span>'+esc(k)+'</span><button type="button" class="pro-link" data-rule-delete="'+i+'">Удалить</button></div><select aria-label="Категория правила" data-rule-cat="'+i+'"><option value="">Выбери категорию</option></select></div>').join(''):'<p class="pro-caption">Сохранённых правил пока нет.</p>');
+  box.querySelectorAll('[data-rule-cat]').forEach(el=>{
+    const key=keys[Number(el.dataset.ruleCat)],cat=KassaFinance.categoryRule(key,rules);
+    el.append(...[...new Set([...getCats('exp').map(x=>x.n),...(cat?[cat]:[])])].map(x=>new Option(x,x)));
+    el.value=cat||'';el.onchange=()=>{if(!el.value)return;if(commitGuarded({...DB,rules:KassaFinance.updateCategoryRule(rules,key,el.value)}))render();else el.value=cat||'';};
+  });
+  box.querySelectorAll('[data-rule-delete]').forEach(el=>el.onclick=()=>{
+    const key=keys[Number(el.dataset.ruleDelete)];if(confirm('Удалить правило «'+key+'»? Существующие операции сохранятся.')&&commitGuarded({...DB,rules:KassaFinance.updateCategoryRule(rules,key,null)}))render();
+  });
+}
+function renderRecoveryCopies(){
+  const box=$('proRecoveryCopies'),labels={_last_good:'Предыдущее сохранение',_before_restore:'До восстановления или массового изменения',_before_transfer:'До объединения / разделения перевода',_before_bank_import:'До банковского импорта'};
+  const copies=storage.recoveryCopies();
+  box.innerHTML=copies.length?'<details><summary>Локальные страховочные копии · '+copies.length+'</summary><p class="pro-caption">Это полные состояния базы, а не отдельные операции. Сначала выгрузи текущую копию, если хочешь сохранить последние изменения.</p>'+copies.map((r,i)=>'<div class="v3-goal"><div class="pro-row"><span>'+esc(labels[r.suffix])+'</span><strong>'+r.count+' оп.</strong></div><div class="v3-ledger-actions"><button type="button" class="pro-switch" data-copy-export="'+i+'">Выгрузить JSON</button><button type="button" class="pro-switch" data-copy-restore="'+i+'">Восстановить</button></div></div>').join('')+'</details>':'<p class="pro-caption">Страховочные копии появятся после изменений.</p>';
+  box.querySelectorAll('[data-copy-export]').forEach(el=>el.onclick=()=>{
+    const r=copies[Number(el.dataset.copyExport)];download('kassa-'+r.suffix.slice(1)+'-'+proISO(new Date())+'.json',r.raw,'application/json');
+  });
+  box.querySelectorAll('[data-copy-restore]').forEach(el=>el.onclick=()=>{
+    const r=copies[Number(el.dataset.copyRestore)];
+    if(!confirm('Восстановить состояние «'+labels[r.suffix]+'»? Текущая база будет заменена полностью. Операций в копии: '+r.count+'.'))return;
+    try{const next=load(r.raw);storage.replace(next);DB=next;applyTheme();applyAllSecs();render();}catch(e){alert('Восстановление не выполнено: '+e.message);}
+  });
+}
+function openMore(key='menu'){moreSection=key;viewMode='set';render();proScrollTop();}
+function openTool(key){
+  if(!TOOL_TITLES[key])return;
+  toolSection=key;proPage='tools';viewMode='month';
+  DB.settings.hidden[key]=false;DB.settings.collapsed[key]=false;applyAllSecs();
+  render();proScrollTop();
+}
+function renderMoreNavigation(){
+  const menu=$('moreMenu'),simple=!!DB.settings.proSimple;
+  const entry=(id,icon,title,sub,kind='panel')=>'<button type="button" class="more-entry" data-more-'+kind+'="'+id+'"><span class="more-icon">'+proIcon(icon)+'</span><span class="more-entry-text"><strong>'+esc(title)+'</strong><small>'+esc(sub)+'</small></span><span class="more-chevron" aria-hidden="true">›</span></button>';
+  const group=(title,body)=>'<section class="more-group"><h3>'+esc(title)+'</h3><div class="more-list">'+body+'</div></section>';
+  menu.innerHTML='<div class="more-intro"><div class="pro-kicker">КАССА PRO · ТВОЁ ПРОСТРАНСТВО</div><h2>Управление финансами</h2><p>Все инструменты и настройки в одном месте.</p><div class="more-mode"><span>'+ (simple?'Простой режим':'Расширенный режим')+'</span><button type="button" data-more-panel="appearance">Настроить</button></div></div>'+
+    group('Деньги и планирование',entry('capital','wallet','Счета и капитал','Остатки, накопления, инвестиции','go')+entry('plans','calendar','Регулярные платежи','Зарплата, обязательства, расписание','tool')+entry('chart','chart','Категории и лимиты','Настройка бюджета','tool')+entry('tpl','plus','Быстрые операции','Шаблоны повседневных расходов','tool'))+
+    (simple?'':group('Дополнительные инструменты',entry('subs','calendar','Регулярные списания','Поиск повторяющихся расходов','tool')+entry('six','chart','Прогноз на полгода','План движения денег','tool')+entry('cal','calendar','Календарь расходов','История по дням','tool')+entry('advice','more','Финансовые подсказки','Локальный анализ, не ИИ-чат','tool')))+
+    group('Данные',entry('bank','bank','Импорт и категории','Выписки, правила категоризации')+entry('data','history','Резервные копии и экспорт','Сохранить, перенести, восстановить'))+
+    group('Приложение',entry('appearance','settings','Оформление и режим','Тема, валюта, размер текста, защита')+entry('widgets','settings','Виджеты','Порядок и видимость карточек')+entry('help','more','Справка и деморежим','Инструкции и безопасное знакомство')+entry('diagnostics','settings','Диагностика','Проверка базы и управление данными'));
+  menu.querySelectorAll('button[data-more-panel]').forEach(b=>b.onclick=()=>openMore(b.dataset.morePanel));
+  menu.querySelectorAll('button[data-more-tool]').forEach(b=>b.onclick=()=>openTool(b.dataset.moreTool));
+  menu.querySelectorAll('button[data-more-go]').forEach(b=>b.onclick=()=>{viewMode='cap';render();proScrollTop();});
+  menu.hidden=moreSection!=='menu';
+  $('morePanelHeader').hidden=moreSection==='menu';
+  $('morePanelTitle').textContent=MORE_TITLES[moreSection]||'';
+  document.querySelectorAll('#setView > [data-more-section]').forEach(el=>{el.hidden=el.dataset.moreSection!==moreSection;});
+  $('moreBack').onclick=()=>$('tabSet').click();
+}
 function renderSettings(){
+  renderMoreNavigation();renderCategoryRules();renderRecoveryCopies();
   window.proRefreshSecurity();
-  let checkpoint=null;try{const raw=localStorage.getItem(KEY+'_last_good');if(raw!==null)checkpoint=load(raw);}catch(e){}
+  let checkpoint=null;try{const raw=storage.checkpoint();if(raw!==null)checkpoint=load(raw);}catch(e){}
   $('restoreCheckpointBtn').hidden=!checkpoint;$('backupCheckpointStatus').textContent=checkpoint?'Предыдущее корректное состояние доступно: '+checkpoint.txs.length+' операций. Это локальная копия, не замена внешнему бэкапу.':'Локальная копия предыдущего состояния пока недоступна.';
   $('proDemoText').textContent=DEMO_MODE?'Сейчас открыта отдельная база с вымышленными данными. Личные записи не изменяются.':'Открой отдельную базу с вымышленными операциями, счетами, кредитами и планами. Личные записи останутся на месте.';
   $('proDemoToggle').textContent=DEMO_MODE?'Вернуться к моим данным':'Открыть деморежим';
   $('proDemoToggle').onclick=()=>switchDemo(!DEMO_MODE);
-  const audit=$('proDataAudit'),months=[...new Set(DB.txs.map(t=>t.date.slice(0,7)))].sort().reverse();
-  audit.innerHTML='<div class="pro-row"><span>Всего операций</span><strong>'+DB.txs.length+'</strong></div><div class="pro-row"><span>Счетов / платежей</span><strong>'+DB.accounts.length+' / '+DB.plans.length+'</strong></div>'+months.map(m=>'<button class="pro-switch pro-audit-month" data-month="'+esc(m)+'">'+esc(MONTHS[Number(m.slice(5))-1]+' '+m.slice(0,4))+' · '+DB.txs.filter(t=>t.date.startsWith(m)).length+' оп. →</button>').join('')+'<p class="pro-caption">Нажми на месяц, чтобы проверить записи. Будущие операции сохранены отдельно по своим датам.</p>';
-  audit.querySelectorAll('button').forEach(b=>b.onclick=()=>{viewYear=Number(b.dataset.month.slice(0,4));viewMonth=Number(b.dataset.month.slice(5))-1;proHistoryFilter='all';proHistoryAccount='';searchQ='';$('searchIn').value='';$('searchClear').style.display='none';$('tabHistory').click();});
+  const audit=$('proDataAudit'),monthCounts=new Map(),integrity=KassaFinance.dataAudit(DB,proISO(new Date()));
+  for(const t of DB.txs){const month=t.date.slice(0,7);monthCounts.set(month,(monthCounts.get(month)||0)+1);}
+  const months=[...monthCounts.keys()].sort().reverse();
+  audit.innerHTML='<div class="pro-row"><span>Всего операций</span><strong>'+DB.txs.length+'</strong></div><div class="pro-row"><span>Счетов / платежей</span><strong>'+DB.accounts.length+' / '+DB.plans.length+'</strong></div>'+months.map(m=>'<button class="pro-switch pro-audit-month" data-month="'+esc(m)+'">'+esc(MONTHS[Number(m.slice(5))-1]+' '+m.slice(0,4))+' · '+monthCounts.get(m)+' оп. →</button>').join('')+'<p class="pro-caption">Нажми на месяц, чтобы проверить записи. Будущие операции сохранены отдельно по своим датам.</p><h4>Диагностика данных</h4>'+(integrity.findings.length?integrity.findings.map(x=>'<div class="pro-row"><span>'+esc(x.label)+'</span><strong>'+x.count+'</strong></div>').join(''):'<p class="pro-caption">Проверяемых отклонений не найдено.</p>')+'<p class="pro-caption">Это подсказки для проверки, не автоматическое исправление. Будущие и валютные записи могут быть нормальными.</p>';
+  audit.querySelectorAll('button').forEach(b=>b.onclick=()=>{viewYear=Number(b.dataset.month.slice(0,4));viewMonth=Number(b.dataset.month.slice(5))-1;ledgerMode='month';proHistoryFilter='all';proHistoryAccount='';proHistoryCategory=null;searchQ='';$('searchIn').value='';$('searchClear').style.display='none';$('tabHistory').click();});
 
   $('proFont').value=DB.settings.proFont||'normal';$('proPrivacy').checked=!!DB.settings.proPrivacy;
   $('proFont').onchange=()=>{DB.settings.proFont=$('proFont').value;save();render();};
@@ -3966,8 +4090,16 @@ if (!window.KassaAndroid && 'serviceWorker' in navigator){
 }
 
 // ============ СТАРТ ============
-function switchDemo(enable){const url=new URL(location.href);if(enable)url.searchParams.set('demo','1');else url.searchParams.delete('demo');location.href=url.href;}
+function switchDemo(enable){if(storageDirty&&!confirm('Есть несохранённые изменения. Выгрузи черновик перед переключением. Продолжить без сохранения?'))return;const url=new URL(location.href);if(enable)url.searchParams.set('demo','1');else url.searchParams.delete('demo');location.href=url.href;}
 $('proDemoBadge').hidden=!DEMO_MODE;$('proDemoBadge').onclick=()=>switchDemo(false);
+$('storageDraft').onclick=()=>download('kassa-unsaved-'+proISO(new Date())+'.json',JSON.stringify(DB,null,2),'application/json');
+$('storageRetry').onclick=()=>{if(save())render();};
+$('storageReload').onclick=()=>{if(confirm('Перезагрузить сохранённую базу? Несохранённые изменения в этом окне будут потеряны. Сначала выгрузи черновик.'))location.reload();};
+window.addEventListener('beforeunload',event=>{if(storageDirty){event.preventDefault();event.returnValue='';}});
+window.addEventListener('storage',event=>{
+  if(storageBackend!==localStorage||(event.key!==KEY&&event.key!==null))return;
+  try{if(!storage.isCurrent())storageWarning(Error('Данные изменились в другом окне. Не перезаписывай новую базу.'));}catch(e){storageWarning(e);}
+});
 save(); // сохраняем результат миграции
 const now0 = new Date();
 viewYear = now0.getFullYear(); viewMonth = now0.getMonth();
