@@ -1,3 +1,3 @@
 # Kassa PRO — isolated preview
-Source: c13f19b9c3d685559bd481e14c038d27a8b6f2a7
+Source: f989d44624fd7e612252f5967f81905ec31614ec
 Synthetic test data only. Do not import real backups. Open with ?demo=1. Stable Kassa and stable APK remain unchanged.
