@@ -35,31 +35,79 @@
     if(t.type==='move')return 0;
     if(t.type==='inc')return t.dst?0:t.sum;
     if(t.type==='exp')return t.src?0:-t.sum;
-    return (t.type==='take'||t.type==='divest')?t.sum:-t.sum;
+    if(t.type==='take'||t.type==='divest')return t.dst?0:t.sum;
+    return t.src?0:-t.sum;
+  }
+  function movementAmount(t,side){
+    const value=t.exchange&&Number(t.exchange[side]);
+    return Number.isFinite(value)&&value>0?value:t.sum;
   }
   function accountDelta(id,txs){
     return txs.reduce((s,t)=>{
       if(t.type==='move'){
-        if(t.acc===id)return s-t.sum;
-        if(t.to===id)return s+t.sum;
+        if(t.acc===id)return s-movementAmount(t,'from');
+        if(t.to===id)return s+movementAmount(t,'to');
         return s;
       }
-      if(t.acc===id)return s+((t.type==='save'||t.type==='invest')?t.sum:-t.sum);
-      if(t.type==='inc'&&t.dst===id)return s+t.sum;
-      if(t.type==='exp'&&t.src===id)return s-t.sum;
+      if(t.acc===id)s+=((t.type==='save'||t.type==='invest')?movementAmount(t,'to'):-movementAmount(t,'from'));
+      if((t.type==='save'||t.type==='invest')&&t.src===id)s-=movementAmount(t,'from');
+      if((t.type==='take'||t.type==='divest')&&t.dst===id)s+=movementAmount(t,'to');
+      const ledger=Number(t.accountAmount?.sum);
+      const accountSum=Number.isFinite(ledger)&&ledger>0?ledger:t.sum;
+      if(t.type==='inc'&&t.dst===id)return s+accountSum;
+      if(t.type==='exp'&&t.src===id)return s-accountSum;
       return s;
     },0);
   }
-  function validateBackup(input){
+  function rankCategories(txs,type,categories,pinned=[]){
+    const valid=[...new Set((categories||[]).map(x=>typeof x==='string'?x:x?.n).filter(Boolean))];
+    const pins=new Set((pinned||[]).filter(x=>valid.includes(x))),stats=new Map(valid.map(x=>[x,{count:0,last:''}]));
+    for(const t of txs||[]){
+      if(t?.type!==type||!stats.has(t.cat))continue;
+      const item=stats.get(t.cat);item.count++;if(typeof t.date==='string'&&t.date>item.last)item.last=t.date;
+    }
+    return valid.slice().sort((a,b)=>Number(pins.has(b))-Number(pins.has(a))||stats.get(b).count-stats.get(a).count||stats.get(b).last.localeCompare(stats.get(a).last)||valid.indexOf(a)-valid.indexOf(b));
+  }
+  function expressPreferences(settings,accounts){
+    const source=settings&&typeof settings.expressEntry==='object'&&!Array.isArray(settings.expressEntry)?settings.expressEntry:{};
+    const ids=new Set((accounts||[]).map(a=>a.id)),defaults={expSource:'',incDestination:'',saveSource:'',saveDestination:'',investSource:'',investDestination:'',moveSource:'',moveDestination:'',takeSource:'',takeDestination:'',divestSource:'',divestDestination:''};
+    const last={},preferred={};
+    for(const key of Object.keys(defaults)){
+      const recent=source.lastAccounts?.[key],chosen=source.defaultAccounts?.[key];
+      if(typeof recent==='string'&&(recent===''||ids.has(recent)))last[key]=recent;
+      if(typeof chosen==='string'&&(chosen===''||ids.has(chosen)))preferred[key]=chosen;
+    }
+    const quick=(Array.isArray(source.quickAmounts)?source.quickAmounts:[500,1000,3000]).map(Number).filter(x=>Number.isFinite(x)&&x>0).slice(0,6);
+    return {lastAccounts:last,defaultAccounts:preferred,pinnedAccounts:(source.pinnedAccounts||[]).filter(id=>ids.has(id)),pinnedCategories:{exp:Array.isArray(source.pinnedCategories?.exp)?source.pinnedCategories.exp:[],inc:Array.isArray(source.pinnedCategories?.inc)?source.pinnedCategories.inc:[]},quickAmounts:quick.length?quick:[500,1000,3000]};
+  }
+  function parseAccountAmount(input,label='начальный остаток'){
+    if(input==null)return 0;
+    if(typeof input==='number'&&Number.isFinite(input))return input;
+    if(typeof input==='string'){
+      const text=input.trim();
+      if(!text)return 0;
+      if(/^[+-]?(?:(?:\d+|\d{1,3}(?:[ \u00a0\u202f]\d{3})+)(?:[.,]\d*)?|[.,]\d+)$/.test(text)){
+        const value=Number(text.replace(/\s/g,'').replace(',','.'));
+        if(Number.isFinite(value)&&Math.abs(value)<=Number.MAX_SAFE_INTEGER)return value;
+      }
+    }
+    throw Error('Проверь '+label+'. Пример суммы: 12 345,67.');
+  }
+  function checkBackup(input){
     const data=Array.isArray(input)?{txs:input}:input;
     const record=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
     const id=x=>typeof x==='string'&&x.trim().length>0;
     if(!record(data)||!Array.isArray(data.txs))throw Error('Неверный формат резервной копии');
     for(const k of ['accounts','plans','templates','rules'])if(data[k]!==undefined&&!Array.isArray(data[k]))throw Error('Неверный раздел: '+k);
     for(const k of ['settings','budgets','customCats'])if(data[k]!==undefined&&!record(data[k]))throw Error('Неверный раздел: '+k);
+    for(const k of ['plans','templates','rules']){
+      if(data[k]?.some(item=>!record(item)))throw Error('Некорректная запись в разделе '+k);
+    }
+    parseAccountAmount(data.settings?.handStart);
     const accounts=new Set(),ids=new Set();
     for(const a of data.accounts||[]){
       if(!record(a)||!id(a.id)||accounts.has(a.id)||!['cash','sav','inv'].includes(a.kind))throw Error('Неверный или повторный счёт');
+      parseAccountAmount(a.start);
       accounts.add(a.id);
     }
     for(const t of data.txs){
@@ -69,8 +117,17 @@
       ids.add(t.id);
       for(const k of ['acc','to','src','dst'])if(t[k]&&!accounts.has(t[k]))throw Error('Не найден счёт операции');
       if(t.type==='move'&&(!accounts.has(t.acc)||!accounts.has(t.to)||t.acc===t.to))throw Error('Неверный перевод');
+      if(t.exchange!==undefined){
+        if(!record(t.exchange)||!Number.isFinite(t.exchange.from)||t.exchange.from<=0||!Number.isFinite(t.exchange.to)||t.exchange.to<=0)throw Error('Неверные суммы валютного перемещения');
+      }
+      if(t.accountAmount!==undefined&&(!record(t.accountAmount)||!Number.isFinite(t.accountAmount.sum)||t.accountAmount.sum<=0||typeof t.accountAmount.cur!=='string'||!t.accountAmount.cur.trim()))throw Error('Неверная сумма в валюте счёта');
+      if(['save','invest'].includes(t.type)&&t.src&&t.src===t.acc)throw Error('Источник и назначение должны отличаться');
+      if(['take','divest'].includes(t.type)&&t.dst&&t.dst===t.acc)throw Error('Источник и назначение должны отличаться');
     }
-    return JSON.parse(JSON.stringify(data));
+    return data;
+  }
+  function validateBackup(input){
+    return JSON.parse(JSON.stringify(checkBackup(input)));
   }
   function dashboardOverview(balances,simple,debts,creditLines,events){
     const showCapital=!simple&&!balances.past&&!balances.future;
@@ -212,16 +269,48 @@
     return rows;
   }
   function forecastCalendar(today,available,events,horizon=30){
-    const base=new Date(today+'T00:00:00Z'),rows=[];
+    const base=new Date(today+'T00:00:00Z'),rows=[],byDay=new Map();
+    for(const event of events){
+      if(!byDay.has(event.day))byDay.set(event.day,[]);
+      byDay.get(event.day).push(event);
+    }
     let balance=available;
     for(let day=0;day<=horizon;day++){
       const date=new Date(base.getTime()+day*86400000).toISOString().slice(0,10);
-      const items=events.filter(e=>e.day===day).sort((a,b)=>(a.type==='exp'?0:1)-(b.type==='exp'?0:1));
+      const items=(byDay.get(day)||[]).slice().sort((a,b)=>(a.type==='exp'?0:1)-(b.type==='exp'?0:1));
       const income=items.filter(e=>e.type==='inc').reduce((n,e)=>n+e.sum,0),expense=items.filter(e=>e.type==='exp').reduce((n,e)=>n+e.sum,0);
       const low=balance-expense;balance=low+income;
       rows.push({day,date,income,expense,low,balance,events:items});
     }
     return rows;
+  }
+  function cashNavigator(today,available,events,reserve=0,horizon=30){
+    if(!validISODate(today)||!Number.isFinite(available)||!Number.isFinite(reserve)||reserve<0||
+       !Number.isInteger(horizon)||horizon<1||horizon>90)throw Error('Проверь условия прогноза');
+    for(const event of events){
+      if(!Number.isInteger(event.day)||event.day<0||!['inc','exp'].includes(event.type)||
+         !Number.isFinite(event.sum)||event.sum<0)throw Error('Проверь сумму и дату платежа');
+    }
+    const rows=forecastCalendar(today,available,events,horizon);
+    // Daily purchases occur before today's income. Every prefix must preserve the reserve.
+    let daily=Math.max(0,available-reserve),limitingDay=0;
+    for(const row of rows){
+      const limit=Math.max(0,(row.low-reserve)/(row.day+1));
+      if(limit<daily){daily=limit;limitingDay=row.day;}
+    }
+    daily=Math.floor(daily*100)/100;
+    return {rows,daily,limitingDay,reserve,available,horizon,
+      gap:rows.find(row=>row.low<0)||null,
+      reserveBreach:rows.find(row=>row.low<reserve)||null,
+      end:rows.at(-1).balance,
+      minimum:Math.min(available,...rows.map(row=>row.low))};
+  }
+  function simulateCash(today,available,events,reserve,horizon,{purchase=0,incomeChange=0,expenseChange=0}={}){
+    if(!Number.isFinite(purchase)||purchase<0||
+       ![incomeChange,expenseChange].every(value=>Number.isFinite(value)&&value>=-100&&value<=1000))
+      throw Error('Проверь стоимость и изменение доходов и расходов');
+    const changed=events.map(event=>({...event,sum:Math.round(event.sum*(1+(event.type==='inc'?incomeChange:expenseChange)/100)*100)/100}));
+    return cashNavigator(today,available-purchase,changed,reserve,horizon);
   }
   function creditOverview(debts,lines){
     const amount=x=>Math.max(0,Number(x)||0);
@@ -273,7 +362,7 @@
     return {cash,payments,protectedReserve,free,shortage:Math.max(0,obligations+reserve-available)};
   }
   function favoriteTemplates(templates){
-    return (Array.isArray(templates)?templates:[]).filter(t=>t&&t.favorite===true&&typeof t.id==='string'&&Number.isFinite(t.sum)&&t.sum>0);
+    return (Array.isArray(templates)?templates:[]).filter(t=>t&&t.favorite===true&&typeof t.id==='string'&&(t.variable===true||(Number.isFinite(t.sum)&&t.sum>0)));
   }
   function reorderWidgetGroup(order,group,next){
     if(!Array.isArray(order)||!Array.isArray(group)||!Array.isArray(next))throw Error('Некорректный порядок карточек');
@@ -458,6 +547,43 @@
     });
     return {...comparison,ranges,daily:{current:a,previous:b,expenseChange:change(a.expense,b.expense),incomeChange:change(a.income,b.income)},categories};
   }
+  function financialReport(db,kind,month,today){
+    if(!['month','quarter','year'].includes(kind)||!/^\d{4}-\d{2}$/.test(month)||
+       !validISODate(month+'-01')||!validISODate(today))throw Error('Проверь период отчёта');
+    const year=Number(month.slice(0,4)),selected=Number(month.slice(5))-1;
+    const startMonth=kind==='year'?0:kind==='quarter'?Math.floor(selected/3)*3:selected;
+    const months=kind==='year'?12:kind==='quarter'?3:1;
+    const date=(y,m,d)=>new Date(Date.UTC(y,m,d)).toISOString().slice(0,10);
+    const current={from:date(year,startMonth,1),to:date(year,startMonth+months,0)};
+    const previous={from:date(year,startMonth-months,1),to:date(year,startMonth,0)};
+    if(current.from>today)throw Error('Выбери текущий или прошедший период');
+    const report=periodReport(db.txs,current,previous,today);
+    const escape=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+    const currency=db.settings?.cur||'₽';
+    const money=value=>escape(new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2}).format(value)+' '+currency);
+    const row=(label,a,b)=>'<tr><th scope="row">'+escape(label)+'</th><td>'+money(a)+'</td><td>'+money(b)+'</td></tr>';
+    const monthly=[],actualTxs=db.txs.filter(tx=>tx.date<=today);
+    for(let i=0;i<months;i++){
+      const label=date(year,startMonth+i,1).slice(0,7);
+      if(label>today.slice(0,7))break;
+      monthly.push({label,...monthSummary(actualTxs,year,startMonth+i)});
+    }
+    const snapshots=(Array.isArray(db.settings?.proCapitalSnapshots)?db.settings.proCapitalSnapshots:[]).filter(point=>point&&point.currency===currency&&
+      point.date>=current.from&&point.date<=report.ranges.current.to&&Number.isFinite(point.net)).sort((a,b)=>a.date.localeCompare(b.date));
+    const title=({month:'Итоги месяца',quarter:'Итоги квартала',year:'Итоги года'})[kind];
+    const html='<!doctype html><html lang="ru"><head><meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'"><title>'+title+'</title><style>'+
+      '@page{size:A4;margin:16mm}*{box-sizing:border-box}body{font-family:Arial,sans-serif;color:#172c36;margin:0;font-size:12px;line-height:1.5}header{border-bottom:3px solid #146b5d;padding-bottom:18px;margin-bottom:24px}header b{letter-spacing:2px;color:#146b5d}h1{font-size:30px;margin:12px 0 4px}h2{font-size:17px;margin:26px 0 10px}p{color:#566672}.total{font-size:30px;font-weight:bold;color:#146b5d}.cards{display:flex;gap:14px}.card{flex:1;min-width:0;overflow-wrap:anywhere;background:#edf5f2;padding:16px;border-radius:12px}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;border-bottom:1px solid #dfe5e9;padding:9px 6px}th:first-child{text-align:left}thead{display:table-header-group}tr,.card{break-inside:avoid}h2{break-after:avoid}.note{font-size:11px}footer{margin-top:30px;padding-top:12px;border-top:1px solid #dfe5e9;color:#566672}@media print{body{line-height:1.4}header{padding-bottom:12px;margin-bottom:16px}h2{margin-top:18px}th,td{padding:6px}.card{padding:12px}.total{font-size:26px}footer{margin-top:20px}}</style></head><body>'+
+      '<header><b>КАССА PRO</b><h1>'+title+'</h1><p>'+escape(report.ranges.current.from)+' — '+escape(report.ranges.current.to)+'</p></header>'+
+      '<div class="cards"><div class="card">Доходы<div class="total">'+money(report.current.income)+'</div></div><div class="card">Расходы<div class="total">'+money(report.current.expense)+'</div></div></div>'+
+      '<h2>Результат периода</h2><div class="total">'+money(report.current.net)+'</div><p>Разница доходов и расходов по записанным операциям. Перемещения между своими счетами исключены из доходов и расходов.</p>'+
+      '<h2>Сравнение периодов</h2><p class="note">Текущий период — '+escape(report.ranges.current.from)+' — '+escape(report.ranges.current.to)+'. Предыдущий — '+escape(report.ranges.previous.from)+' — '+escape(report.ranges.previous.to)+'. Незавершённый период содержит данные по дату формирования.</p>'+
+      '<table><thead><tr><th>Показатель</th><th>Текущий</th><th>Предыдущий</th></tr></thead><tbody>'+row('Доходы',report.current.income,report.previous.income)+row('Расходы',report.current.expense,report.previous.expense)+row('Разница',report.current.net,report.previous.net)+'</tbody></table>'+
+      '<h2>Динамика по месяцам</h2><table><thead><tr><th>Месяц</th><th>Доходы</th><th>Расходы</th><th>Разница</th></tr></thead><tbody>'+monthly.map(m=>'<tr><th>'+m.label+'</th><td>'+money(m.income)+'</td><td>'+money(m.expense)+'</td><td>'+money(m.net)+'</td></tr>').join('')+'</tbody></table>'+
+      '<h2>Категории расходов</h2><table><thead><tr><th>Категория</th><th>Текущий период</th><th>Предыдущий</th></tr></thead><tbody>'+report.categories.sort((a,b)=>b.current-a.current).map(c=>row(c.category,c.current,c.previous)).join('')+'</tbody></table>'+
+      '<h2>Сохранённые оценки капитала</h2>'+(snapshots.length?'<table><thead><tr><th>Дата</th><th>Чистый капитал</th></tr></thead><tbody>'+snapshots.map(point=>'<tr><th>'+escape(point.date)+'</th><td>'+money(point.net)+'</td></tr>').join('')+'</tbody></table>':'<p>В этом периоде оценки капитала ещё не сохранены. Их можно добавить в разделе счетов и капитала.</p>')+
+      '<footer>Сформировано '+escape(today)+'. Расчёты выполнены локально по данным Кассы PRO. Полнота отчёта зависит от внесённых операций и оценок.</footer></body></html>';
+    return {html,title,from:report.ranges.current.from,to:report.ranges.current.to};
+  }
   function spendingChanges(txs,today){
     const d=new Date(today+'T00:00:00Z'),y=d.getUTCFullYear(),m=d.getUTCMonth(),day=Math.min(d.getUTCDate(),new Date(Date.UTC(y,m,0)).getUTCDate());
     const date=(y,m,d)=>new Date(Date.UTC(y,m,d)).toISOString().slice(0,10);
@@ -591,7 +717,7 @@
   }
   function recoveryCheckpoint(previous,next){
     if(typeof previous!=='string'||previous===next)return null;
-    try{validateBackup(JSON.parse(previous));return previous;}catch(e){return null;}
+    try{checkBackup(JSON.parse(previous));return previous;}catch(e){return null;}
   }
   function createStorageAdapter(storage,key){
     const read=()=>storage.getItem(key),checkpoint=()=>storage.getItem(key+'_last_good');
@@ -605,6 +731,7 @@
       const apply=draft=>{
         const previous=draft.getItem(key);check(previous);
         if(previous===next)return {saved:true,changed:false,checkpointSaved:false};
+        checkBackup(JSON.parse(next));
         const copy=recoveryCheckpoint(previous,next);
         draft.setItem(key,next);
         let checkpointSaved=false;
@@ -618,7 +745,14 @@
       expected=next;return result;
     }
     function recoveryCopies(){
-      return ['_last_good','_before_restore','_before_transfer','_before_bank_import'].map(suffix=>{try{const raw=storage.getItem(key+suffix);if(raw===null)return null;const db=validateBackup(JSON.parse(raw));return {suffix,raw,count:db.txs.length};}catch(e){return null;}}).filter(Boolean);
+      const suffixes=['_last_good','_before_restore','_before_transfer','_before_bank_import'];
+      const keys=suffixes.map(suffix=>key+suffix);
+      const values=storage.getItems?storage.getItems(keys):keys.map(k=>storage.getItem(k));
+      return values.flatMap((raw,i)=>{
+        if(raw===null)return [];
+        try{return [{suffix:suffixes[i],raw,count:checkBackup(JSON.parse(raw)).txs.length}];}
+        catch(e){return [];}
+      });
     }
     function safetyCopy(suffix,raw){
       if(!['_before_restore','_before_transfer','_before_bank_import'].includes(suffix))throw Error('Недопустимый ключ копии');
@@ -637,10 +771,21 @@
       const next=JSON.stringify(validateBackup(db));
       const apply=draft=>{
         const old=draft.getItem(key);check(old);
-        if(old!==null)draft.setItem(key+suffix,old);
+        if(old===next)return;
+        const slot=key+suffix;
+        const previousCopy=draft===storage?draft.getItem(slot):null;
+        if(old!==null)draft.setItem(slot,old);
         const copy=recoveryCheckpoint(old,next);
         if(draft!==storage&&copy!==null)draft.setItem(key+'_last_good',copy);
-        draft.setItem(key,next);
+        try{draft.setItem(key,next);}
+        catch(error){
+          // A failed browser restore must not consume the copy it was restoring.
+          if(draft===storage&&old!==null&&draft.getItem(slot)===old){
+            if(previousCopy===null)draft.removeItem(slot);
+            else draft.setItem(slot,previousCopy);
+          }
+          throw error;
+        }
         if(draft===storage&&copy!==null){try{draft.setItem(key+'_last_good',copy);}catch(e){}}
       };
       if(typeof storage.transact==='function')storage.transact(apply);else apply(storage);
@@ -654,5 +799,5 @@
     for(const t of rows){const key=t.date.slice(0,7);if(!months.has(key))months.set(key,[]);months.get(key).push(t);if(t.date<=today)actual.push(t);}
     return {actual,month(year,month){return months.get(String(year).padStart(4,'0')+'-'+String(month+1).padStart(2,'0'))||[];}};
   }
-  return Object.freeze({monthSummary,calculateLoan,prepaymentScenarios,walletFlow,accountDelta,validateBackup,dashboardOverview,normalizeWidgetOrder,historyView,ledgerScope,ledgerPage,encodeCsv,csvRecords,detectBankCsv,expenseBreakdown,financeInsights,loanSchedule,forecastCalendar,creditOverview,comparePeriods,periodReport,storageKey,demoDatabase,widgetLayout,reorderWidgetGroup,cashAllocation,favoriteTemplates,savingsGoal,recurringExpenses,recurringKey,recurringStatus,planOccurrenceDone,reviewImport,categoryRule,bulkCategory,updateCategoryRule,transferCandidates,mergeTransfer,splitTransfer,spendingChanges,hasInvestmentValue,markInvestment,investmentStats,capitalSnapshot,capitalHistory,recordCapitalSnapshot,loanDetails,recordLoanPayment,creditReminders,creditForecastEvents,isEncryptedBackup,backupEnvelope,encryptBackup,decryptBackup,recoveryCheckpoint,dataAudit,createStorageAdapter,transactionIndex});
+  return Object.freeze({monthSummary,calculateLoan,prepaymentScenarios,walletFlow,accountDelta,movementAmount,rankCategories,expressPreferences,parseAccountAmount,validateBackup,dashboardOverview,normalizeWidgetOrder,historyView,ledgerScope,ledgerPage,encodeCsv,csvRecords,detectBankCsv,expenseBreakdown,financeInsights,loanSchedule,forecastCalendar,cashNavigator,simulateCash,creditOverview,comparePeriods,periodReport,financialReport,storageKey,demoDatabase,widgetLayout,reorderWidgetGroup,cashAllocation,favoriteTemplates,savingsGoal,recurringExpenses,recurringKey,recurringStatus,planOccurrenceDone,reviewImport,categoryRule,bulkCategory,updateCategoryRule,transferCandidates,mergeTransfer,splitTransfer,spendingChanges,hasInvestmentValue,markInvestment,investmentStats,capitalSnapshot,capitalHistory,recordCapitalSnapshot,loanDetails,recordLoanPayment,creditReminders,creditForecastEvents,isEncryptedBackup,backupEnvelope,encryptBackup,decryptBackup,recoveryCheckpoint,dataAudit,createStorageAdapter,transactionIndex});
 });
