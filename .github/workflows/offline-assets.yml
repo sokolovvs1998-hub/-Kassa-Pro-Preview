@@ -1,0 +1,34 @@
+name: Prepare local preview assets
+on:
+  push:
+    branches: [main]
+    paths:
+      - scan/**
+      - src/finance/**
+      - index.html
+      - sw.js
+      - .github/workflows/offline-assets.yml
+permissions:
+  contents: write
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --prefix scan --ignore-scripts --no-audit --no-fund
+      - run: node scan/bundle.cjs .
+      - run: |
+          npm pack pdfjs-dist@3.11.174 --pack-destination /tmp
+          mkdir -p /tmp/kassa-pdf vendor
+          tar -xzf /tmp/pdfjs-dist-3.11.174.tgz -C /tmp/kassa-pdf
+          cp /tmp/kassa-pdf/package/build/pdf.min.js /tmp/kassa-pdf/package/build/pdf.worker.min.js vendor/
+      - name: Save reproducible offline assets
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add vendor src/finance/receipt.js src/finance/scan-ui.js
+          git diff --cached --quiet || git commit -m 'Bundle local OCR models and PDF runtime for RC1 preview'
+          git push

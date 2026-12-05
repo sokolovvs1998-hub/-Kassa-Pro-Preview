@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>КАССА PRO 3.0 Beta</title>
+<title>КАССА PRO 3.0 RC1 · превью 2f46b51</title>
 <meta name="theme-color" content="#102436">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1102,13 +1102,26 @@ body.pro-simple #sheetWrap .chip{min-height:44px}
 @media(prefers-reduced-motion:no-preference){.mode-tabs button,.pro-actions button{transition:background-color .12s,color .12s}}
 #proForecast30 [data-horizon][aria-pressed="true"]{background:var(--sav-bg);color:var(--sav);border-color:var(--sav)}
 #proForecast30 .v3-loan-schedule{overflow-x:auto}
+.daily-first-caption{color:#d2e7e5;font-size:13px;margin:6px 0 0}.daily-first-free{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 12px;border-top:1px solid #ffffff30;margin-top:12px;padding-top:12px;color:#d2e7e5;font-size:13px}.daily-first-free span{flex:1;min-width:120px}.daily-first-free strong{color:#fff;font-size:clamp(16px,5vw,22px);overflow-wrap:anywhere}.daily-first-free small{width:100%;color:#ffd2b8}.daily-first-expense{color:var(--exp);font-weight:750;margin:4px 0 12px;overflow-wrap:anywhere}#proMonthFlow .pro-period-meta{margin-bottom:8px}#proCapitalHome .pro-row strong{overflow-wrap:anywhere}
+#receiptDialog,#reconcileDialog{background:var(--card);color:var(--ink);border:1px solid var(--line);max-height:85dvh;overflow:auto}#receiptDialog::backdrop,#reconcileDialog::backdrop{background:#0008}#receiptRaw{width:100%;resize:vertical;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px}#receiptDialog .pro-switch,#reconcileDialog .pro-switch{width:100%;margin-bottom:8px}#receiptInfo{margin-bottom:8px}
+#receiptDialog [hidden],#reconcileDialog [hidden],#sheetWrap [hidden]{display:none!important}
+#scanVideo,#scanPreview{width:100%;max-height:38dvh;object-fit:contain;background:#182329;border-radius:14px}
+#receiptDialog label,#scanFields label{display:block;margin:10px 0}
+#receiptDialog button,#scanFields button{min-height:44px}
+#scanComparison{white-space:pre-line;padding:12px;border-left:4px solid #bc7900;background:var(--bg)}
+#receiptDialog textarea,#scanFields select,#scanFields img{width:100%}
+#receiptDialog,#scanFields,#txFormSummary{overflow-wrap:anywhere}
+#scanFields input,#scanFields select{min-width:0}
+#scanFields details{border-top:1px solid var(--line)}
+#sheetWrap .needs-review{outline:2px solid #bc7900;outline-offset:-2px}
+.scan-options{display:grid;gap:8px;margin:12px 0}.scan-options label{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid currentColor;border-radius:12px;min-height:48px;cursor:pointer}.scan-options input{flex:0 0 auto;width:22px;height:22px}.scan-options span{display:grid;gap:4px}.scan-options small{font-size:12px;opacity:.75;line-height:1.4}#receiptDialog{max-height:88dvh;overflow-y:auto}#scanPreview,#scanFields img{max-width:100%;height:auto;object-fit:contain}
 </style>
 </head>
 <body>
 
 <div id="proScroll">
 <header>
-  <div class="pro-brand"><span class="brand-lockup"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M7 6h7v20H7zm9 10L25 6h-8l-3 5zm0 2 9 8h-8l-3-4z" fill="currentColor"/></svg></span><span class="brand-word">касса<span class="brand-period">.</span><small>PRO</small></span></span><small id="proModeTag">PRO</small><small style="font-size:10px">PREVIEW 478cdcc</small><button id="proDemoBadge" type="button" aria-label="Выйти из деморежима" hidden>ДЕМО · Выйти</button></div>
+  <div class="pro-brand"><span class="brand-lockup"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M7 6h7v20H7zm9 10L25 6h-8l-3 5zm0 2 9 8h-8l-3-4z" fill="currentColor"/></svg></span><span class="brand-word">касса<span class="brand-period">.</span><small>PRO</small></span></span><small id="proModeTag">PRO</small><button id="proDemoBadge" type="button" aria-label="Выйти из деморежима" hidden>ДЕМО · Выйти</button></div>
   <div class="screen-heading"><div><p id="screenEyebrow">ЛИЧНЫЕ ФИНАНСЫ</p><h1 id="screenTitle">Обзор</h1></div><button type="button" id="screenPrivacy" aria-label="Скрыть суммы" aria-pressed="false"></button></div>
   <div class="month-nav">
     <button id="prevM" aria-label="Назад">‹</button>
@@ -1236,6 +1249,17 @@ body.pro-simple #sheetWrap .chip{min-height:44px}
       <button id="importBtn">↑ Восстановить из копии</button><button id="restoreCheckpointBtn" hidden>Вернуть предыдущее состояние</button>
       <button id="csvBtn">Экспорт в Excel (CSV)</button>
     </div>
+    <details id="storagePanel" class="card" style="margin-top:12px;overflow-wrap:anywhere">
+      <summary style="min-height:44px;font-weight:bold">Хранилище</summary>
+      <p id="storageInfo" role="status" style="white-space:pre-line;line-height:1.6;font-variant-numeric:tabular-nums"></p>
+      <div id="storageNative" hidden>
+       <p class="pro-caption">Если фото больше десяти, файл .kassa открывается только в Android с хранилищем 2.0. Для защиты выбери копию с паролем.</p>
+      <p class="pro-caption">Размеры показывают объём данных. После очистки файл SQLite может сохранить размер. Финансовые записи и фотографии в точках восстановления остаются.</p>
+       <button id="storageClean" class="pro-switch">Очистить временный файл копии</button>
+       <button id="storageGc" class="pro-switch">Убрать неиспользуемые фото</button>
+      </div>
+      <div id="storageList"></div>
+    </details>
     <input type="file" id="importFile" accept=".json,.kassa,application/json" style="display:none">
     <p class="pro-caption" id="restoreFeedback" role="status"></p>
     <dialog id="restoreReview" aria-labelledby="restoreReviewTitle" aria-describedby="restoreReviewFile restoreReviewHint">
@@ -1292,7 +1316,7 @@ body.pro-simple #sheetWrap .chip{min-height:44px}
 <div class="sheet-wrap" id="sheetWrap">
   <div class="sheet express-sheet" role="dialog" aria-modal="true" aria-labelledby="txTitle">
     <div class="express-head"><h3 id="txTitle">Новая операция</h3><button type="button" data-help="adaptiveEntry" aria-label="Как пользоваться быстрым вводом">?</button><button type="button" id="expressClose" aria-label="Закрыть">×</button></div>
-    <div id="txDraftBar" class="tx-draft" hidden><span>Есть незавершённый черновик</span><button type="button" id="txDraftRestore">Восстановить</button><button type="button" id="txDraftDiscard">Удалить</button></div>
+    <div id="receiptInfo" class="tx-draft" hidden><span id="receiptLabel"></span><button type="button" id="receiptDetach">Убрать чек</button></div><div id="txDraftBar" class="tx-draft" hidden><span>Есть незавершённый черновик</span><button type="button" id="txDraftRestore">Восстановить</button><button type="button" id="txDraftDiscard">Удалить</button></div>
     <div class="express-types" role="group" aria-label="Тип операции">
       <button type="button" id="segExp" data-express="exp"><span>−</span>Расход</button>
       <button type="button" id="segInc" data-express="inc"><span>＋</span>Доход</button>
@@ -1315,7 +1339,7 @@ body.pro-simple #sheetWrap .chip{min-height:44px}
         <input type="text" inputmode="decimal" class="num" id="rate" placeholder="Например: 92,5">
       </div>
     </div>
-    <div class="express-utility"><button type="button" id="txRepeat">Повторить предыдущую</button><button type="button" id="txTemplates">Шаблоны</button></div>
+    <div class="express-utility"><button type="button" id="scanReceiptBtn">▣ Сканировать чек</button><button type="button" id="txRepeat">Повторить предыдущую</button><button type="button" id="txTemplates">Шаблоны</button></div>
     <div class="field" id="categoryField">
       <label id="chipsLabel">Категория</label>
       <div class="chips" id="chips"></div>
@@ -1329,6 +1353,8 @@ body.pro-simple #sheetWrap .chip{min-height:44px}
       <div class="express-accounts" id="moveChips"></div>
     </div>
     <div class="field"><label>Дата</label><div class="date-choices"><button type="button" data-date-choice="today">Сегодня</button><button type="button" data-date-choice="yesterday">Вчера</button><button type="button" data-date-choice="other">Другая дата</button></div><input type="date" id="date" hidden style="margin-top:8px"></div>
+    <p id="scanHint" hidden style="border-inline-start:3px solid #ce8720;padding-left:10px;overflow-wrap:anywhere"></p>
+    <details id="scanDetails" class="tx-extras" hidden><summary>Чек, товары и категории</summary><div id="scanFields"></div></details>
     <details id="txExtras" class="tx-extras"><summary>Дополнительные параметры <span id="txExtrasSummary"></span></summary><button type="button" class="pro-link" id="txCurrencyToggle">Выбрать валюту операции</button><div class="field">
       <label for="note">Заметка (необязательно)</label>
       <input type="text" id="note" placeholder="Например: обед с коллегами">
@@ -1339,6 +1365,47 @@ body.pro-simple #sheetWrap .chip{min-height:44px}
     <button class="cancel-btn" id="cancelBtn">Отмена</button>
   </div>
 </div>
+
+<!-- Local fiscal QR entry: camera in Android, paste fallback everywhere. -->
+<dialog id="receiptDialog" style="width:min(92vw,460px);margin:auto;padding:20px;border-radius:20px">
+  <h3>Smart Scan · покупка</h3>
+  <p class="pro-caption">Чтение на устройстве. Сними чек целиком на тёмном фоне или выбери скриншот.</p>
+  <button class="save-btn" id="scanPhoto">Сфотографировать чек</button>
+  <div id="scanLive" hidden><video id="scanVideo" playsinline muted autoplay></video><button id="scanSnap" class="save-btn">Снять</button></div>
+  <button class="pro-switch" onclick="document.getElementById('scanFile').click()">Фото или скриншот</button>
+  <input hidden type="file" accept="image/*" id="scanFile">
+  <p id="receiptError" role="status"></p>
+  <div id="scanRetry" hidden>
+   <img id="scanPreview" alt="Изображение для проверки">
+   <label><input type="checkbox" checked id="scanAuto"> Автоповорот, границы и контраст</label>
+   <button id="scanAgain" class="pro-switch">Прочитать снова</button><button id="scanTurn" class="pro-switch">Повернуть на 90°</button>
+  </div>
+  <div id="scanReview" hidden>
+   <p id="scanComparison"></p>
+   <details><summary>Проверить и исправить текст</summary><textarea id="scanText" rows="10"></textarea></details>
+   <div class="scan-options"><label><input type="checkbox" id="scanItems"><span><strong>Сохранить список товаров</strong><small>Для просмотра состава покупки и распределения по категориям.</small></span></label>
+   <label><input type="checkbox" id="scanArchive"><span><strong>Сохранить фотографию чека</strong><small>Для гарантии или важных покупок. Фото войдёт в резервную копию.</small></span></label></div>
+   <p class="pro-caption">Без фотографии сохраняются только выбранные данные покупки.</p>
+   <button id="scanApply" class="save-btn">Проверить операцию</button>
+   <button id="scanUseText" class="pro-switch">Использовать текст без привязки QR</button>
+  </div>
+  <button type="button" class="pro-switch" id="receiptCamera" hidden>Только фискальный QR</button>
+  <div class="field"><label for="receiptRaw">Или вставить текст QR-кода</label><textarea id="receiptRaw" rows="3" maxlength="512" placeholder="t=...&amp;s=...&amp;fn=..."></textarea></div>
+  <button class="save-btn" type="button" id="receiptParse">Распознать чек</button>
+  <button class="pro-switch" id="scanReset">Сбросить подсказки по чекам</button>
+  <button class="cancel-btn" type="button" id="receiptCancel">Отмена</button>
+</dialog>
+<dialog id="reconcileDialog" style="width:min(92vw,460px);margin:auto;padding:20px;border-radius:20px">
+  <h3 id="reconcileTitle">Сверить остаток</h3><p id="reconcileExpected" class="pro-caption pro-sensitive"></p>
+  <div class="field"><label for="reconcileActual">Фактический остаток в банке или кошельке</label><input id="reconcileActual" type="text" inputmode="decimal" autocomplete="off"></div>
+  <p id="reconcileResult" role="status" class="pro-caption pro-sensitive"></p>
+  <button type="button" class="pro-switch" id="reconcileHistory">Проверить историю</button>
+  <button type="button" class="pro-switch" id="reconcileMissing" hidden>Записать пропущенную операцию</button>
+  <button type="button" class="save-btn" id="reconcileConfirm" disabled>Подтвердить совпадение</button>
+  <button type="button" class="pro-switch" id="adjustBalance" hidden>Создать корректировку на сегодня</button>
+  <p class="pro-caption">Если причина известна, запиши пропущенную операцию. Корректировка изменит остаток с сегодняшнего дня без дохода или расхода.</p>
+  <button class="cancel-btn" type="button" id="reconcileCancel">Закрыть</button>
+</dialog>
 
 <!-- Модалка счёта -->
 <div class="sheet-wrap" id="accWrap">
@@ -1411,7 +1478,7 @@ body.pro-simple #sheetWrap .chip{min-height:44px}
 <details><summary>Чем отличаются простой и расширенный режимы?</summary><div><p>В простом режиме остаются базовые операции, счета, платежи и обзор денег. В расширенном доступны дополнительные виджеты и инструменты. Переключение не удаляет данные. Режим и видимость карточек меняются в настройках.</p><button class="pro-link" type="button" data-faq-go="appearance">Открыть раздел →</button></div></details>
 <details><summary>Как освоить приложение без риска?</summary><div><p>В «Ещё → Справка и деморежим» открой демобазу. В ней вымышленные счета, кредиты и история. Можно свободно менять настройки и операции. Кнопка обновления демоданных заменяет только эту отдельную базу. Для проверки новых экранов после смены месяца обнови демо.</p><button class="pro-link" type="button" data-faq-go="help">Открыть раздел →</button></div></details>
 <details><summary>Как настроить виджеты и внешний вид?</summary><div><p>Нажми «Настроить виджеты» на главной или в планах. В одном окне переключай видимость и перетаскивай карточки за ручку слева. Можно нажать на ручку и выбрать позицию. В планах выбери подраздел. Скрытие не удаляет данные; настройки простого и расширенного режима независимы. Стандартные настройки можно вернуть кнопкой сброса. В «Оформление и режим» есть размер шрифта, палитра и приватность; тема переключается в шапке. На главной значок глаза быстро скрывает суммы.</p><button class="pro-link" type="button" data-faq-go="widgets">Открыть раздел →</button></div></details>
-<details><summary>Что означают суммы на главной?</summary><div><p>«Доступно» — собственные деньги в кошельке и на денежных счетах. «Чистый капитал» — доступные деньги, накопления и оценка инвестиций за вычетом учтённого долга. Доходы и расходы относятся к выбранному месяцу. Не путай сумму поступлений за месяц с остатком денег.</p><button class="pro-link" type="button" data-faq-go="home">Открыть раздел →</button></div></details></section><h4 class="faq-group">Операции</h4><section class="faq-items" data-faq-group="1">
+<details><summary>Что означают суммы на главной?</summary><div><p>«Доступно сейчас» — собственные деньги в кошельке и на денежных счетах, без копилок и инвестиций. «Свободно» — остаток до ближайшего ожидаемого дохода с учётом записанных платежей и резерва. Чистый капитал вынесен в отдельную карточку. Фактические доходы и расходы на главной относятся к выбранному месяцу и не включают будущие записи. Не путай сумму поступлений за месяц с остатком денег.</p><button class="pro-link" type="button" data-faq-go="home">Открыть раздел →</button></div></details></section><h4 class="faq-group">Операции</h4><section class="faq-items" data-faq-group="1">
 <details><summary>Как быстро записать операцию?</summary><div><p>Нажми «Записать операцию», выбери один из шести типов, введи сумму и проверь краткое резюме. Для привычной операции приложение предложит последний успешно использованный или заданный по умолчанию счёт, а категории расположит по частоте; звёздочкой можно закрепить важные варианты. Дата всегда выбирается как сегодня, вчера или через календарь. «＋» сохраняет запись и оставляет форму открытой для следующей. Закрытая незавершённая форма сохраняется только как черновик ввода и восстанавливается по отдельной кнопке — финансовая операция без подтверждения не создаётся. Сразу после записи доступна безопасная отмена.</p><button class="pro-link" type="button" data-faq-go="home">Открыть раздел →</button></div></details>
 <details><summary>Как исправить или удалить операцию?</summary><div><p>Открой историю, найди запись по дате, категории или тексту, нажми на неё и сохрани изменения. При удалении проверь выбранную запись; кратковременно доступна отмена. Если нужно вернуть более старое состояние, используй страховочные копии. Объединённый банковский перевод сначала разъединяется.</p><button class="pro-link" type="button" data-faq-go="history">Открыть раздел →</button></div></details>
 <details><summary>Чем перевод отличается от расхода?</summary><div><p>Перемещение собственных денег между картами или копилками не является новым доходом или расходом. Например, перевод 5 000 ₽ с карты в копилку уменьшает доступные деньги и увеличивает накопления, но сам по себе не уменьшает капитал. Выбери подходящий тип движения в форме операции.</p><button class="pro-link" type="button" data-faq-go="home">Открыть раздел →</button></div></details>
@@ -1596,20 +1663,27 @@ body.pro-simple #sheetWrap .chip{min-height:44px}
 </div>
 
 <script src="./src/finance/core.js"></script>
+<script src="./src/finance/receipt.js"></script>
+<script defer src="./src/finance/scan-ui.js"></script>
 <script src="./src/finance/sqlite-storage.js"></script>
 <script>
 'use strict';
 // ============ ДАННЫЕ ============
 if(window.KassaAndroid)document.body.classList.add('kassa-android');
 function proScrollTop(){document.getElementById('proScroll').scrollTop=0;}
-const BASE_KEY = 'kassa_pro_v3_preview';
-const DEMO_MODE = new URLSearchParams(location.search).get('demo')==='1';
+const BASE_KEY = 'kassa_pro_rc1_preview_2f46b51';
+const DEMO_MODE = true;
 const KEY = KassaFinance.storageKey(BASE_KEY,DEMO_MODE);
 let storage,storageBackend;
 const nativeStorage=window.KassaAndroid;
 function openStorage(){
   if(nativeStorage&&typeof nativeStorage.sqliteEnabled==='function'&&nativeStorage.sqliteEnabled()){
     return KassaSQLiteStorage.createStorage(localStorage,{
+      ...(typeof nativeStorage.sqliteCommit==='function'?{
+        migrate:(scope,raw)=>nativeStorage.sqliteMigrate(scope,raw),
+        compareAndSetDetached:(scope,expected,next)=>nativeStorage.sqliteCommit(scope,expected,next),
+        readPhoto:(scope,digest,checksum)=>nativeStorage.sqlitePhoto(scope,digest,checksum)
+      }:{}),
       read:scope=>{const raw=nativeStorage.sqliteRead(scope);if(typeof raw!=='string')throw Error('SQLite: ошибка чтения');return raw===''?null:raw;},
       compareAndSet:(scope,expected,next)=>nativeStorage.sqliteCompareAndSet(scope,expected!==null,expected===null?'':expected,next)
     },KEY);
@@ -1641,7 +1715,7 @@ const uid = () => Date.now()+'_'+Math.random().toString(36).slice(2,7);
 const $ = id => document.getElementById(id);
 
 let DB,storageDirty=false;
-try{storageBackend=openStorage();storage=KassaFinance.createStorageAdapter(storageBackend,KEY);const raw=storage.read();DB=load(DEMO_MODE&&raw===null?JSON.stringify(KassaFinance.demoDatabase(proISO(new Date()))):raw);}catch(e){showStorageRecovery(e);throw e;}
+try{storageBackend=openStorage();storage=KassaFinance.createStorageAdapter(storageBackend,KEY);const raw=storage.initialValue();DB=load(DEMO_MODE&&raw===null?JSON.stringify(KassaFinance.demoDatabase(proISO(new Date()))):raw,storageBackend.detachedPhotos===true);}catch(e){showStorageRecovery(e);throw e;}
 let viewYear, viewMonth, viewMode = 'month';
 let formType = 'exp', formCat = BASE_CATS.exp[0].n, formAcc = '';
 let planType = 'exp', editingId = null, editingAccId = null, accKind = 'sav';
@@ -1654,7 +1728,7 @@ let proEditingPlan=null;
 
 const CURRENCIES = ['₽','$','€'];
 
-function load(stored){
+function load(stored,localSnapshot=false){
   const defaults={cur:'₽',rates:{'$':90,'€':100},mix:{hand:true,sav:true,inv:true},handStart:0,theme:'auto',collapsed:{},palette:'premium',hidden:{}};
   let db={txs:[],plans:[],budgets:{},customCats:{exp:[],inc:[]},accounts:[],templates:[],rules:[],settings:defaults};
   if(stored!==null){
@@ -1674,7 +1748,7 @@ function load(stored){
   }
   if(db.txs.some(t=>!t||typeof t!=='object')||db.accounts.some(a=>!a||typeof a!=='object'))throw Error('Повреждена запись операции или счёта');
   migrate(db);
-  return KassaFinance.validateBackup(db);
+  return localSnapshot?KassaFinance.validateLocalSnapshot(db):KassaFinance.validateBackup(db);
 }
 function showStorageRecovery(error){
   const screen=document.createElement('main');
@@ -1684,27 +1758,27 @@ function showStorageRecovery(error){
   const status=screen.querySelector('#recoveryStatus');
   status.textContent=String(error.message||error);
   const input=screen.querySelector('#recoveryFile');
-  screen.querySelector('#recoveryExport').onclick=()=>{try{const raw=storage?storage.read():localStorage.getItem(KEY);if(raw===null)throw Error('Исходные данные недоступны');download('kassa-pro-recovery-raw.json',raw,'application/json');}catch(e){status.textContent=e.message;}};
+  screen.querySelector('#recoveryExport').onclick=()=>{try{const raw=storage?storage.read():nativeStorage?.sqliteEnabled?.()?null:localStorage.getItem(KEY);if(raw===null)throw Error('Исходные данные недоступны');const portable=storageBackend?.detachedPhotos?JSON.stringify(KassaFinance.portableBackup(JSON.parse(raw),(id,checksum)=>storageBackend.readPhoto(id,checksum))):raw;download('kassa-pro-recovery-raw.json',portable,'application/json');}catch(e){status.textContent=e.message;}};
   screen.querySelector('#recoveryImport').onclick=()=>input.click();
   if(!storage){
-    screen.querySelector('#recoveryExport').textContent='Сохранить старые исходные данные WebView';
+    screen.querySelector('#recoveryExport').hidden=!!nativeStorage?.sqliteEnabled?.();
     const retry=screen.querySelector('#recoveryImport');
     retry.textContent='Повторить запуск';
     retry.onclick=()=>location.reload();
   }
   const checkpointBtn=screen.querySelector('#recoveryCheckpoint');
-  try{const raw=storage.checkpoint();if(raw!==null){load(raw);checkpointBtn.hidden=false;}}catch(e){}
-  checkpointBtn.onclick=()=>{try{const raw=storage.checkpoint();if(raw===null)throw Error('Предыдущее состояние недоступно');const next=load(raw);if(!confirm('Вернуть предыдущее корректное состояние? Последние изменения могут быть потеряны.'))return;storage.replace(next);location.reload();}catch(e){status.textContent='Не удалось восстановить: '+e.message;}};
+  try{const raw=storage.checkpoint();if(raw!==null){load(raw,storageBackend?.detachedPhotos===true);checkpointBtn.hidden=false;}}catch(e){}
+  checkpointBtn.onclick=()=>{try{const raw=storage.checkpoint();if(raw===null)throw Error('Предыдущее состояние недоступно');const next=load(raw,storageBackend?.detachedPhotos===true);if(!confirm('Вернуть предыдущее корректное состояние? Последние изменения могут быть потеряны.'))return;storage.replace(next);location.reload();}catch(e){status.textContent='Не удалось восстановить: '+e.message;}};
   input.onchange=()=>{
     const file=input.files[0];if(!file)return;
     const reader=new FileReader();
     reader.onerror=()=>{status.textContent='Не удалось прочитать файл';};
     reader.onload=async()=>{try{
-      const decoded=await decodeBackupFile(reader.result);if(decoded===null)return;const next=load(decoded);
+      const next=await readBackup(file,status);if(next===null)return;
       if(!confirm('Восстановить '+next.txs.length+' операций из выбранной копии?'))return;
       storage.replace(next);location.reload();
     }catch(e){status.textContent='Восстановление не выполнено: '+e.message;}};
-    reader.readAsText(file);input.value='';
+    reader.readAsText(file.slice(0,4));input.value='';
   };
 }
 function migrate(db){
@@ -1766,10 +1840,13 @@ const handTotal = () => walletBalance() + kindTotal('cash');
 const putOf = list => list.reduce((s,t)=> s + (t.type==='move'?0 : t.type==='save'||t.type==='invest'?t.sum : t.type==='take'||t.type==='divest'?-t.sum : 0), 0);
 
 function txIcon(t){
+  if(t.type==='adjust')return '±';
   if (KIND_OF[t.type]) return {save:'🏦',take:'🏧',invest:'📈',divest:'📉',move:'🔁'}[t.type];
   return (getCats(t.type).find(c=>c.n===t.cat)||{i: t.type==='inc'?'💰':'📦'}).i;
 }
 function txLabel(t){
+  if(t.split)return t.split.map(p=>p.cat).join(' + ');
+  if(t.type==='adjust')return 'Сверка · '+(accById(t.acc)?.name||'Наличные')+' · '+fmtC(t.delta,t.currency);
   if (t.type==='move'){
     const a = accById(t.acc), b = accById(t.to);
     return '«'+(a?a.name:'?')+'» → «'+(b?b.name:'?')+'»';
@@ -1784,6 +1861,9 @@ function txLabel(t){
 function txVia(t){
   const parts = [];
   if (t.bank) parts.push('🏛 ' + t.bank);
+  if(t.partOf)parts.push('Доля чека на '+fmt(t.partOf));
+  if(t.smartScan)parts.push(t.smartScan.photo||t.smartScan.photoRef?'Фото чека':'Чек');
+  if(t.receiptQr)parts.push('QR чека');
   if (t.fx) parts.push(t.fx.sum + ' ' + t.fx.cur + ' по ' + t.fx.rate);
   if (t.type==='exp' && t.src){ const a=accById(t.src); parts.push('из «'+(a?a.name:'?')+'»'); }
   if (t.type==='inc' && t.dst){ const a=accById(t.dst); parts.push('в «'+(a?a.name:'?')+'»'); }
@@ -1952,12 +2032,10 @@ function proActualFutureEvents(today,horizon){
   return DB.txs.filter(t=>t.date>cutoff).map(t=>{
     const d=new Date(t.date+'T00:00:00');
     const day=Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(today.getFullYear(),today.getMonth(),today.getDate()))/86400000);
-    const cashValue=id=>{
-      const account=accById(id);
-      return account?.kind==='cash'?Math.round(t.sum*rateOf(account.cur||DB.settings.cur)*100)/100:0;
-    };
-    const cash=flow(t)+cashValue(t.to)-cashValue(t.acc)*(t.type==='move'?1:0)+
-      (t.type==='inc'?cashValue(t.dst):0)-(t.type==='exp'?cashValue(t.src):0);
+    const cash=flow(t)+[...new Set([t.src,t.dst,t.acc,t.to])].reduce((v,id)=>{
+      const a=accById(id);
+      return a?.kind==='cash'?v+Math.round(KassaFinance.accountDelta(id,[t])*rateOf(a.cur||DB.settings.cur)*100)/100:v;
+    },0);
     return {day,date:t.date,name:(t.cat||'Операция')+' · уже записано',type:cash<0?'exp':'inc',sum:Math.abs(cash),recorded:true};
   }).filter(e=>e.day<=horizon&&e.sum>0);
 }
@@ -2227,7 +2305,9 @@ function openExpenseRange(range,category){
     $('searchIn').value='';$('searchClear').style.display='none';$('tabHistory').click();
   }
 function openExpenseCategory(category){
-  ledgerMode='month';proHistoryFilter='exp';proHistoryAccount='';proHistoryCategory=category;searchQ='';
+  const today=proISO(new Date()),first=proISO(new Date(viewYear,viewMonth,1)),last=proISO(new Date(viewYear,viewMonth+1,0));
+  ledgerMode='custom';ledgerFrom=first;ledgerTo=last<today?last:today; if(first>today) { ledgerMode='month';ledgerFrom='';ledgerTo=''; }
+  proHistoryFilter='exp';proHistoryAccount='';proHistoryCategory=category;searchQ='';
   $('searchIn').value='';$('searchClear').style.display='none';
   $('tabHistory').click();
 }
@@ -2247,7 +2327,7 @@ let homeDensitySummaries={};
 function configureHomeDensity({inc,exp,avg,totalLimit,used,breakdown,recent,projection,overview}){
   homeDensitySummaries={
     daily:['Свободно до поступления',projection.next?fmt(projection.daily)+' / день':'Нет даты дохода',projection.next?'До '+projection.next.date.slice(8)+'.'+projection.next.date.slice(5,7):'Добавь ожидаемый доход'],
-    month:['Доходы и расходы',fmt(exp),'Доходы '+fmt(inc)+' · разница '+signFmt(inc-exp)],
+    month:['Расходы за месяц',fmt(exp),'Доходы '+fmt(inc)+' · разница '+signFmt(inc-exp)],
     trend:['Динамика за полгода',fmt(exp),'Расходы выбранного месяца · '+MONTHS[viewMonth]],
     payments:['Ближайшие платежи',overview.payments.length?fmt(overview.payments.reduce((n,x)=>n+x.sum,0)):'Нет платежей',overview.payments.length?'Первые '+overview.payments.length+' обязательства':'На ближайшие 30 дней'],
     categories:['Категории расходов',fmt(breakdown.total),breakdown.rows.length+' категорий'],
@@ -2298,30 +2378,29 @@ function renderHomeFavorites(){
 }
 function renderProDashboard(inc,exp){
   window.KassaReact?.unmountAll?.();
-  const scope=monthTx(viewYear,viewMonth), balances=proMonthBalances(viewYear,viewMonth), {liquid,saved,invested}=balances;
+  const now=new Date(),today=proISO(now),isCurrent=now.getFullYear()===viewYear&&now.getMonth()===viewMonth;
+  const allScope=monthTx(viewYear,viewMonth),scope=allScope.filter(t=>t.date<=today), balances=proMonthBalances(viewYear,viewMonth), {liquid,saved,invested}=balances;
+  ({income:inc,expense:exp}=KassaFinance.monthSummary(scope,viewYear,viewMonth));
   const projection=proProjection();
   const overview=KassaFinance.dashboardOverview(balances,!!DB.settings.proSimple,proDebts(),Array.isArray(DB.settings.proCreditLines)?DB.settings.proCreditLines:[],projection.events);
   const breakdown=KassaFinance.expenseBreakdown(scope);
   const recent=[...scope].sort((a,b)=>b.date.localeCompare(a.date)||String(b.id).localeCompare(String(a.id))).slice(0,4);
-  const pct=inc+exp>0?inc/(inc+exp)*100:0;
   const budgetPercent=total=>total>0?Math.max(0,Math.min(100,used/total*100)):0;
-  const now=new Date(), isCurrent=now.getFullYear()===viewYear&&now.getMonth()===viewMonth;
   const days=new Date(viewYear,viewMonth+1,0).getDate();
   const avg=exp/(isCurrent?now.getDate():days);
   const limit=Object.entries(DB.budgets).filter(([k,v])=>Number(v)>0);
-  const totalLimit=limit.reduce((sum,[k,v])=>sum+Number(v),0), used=scope.filter(t=>t.type==='exp'&&limit.some(([k])=>k===t.cat)).reduce((sum,t)=>sum+t.sum,0);
+  const totalLimit=limit.reduce((sum,[k,v])=>sum+Number(v),0), used=KassaFinance.categoryRows(scope).filter(t=>t.type==='exp'&&limit.some(([k])=>k===t.cat)).reduce((sum,t)=>sum+t.sum,0);
   const action=(id,icon,label)=>'<button id="'+id+'">'+proIcon(icon)+label+'</button>';
-  $('proDashboard').innerHTML='<div class="pro-hero"><div class="hero-overline"><span>МОИ ФИНАНСЫ</span><span class="hero-led" aria-hidden="true"></span></div><div class="pro-kicker">'+ (overview.showCapital?'Чистый капитал':balances.past?'Расчётный остаток на '+balances.cutoff.slice(8)+'.'+balances.cutoff.slice(5,7):balances.future?'Текущий остаток (не прогноз)':'Доступно сейчас')+'</div><div class="pro-big num">'+esc(fmt(overview.primary))+'</div><div class="pro-hero-foot"><div><div class="pro-kicker">'+(overview.showCapital?'Доступно сейчас':'Накопления')+'</div><strong>'+esc(fmt(overview.showCapital?liquid:saved))+'</strong></div><div class="pro-invest"><div class="pro-kicker">'+(overview.showCapital?'Общий долг':balances.past?'Инвестиции · учётная сумма':'Инвестиции')+'</div><strong>'+esc(fmt(overview.showCapital?overview.debt:invested))+'</strong></div></div>'+(balances.past?'<p class="pro-caption" style="color:#c5e0ea;margin-top:12px">По операциям до конца месяца. Начальные остатки без даты и текущие курсы могут влиять на расчёт.</p>':'')+'</div>'+
+  $('proDashboard').innerHTML='<div class="pro-hero"><div class="hero-overline"><span>МОИ ФИНАНСЫ</span><span class="hero-led" aria-hidden="true"></span></div><div class="pro-kicker">'+(balances.past?'Расчётный остаток на '+balances.cutoff.slice(8)+'.'+balances.cutoff.slice(5,7):balances.future?'Текущий остаток (не прогноз)':'Доступно сейчас')+'</div><div class="pro-big num" id="homeAvailable">'+esc(fmt(liquid))+'</div><p class="daily-first-caption">Деньги на денежных счетах и в кошельке</p>'+(isCurrent&&projection.next?'<div class="daily-first-free"><span>Свободно до '+esc(projection.next.date.slice(8)+'.'+projection.next.date.slice(5,7))+' · с учётом платежей и резерва</span><strong class="pro-sensitive">'+esc(fmt(Math.max(0,projection.free)))+'</strong>'+(projection.free<0?'<small class="pro-sensitive">Не хватает '+esc(fmt(-projection.free))+'</small>':'')+'</div>':'')+(balances.past?'<p class="daily-first-caption">По операциям до конца месяца. Начальные остатки без даты и текущие курсы могут влиять на расчёт.</p>':'')+'</div>'+
   '<div class="pro-actions">'+action('proAdd','plus','Записать операцию')+action('proBank','bank','Выписка')+action('proAccounts','wallet','Счета')+action('proTools','more','Ещё')+'</div>'+
   '<div class="pro-block" id="proDaily"><h3>Свободно до поступления</h3><div class="pro-big pro-sensitive">'+esc(projection.next?fmt(projection.daily)+' / день':'—')+'</div><p class="pro-caption">'+(projection.next?'До дохода '+projection.next.date.slice(8)+'.'+projection.next.date.slice(5,7)+' · обязательства '+esc(fmt(projection.obligations)):'Добавь ожидаемый доход и обязательные платежи.')+'</p><button class="pro-link" id="proGoPlan">План и симулятор покупки →</button></div>'+
-  '<div class="pro-block" id="proMonthFlow"><h3>Доходы и расходы · '+esc(MONTHS[viewMonth]+' '+viewYear)+'</h3><div class="pro-flow"><div><div class="pro-kicker">Доходы</div><strong style="color:var(--inc)">'+esc(fmt(inc))+'</strong></div><div><div class="pro-kicker">Расходы</div><strong style="color:var(--exp)">'+esc(fmt(exp))+'</strong></div></div><div class="pro-track">'+(inc+exp>0?'<i style="width:'+pct+'%;background:var(--inc)"></i><i style="width:'+(100-pct)+'%;background:var(--exp)"></i>':'')+'</div><div class="pro-row"><span>Разница доходов и расходов</span><strong>'+esc(signFmt(inc-exp))+'</strong></div></div>'+
+  '<div class="pro-block" id="proMonthFlow"><h3>'+(balances.future?'Фактические расходы · будущий месяц':'Расходы за месяц')+'</h3><div class="daily-first-expense pro-big pro-sensitive" id="homeActualExpense">'+esc(fmt(exp))+'</div><div class="pro-row"><span>Доходы за месяц</span><strong style="color:var(--inc)">'+esc(fmt(inc))+'</strong></div><div class="pro-row"><span>Разница доходов и расходов</span><strong>'+esc(signFmt(inc-exp))+'</strong></div></div>'+
   '<div class="pro-block" id="proCategories"><h3>Куда уходят деньги</h3></div>'+
   '<div class="pro-block" id="proBudget"><h3>Контроль бюджета</h3><div class="pro-row"><span>Расходы в день</span><strong>'+esc(fmt(avg))+'</strong></div><div class="pro-row"><span>Остаток по лимитам</span><strong>'+esc(totalLimit?fmt(totalLimit-used):'Не заданы')+'</strong></div>'+(totalLimit?'<div class="home-budget-meter"><div class="pro-track"><i style="width:'+budgetPercent(totalLimit)+'%;background:var(--'+(used>totalLimit?'exp':'sav')+')"></i></div><p class="pro-caption pro-sensitive">Использовано '+Math.round(used/totalLimit*100)+'% · '+esc(fmt(used))+' из '+esc(fmt(totalLimit))+'</p></div>':'')+'<button class="pro-link" id="proLimits">Настроить лимиты →</button></div>'+
   '<div class="pro-block" id="proRecent"><h3>Последние операции</h3>'+(recent.length?recent.map((t,i)=>'<button type="button" class="home-recent-row" data-recent="'+i+'"><span class="home-recent-icon '+esc(t.type)+'">'+esc(t.type==='inc'?'↗':t.type==='exp'?'↘':'↔')+'</span><span class="home-recent-info"><strong>'+esc(txLabel(t))+'</strong><small>'+esc(t.date.slice(8,10)+'.'+t.date.slice(5,7)+(t.note?' · '+t.note:''))+'</small></span><b class="pro-sensitive '+esc(t.type)+'">'+esc((t.type==='inc'?'+':t.type==='exp'?'−':'')+fmt(t.sum))+'</b></button>').join(''):'<div class="pro-empty">История пока пуста.</div>')+'<button class="pro-link" id="proHistory">Открыть историю →</button></div>';
   $('proDaily').style.display=isCurrent?'':'none';
-  $('proMonthFlow').querySelector('h3').textContent='Доходы и расходы';
-  const prev=new Date(viewYear,viewMonth-1,1),today=proISO(now);
-  const comparable=scope.filter(t=>t.date<=today);
+  const prev=new Date(viewYear,viewMonth-1,1);
+  const comparable=scope;
   const previous=monthTx(prev.getFullYear(),prev.getMonth()).filter(t=>!isCurrent||Number(t.date.slice(8))<=now.getDate());
   const currentActual=comparable.filter(t=>t.type==='exp').reduce((n,t)=>n+t.sum,0),previousActual=previous.filter(t=>t.type==='exp').reduce((n,t)=>n+t.sum,0);
   if(!balances.future&&previousActual>0){
@@ -2331,11 +2410,11 @@ function renderProDashboard(inc,exp){
     $('proMonthFlow').append(comparison);
   }
   const meta=document.createElement('div');meta.className='pro-period-meta';
-  meta.innerHTML='<span>'+esc(MONTHS[viewMonth]+' '+viewYear)+' · '+scope.length+' оп.</span><button id="proMonthHistory">Все операции →</button>';
+  meta.innerHTML='<span>'+esc(MONTHS[viewMonth]+' '+viewYear)+' · '+scope.length+' оп.</span><button id="proMonthHistory">Расходы →</button>';
   $('proMonthFlow').querySelector('h3').after(meta);
-  $('proMonthHistory').onclick=()=>{ledgerMode='month';proHistoryFilter='all';proHistoryAccount='';proHistoryCategory=null;searchQ='';$('searchIn').value='';$('searchClear').style.display='none';$('tabHistory').click();};
-  const future=scope.filter(t=>t.date>proISO(now)).length;
-  if(future){const p=document.createElement('p');p.className='pro-caption';p.textContent='В итогах месяца есть будущие записи: '+future+'. В текущем остатке они не учтены.';$('proMonthFlow').appendChild(p);}
+  $('proMonthHistory').onclick=()=>openExpenseCategory(null);
+  const future=allScope.length-scope.length;
+  if(future){const p=document.createElement('p');p.className='pro-caption';p.textContent='Будущих записей: '+future+'. Они не включены в фактические расходы и доходы.';$('proMonthFlow').appendChild(p);}
   if(!isCurrent){const b=document.createElement('button');b.className='pro-link';b.textContent='Вернуться в текущий месяц';b.onclick=()=>{viewYear=now.getFullYear();viewMonth=now.getMonth();render();proScrollTop();};$('proDashboard').prepend(b);}
   if(isCurrent&&projection.next&&projection.free<0){const p=document.createElement('p');p.className='pro-caption';p.textContent='До ближайшего поступления не хватает '+fmt(-projection.free)+' по записанному плану.';$('proDaily').appendChild(p);}
   const payments=document.createElement('section');payments.id='proUpcomingV3';payments.className='pro-block';
@@ -2373,7 +2452,12 @@ function renderProDashboard(inc,exp){
   else $('proDashboard').insertBefore($('proDaily'),$('proMonthFlow'));
   $('proDashboard').insertBefore(renderProTrend(),$('proCategories'));
   renderHomeFavorites();
+  const capital=document.createElement('section');capital.id='proCapitalHome';capital.className='pro-block';
+  capital.innerHTML='<h3>Капитал и накопления</h3>'+(isCurrent?'<div class="pro-row"><span>Чистый капитал</span><strong>'+esc(fmt(liquid+saved+invested-overview.debt))+'</strong></div>':'')+'<div class="pro-row"><span>Накопления</span><strong>'+esc(fmt(saved))+'</strong></div><div class="pro-row"><span>'+(balances.past?'Инвестиции · учётная сумма':'Инвестиции')+'</span><strong>'+esc(fmt(invested))+'</strong></div>'+(isCurrent?'<div class="pro-row"><span>Учтённые долги</span><strong>'+esc(fmt(overview.debt))+'</strong></div>':'')+'<button type="button" class="pro-link" id="homeCapitalOpen">Счета и капитал →</button>';
+  $('proDashboard').append(capital);$('homeCapitalOpen').onclick=()=>{viewMode='cap';render();proScrollTop();};
   applyWidgetLayout('home','proDashboard',{current:isCurrent});
+  const root=$('proDashboard'),firstWidget=[...root.children].find(el=>el.classList.contains('pro-block')&&!el.hidden);
+  if(firstWidget?.id==='proMonthFlow')firstWidget.after(root.querySelector('.pro-actions'));
   renderExpenseCategories($('proCategories'),breakdown);
   $('proDashboard').querySelectorAll('.pro-big,.pro-hero-foot strong,.pro-flow strong,.pro-row strong').forEach(e=>e.classList.add('pro-sensitive'));
   $('proGoPlan').onclick=()=>$('tabCap').click();
@@ -2567,12 +2651,7 @@ function goalForecast(acc){
   const now = new Date();
   const per = {};
   DB.txs.forEach(t => {
-    let d = 0;
-    if (t.type==='save' || t.type==='invest'){ if (t.acc===acc.id) d = t.sum; }
-    else if (t.type==='take' || t.type==='divest'){ if (t.acc===acc.id) d = -t.sum; }
-    else if (t.type==='move'){ if (t.to===acc.id) d = t.sum; else if (t.acc===acc.id) d = -t.sum; }
-    else if (t.type==='inc' && t.dst===acc.id) d = t.sum;
-    else if (t.type==='exp' && t.src===acc.id) d = -t.sum;
+    const d = KassaFinance.accountDelta(acc.id,[t]);
     if (!d) return;
     const dt = new Date(t.date+'T00:00');
     const diffM = (now.getFullYear()-dt.getFullYear())*12 + (now.getMonth()-dt.getMonth());
@@ -2599,7 +2678,7 @@ function renderAccounts(){
   const walletCard = `<div class="acc" id="walletCard">
       <div class="acc-top"><span>👛</span><span class="acc-name">Кошелёк и наличные</span>
         <span class="acc-sum num">${fmt(wal)}</span></div>
-      <div class="acc-sub">деньги вне счетов · тапни, чтобы поправить остаток</div>
+      <div class="acc-sub">деньги вне счетов</div><button type="button" class="pro-link" data-reconcile="">Сверить остаток →</button>${lastReconcileLabel("")}
     </div>`;
   box.innerHTML = walletCard + [...DB.accounts].sort((a,b)=>(order[a.kind]||9)-(order[b.kind]||9)).map(a => {
     const cur = a.cur || DB.settings.cur;
@@ -2646,13 +2725,72 @@ function renderAccounts(){
         <span>${a.kind==='cash'?'💳':a.kind==='sav'?'🏦':'📈'}</span>
         <span class="acc-name">${esc(a.name)}${foreign?' · '+cur:''}</span>
         <span class="acc-sum num">${sum}</span>
-      </div>${sub}${track}
+      </div>${sub}${track}${a.kind!=='inv'?'<button type="button" class="pro-link" data-reconcile="'+esc(a.id)+'">Сверить остаток →</button>'+lastReconcileLabel(a.id):''}
     </div>`;
   }).join('');
   box.querySelectorAll('.acc[data-id]').forEach(el => el.onclick = () => openAccSheet(accById(el.dataset.id)));
   const wc = document.getElementById('walletCard');
   if (wc) wc.onclick = () => $('handEditBtn').click();
+  box.querySelectorAll('[data-reconcile]').forEach(b=>b.onclick=e=>{e.stopPropagation();openReconciliation(b.dataset.reconcile);});
 }
+
+let reconcileId=null;
+function withoutReconciliationRecord(next,record){
+  if(record.type!=='adjust'||!Array.isArray(next.settings.reconciledBalances))return next;
+  return {...next,settings:{...next.settings,reconciledBalances:next.settings.reconciledBalances.filter(x=>x?.adjustmentId!==record.id)}};
+}
+function lastReconcileLabel(id){
+  const rows=Array.isArray(DB.settings.reconciledBalances)?DB.settings.reconciledBalances:[];
+  const row=rows.find(x=>x&&x.id===id);
+  return row&&typeof row.date==='string'?'<p class="pro-caption">Последняя сверка: '+esc(row.date)+'</p>':'';
+}
+function reconcileAccount(){return reconcileId===''?{name:'Наличные',cur:DB.settings.cur}:accById(reconcileId);}
+function refreshReconciliation(){
+  $('adjustBalance').hidden=true;
+  const account=reconcileAccount();
+  if(!account){$('reconcileResult').textContent='Счёт больше не существует.';$('reconcileConfirm').disabled=true;$('reconcileMissing').hidden=true;return null;}
+  const expected=balanceWithout(reconcileId,null),cur=account.cur||DB.settings.cur;
+  $('reconcileExpected').textContent='Остаток в Кассе: '+fmtC(expected,cur);
+  let result;try{result=KassaFinance.reconcileBalance(expected,$('reconcileActual').value);}catch(e){
+    $('reconcileResult').textContent=$('reconcileActual').value.trim()?e.message:'Введи фактическую сумму.';$('reconcileConfirm').disabled=true;$('reconcileMissing').hidden=true;return null;
+  }
+  $('reconcileResult').textContent=result.matched?'Остатки совпадают.':(result.difference<0?'Фактический остаток меньше на ':'Фактический остаток больше на ')+fmtC(Math.abs(result.difference),cur)+'. Проверь пропущенные операции.';
+  $('adjustBalance').hidden=result.matched;$('reconcileConfirm').disabled=!result.matched;$('reconcileMissing').hidden=result.matched;
+  return result;
+}
+function openReconciliation(id){
+  reconcileId=id;const account=reconcileAccount();if(!account||account.kind==='inv')return;
+  $('reconcileTitle').textContent='Сверка: '+account.name;$('reconcileActual').value='';refreshReconciliation();$('reconcileDialog').showModal();
+}
+$('reconcileActual').oninput=refreshReconciliation;
+$('reconcileCancel').onclick=()=>$('reconcileDialog').close();
+$('reconcileHistory').onclick=()=>{
+  $('reconcileDialog').close();ledgerMode='all';proHistoryFilter='all';proHistoryAccount=reconcileId||'@wallet';proHistoryCategory=null;searchQ='';$('searchIn').value='';$('searchClear').style.display='none';$('tabHistory').click();
+};
+$('reconcileMissing').onclick=()=>{
+  const result=refreshReconciliation();if(!result||result.matched)return;
+  $('reconcileDialog').close();openTxSheet(null);setExpressType(result.difference<0?'exp':'inc',true);
+  formCat='';if(result.difference<0)formSource=reconcileId;else formDestination=reconcileId;
+  formCur=reconcileAccount()?.cur||DB.settings.cur;renderCurChips();renderChips();updateTxSummary();
+};
+$('adjustBalance').onclick=()=>{
+  const r=refreshReconciliation(),a=reconcileAccount();
+  if(!r||r.matched||!a||a.kind==='inv')return;
+  const currency=a.cur||DB.settings.cur, date=proISO(new Date());
+  if(!confirm(date+' · '+a.name+' · '+fmtC(r.difference,currency)+'. Записать корректировку?'))return;
+  const rec={id:uid(),type:'adjust',acc:reconcileId||undefined,date,delta:r.difference,currency,
+    sum:Math.round(Math.abs(r.difference)*rateOf(currency)*100)/100,cat:'Корректировка остатка',note:fmtC(r.actual,currency)};
+  const old=Array.isArray(DB.settings.reconciledBalances)?DB.settings.reconciledBalances:[];
+  const next={...DB,txs:[...DB.txs,rec],settings:{...DB.settings,reconciledBalances:[...old.filter(x=>x&&x.id!==reconcileId),{id:reconcileId,date,balance:r.actual,adjustmentId:rec.id}]}};
+  try{storage.save(next);}catch(e){if(e.code==='STALE_STORAGE')storageWarning(e);$('reconcileResult').textContent=e.message;return;}
+  DB=next;$('reconcileDialog').close();render();showAddedUndo(rec);
+};
+$('reconcileConfirm').onclick=()=>{
+  const result=refreshReconciliation();if(!result?.matched)return;
+  const old=Array.isArray(DB.settings.reconciledBalances)?DB.settings.reconciledBalances:[];
+  const next={...DB,settings:{...DB.settings,reconciledBalances:[...old.filter(x=>x&&x.id!==reconcileId),{id:reconcileId,date:proISO(new Date()),balance:result.actual}]}};
+  try{storage.save(next);DB=next;$('reconcileDialog').close();render();}catch(e){if(e.code==='STALE_STORAGE')storageWarning(e);$('reconcileResult').textContent='Сверка не сохранена: '+e.message;}
+};
 
 // ---- Советы ----
 function renderAdvice(scope, inc, exp){
@@ -2688,7 +2826,7 @@ function renderAdvice(scope, inc, exp){
 
   // лимиты
   const spent = {};
-  scope.filter(t=>t.type==='exp').forEach(t => spent[t.cat]=(spent[t.cat]||0)+t.sum);
+  KassaFinance.categoryRows(scope).filter(t=>t.type==='exp').forEach(t => spent[t.cat]=(spent[t.cat]||0)+t.sum);
   Object.entries(DB.budgets).forEach(([c,lim])=>{
     const s = spent[c]||0;
     const pct = Math.round(s/lim*100);
@@ -2700,7 +2838,7 @@ function renderAdvice(scope, inc, exp){
   let py = viewYear, pm = viewMonth-1;
   if (pm<0){ pm=11; py--; }
   const prevSpent = {};
-  monthTx(py,pm).filter(t=>t.type==='exp').forEach(t => prevSpent[t.cat]=(prevSpent[t.cat]||0)+t.sum);
+  KassaFinance.categoryRows(monthTx(py,pm)).filter(t=>t.type==='exp').forEach(t => prevSpent[t.cat]=(prevSpent[t.cat]||0)+t.sum);
   Object.entries(spent)
     .filter(([c,s]) => prevSpent[c]>0 && s > prevSpent[c]*1.3 && s - prevSpent[c] >= 1000)
     .sort((a,b)=>(b[1]-prevSpent[b[0]])-(a[1]-prevSpent[a[0]]))
@@ -2863,7 +3001,7 @@ function renderSubs(){
 // ---- Категории: пирог + лимиты ----
 function renderChart(scope){
   const byCat = Object.create(null);
-  scope.filter(t=>t.type==='exp').forEach(t => byCat[t.cat]=(byCat[t.cat]||0)+t.sum);
+  KassaFinance.categoryRows(scope).filter(t=>t.type==='exp').forEach(t => byCat[t.cat]=(byCat[t.cat]||0)+t.sum);
   Object.keys(DB.budgets).forEach(c => { if (!(c in byCat)) byCat[c]=0; });
   const cats = Object.entries(byCat).sort((a,b)=>b[1]-a[1]);
   const box = $('chart');
@@ -2968,7 +3106,7 @@ function renderYear(){
     if (t.type==='inc') mi[m] += t.sum;
     else if (t.type==='exp'){
       const category=t.cat||'Без категории';
-      me[m]+=t.sum;byCat[category]=(byCat[category]||0)+t.sum;
+      me[m]+=t.sum;for(const p of t.split||[t])byCat[p.cat||category]=(byCat[p.cat||category]||0)+p.sum;
     }
     else mp[m] += putOf([t]);
   });
@@ -3089,7 +3227,7 @@ function renderHistory(scope){
   accounts.innerHTML='<option value="">Все счета</option><option value="@wallet">Кошелёк</option>'+DB.accounts.map(a=>'<option value="'+esc(a.id)+'">'+esc(a.name)+'</option>').join('');
   accounts.value=proHistoryAccount;accounts.onchange=()=>{proHistoryAccount=accounts.value;render();};
   const categories=$('proHistoryCategory');
-  const names=[...new Set(scope.filter(t=>['exp','inc'].includes(t.type)&&(proHistoryFilter==='all'||t.type===proHistoryFilter)).map(t=>t.cat||'Без категории'))].sort((a,b)=>a.localeCompare(b,'ru'));
+  const names=[...new Set(KassaFinance.categoryRows(scope).filter(t=>['exp','inc'].includes(t.type)&&(proHistoryFilter==='all'||t.type===proHistoryFilter)).map(t=>t.cat||'Без категории'))].sort((a,b)=>a.localeCompare(b,'ru'));
   if(proHistoryCategory!==null&&!names.includes(proHistoryCategory))names.push(proHistoryCategory);
   categories.replaceChildren(new Option('Все категории',''),...names.map((name,i)=>new Option(name,String(i))));
   categories.value=proHistoryCategory===null?'':String(names.indexOf(proHistoryCategory));
@@ -3125,7 +3263,7 @@ function renderHistory(scope){
             <div class="tx-cat">${esc(txLabel(t))}</div>
             ${sub ? `<div class="tx-note">${esc(sub)}</div>` : ''}
           </div>
-          <div class="tx-sum num ${t.type}">${t.type==='move'?'':((t.type==='inc'||t.type==='take'||t.type==='divest')?'+':'−')}${fmt(t.sum)}</div>
+          <div class="tx-sum num ${t.type}">${t.type==='move'?'':((t.delta>0||t.type==='inc'||t.type==='take'||t.type==='divest')?'+':'−')}${fmt(t.sum)}</div>
           
         </div>`;}).join('')}
     </div>`;
@@ -3144,7 +3282,7 @@ function renderHistory(scope){
 let lastDeleted = null, snackTimer = null, undoAction=null;
 function deleteTx(id){
   const record=DB.txs.find(t=>t.id===id);if(!record)return;
-  const next={...DB,txs:DB.txs.filter(t=>t.id!==id)};
+  const next=withoutReconciliationRecord({...DB,txs:DB.txs.filter(t=>t.id!==id)},record);
   try{storage.save(next);DB=next;lastDeleted=record;undoAction={type:'deleted',record};render();}catch(e){if(e.code==='STALE_STORAGE')storageWarning(e);alert('Запись не удалена: '+e.message);return;}
   if (lastDeleted){
     const s = $('snack');
@@ -3159,6 +3297,7 @@ $('undoBtn').onclick = () => {
   let next;
   if(undoAction.type==='deleted')next={...DB,txs:[...DB.txs,undoAction.record]};
   else {const current=DB.txs.find(t=>t.id===undoAction.record.id);if(!current){$('snack').style.display='none';undoAction=null;return;}if(JSON.stringify(current)!==JSON.stringify(undoAction.record)){alert('Операция уже изменена. Отмена не выполнена.');$('snack').style.display='none';undoAction=null;return;}next={...DB,txs:DB.txs.filter(t=>t.id!==undoAction.record.id)};}
+  if(undoAction.type==='added')next=withoutReconciliationRecord(next,undoAction.record);
   try{storage.save(next);DB=next;lastDeleted=null;undoAction=null;$('snack').style.display='none';render();}catch(e){if(e.code==='STALE_STORAGE')storageWarning(e);alert('Не удалось отменить: '+e.message);}
 };
 
@@ -3176,6 +3315,7 @@ $('searchClear').onclick = () => {
 // ============ ФОРМА ОПЕРАЦИИ ============
 const sheetWrap = $('sheetWrap');
 const EXPRESS_DRAFT_KEY=KEY+'_express_draft';
+let formReceipt=null,scanDraft=null,scanParts=[];
 let txOriginalView=null,txFocus=null,expressMode='exp',withdrawType='take',formSource='',formDestination='',formDateChoice='today',txSaving=false,saveAndContinue=false,lastExpressCommit=null;
 const expressConfig=()=>KassaFinance.expressPreferences(DB.settings,DB.accounts);
 const expressName=()=>expressMode==='withdraw'?withdrawType:expressMode;
@@ -3224,10 +3364,12 @@ function updateTxSummary(){
   $('txFormSummary').textContent=expressLabel()+' · '+route+(formCat&&['exp','inc'].includes(expressMode)?' · '+formCat:'')+(amount?' · '+amount+' '+currencies.from:'');
   document.querySelectorAll('[data-date-choice]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.dateChoice===formDateChoice)));
   $('date').hidden=formDateChoice!=='other';
+  $('receiptInfo').hidden=!formReceipt;$('receiptLabel').textContent=formReceipt?'QR чека · '+fmtC(formReceipt.amount,'₽')+' · '+formReceipt.date+' '+formReceipt.time:'';
+  $('scanReceiptBtn').hidden=!!editingId;
 }
 function txError(message){$('txFormError').textContent=message;$('txFormError').hidden=false;}
-function captureDraft(){return {version:1,mode:expressMode,withdrawType,amount:$('amount').value,note:$('note').value,date:$('date').value,category:formCat,source:formSource,destination:formDestination,currency:formCur,rate:$('rate').value};}
-function persistDraft(){if(editingId)return;try{const d=captureDraft();if(d.amount||d.note||d.date!==proISO(new Date()))localStorage.setItem(EXPRESS_DRAFT_KEY,JSON.stringify(d));}catch(e){}}
+function captureDraft(){return {version:1,mode:expressMode,withdrawType,amount:$('amount').value,note:$('note').value,date:$('date').value,category:formCat,source:formSource,destination:formDestination,currency:formCur,rate:$('rate').value,receiptQr:formReceipt?.qr,smartScan:scanDraft,split:scanParts};}
+function persistDraft(){if(editingId)return;try{const d=captureDraft();if(d.smartScan||d.amount||d.note||d.date!==proISO(new Date()))localStorage.setItem(EXPRESS_DRAFT_KEY,JSON.stringify(d));}catch(e){}}
 function clearDraft(){try{localStorage.removeItem(EXPRESS_DRAFT_KEY);}catch(e){}$('txDraftBar').hidden=true;}
 function closeTxSheet(){
   persistDraft();
@@ -3307,7 +3449,7 @@ function renderAccChips(){
   $('accChips').innerHTML=accountButtons(hasSource?sources:destinations,hasSource?formSource:formDestination,hasSource?'source':'destination');
   $('moveField').style.display=hasSource&&hasDestination?'block':'none';$('moveLabel').textContent='Куда зачислить';
   if(hasSource&&hasDestination)$('moveChips').innerHTML=accountButtons(destinations,formDestination,'destination');
-  sheetWrap.querySelectorAll('.express-account').forEach(card=>{card.onclick=()=>{const side=card.dataset.side;if(side==='source')formSource=card.dataset.account;else formDestination=card.dataset.account;if(formSource===formDestination&&formSource!==''){if(side==='source')formDestination=null;else formSource=null;}if(['exp','inc'].includes(expressMode)){const chosen=accountOption(expressMode==='exp'?formSource:formDestination);formCur=chosen?.cur||DB.settings.cur;renderCurChips();}renderAccChips();persistDraft();};});
+  sheetWrap.querySelectorAll('.express-account').forEach(card=>{card.onclick=()=>{const side=card.dataset.side;if(side==='source')formSource=card.dataset.account;else formDestination=card.dataset.account;if(formSource===formDestination&&formSource!==''){if(side==='source')formDestination=null;else formSource=null;}if(['exp','inc'].includes(expressMode)){const chosen=accountOption(expressMode==='exp'?formSource:formDestination);if(!scanDraft&&!formReceipt)formCur=chosen?.cur||DB.settings.cur;renderCurChips();}renderAccChips();persistDraft();};});
   sheetWrap.querySelectorAll('[data-account-pin]').forEach(b=>b.onclick=e=>{e.stopPropagation();toggleAccountPin(b.dataset.accountPin);});
 }
 function toggleAccountPin(id){
@@ -3315,6 +3457,7 @@ function toggleAccountPin(id){
   try{storage.save(next);DB=next;renderAccChips();}catch(e){txError('Настройка не сохранена: '+e.message);}
 }
 function setExpressType(mode,reset=true){
+  if((scanDraft||formReceipt)&&reset){if(mode!=='exp')txError('Сначала убери привязку чека.');return;}
   expressMode=mode;formType=['exp','inc'].includes(mode)?mode:'sav';
   if(reset){if(['exp','inc'].includes(mode))formCat=BASE_CATS[mode][0].n;formSource='';formDestination='';ensureExpressAccounts(true);const chosen=accountOption(mode==='exp'?formSource:formDestination);formCur=['exp','inc'].includes(mode)?(chosen?.cur||DB.settings.cur):DB.settings.cur;renderCurChips();}
   document.querySelectorAll('[data-express]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.express===mode)));
@@ -3329,9 +3472,12 @@ function renderQuickAmounts(){$('quickAmounts').innerHTML=expressConfig().quickA
 document.querySelectorAll('[data-date-choice]').forEach(b=>b.onclick=()=>{const choice=b.dataset.dateChoice;formDateChoice=choice;$('date').value=choice==='today'?proISO(new Date()):choice==='yesterday'?yesterdayISO():$('date').value||proISO(new Date());updateTxSummary();if(choice==='other')$('date').showPicker?.();persistDraft();});
 
 function openTxSheet(t){
+  if(t?.type==='adjust'){if(confirm(txLabel(t)+' · '+t.date+' · Удалить корректировку?'))deleteTx(t.id);return;}
   if(t?.type==='move'&&Array.isArray(t.proOriginals)){openMergedTransfer(t);return;}
   txOriginalView={viewMode,proPage,viewYear,viewMonth};txFocus=document.activeElement;
-  editingId = t ? t.id : null;formSource='';formDestination='';
+  editingId = t ? t.id : null;formSource='';formDestination='';formReceipt=null;initScanForm(t);
+  if(t?.receiptQr){try{formReceipt=KassaFinance.parseFiscalReceipt(t.receiptQr);}catch(e){}}
+  renderScanFields();
   $('txExtras').open=!!(t&&(t.note||t.date!==proISO(new Date())||t.fx||t.exchange));$('txCurrencyField').hidden=!(t&&t.fx);$('txFormError').hidden=true;
   $('txTitle').textContent = t ? 'Изменить запись' : 'Новая операция';
   $('txDeleteBtn').style.display = t ? 'block' : 'none';
@@ -3377,13 +3523,43 @@ $('txDraftDiscard').onclick=clearDraft;
 $('txDraftRestore').onclick=()=>{
   let d;try{d=JSON.parse(localStorage.getItem(EXPRESS_DRAFT_KEY));}catch(e){clearDraft();return;}
   if(!d||d.version!==1)return clearDraft();
-  expressMode=['exp','inc','save','invest','move','withdraw'].includes(d.mode)?d.mode:'exp';withdrawType=d.withdrawType==='divest'?'divest':'take';formCat=d.category||BASE_CATS[expressMode]?.[0]?.n||'';formSource=d.source;formDestination=d.destination;formCur=d.currency||DB.settings.cur;
-  $('amount').value=d.amount||'';$('note').value=d.note||'';$('date').value=d.date||proISO(new Date());formDateChoice=$('date').value===proISO(new Date())?'today':$('date').value===yesterdayISO()?'yesterday':'other';$('rate').value=d.rate||'';
+  expressMode=['exp','inc','save','invest','move','withdraw'].includes(d.mode)?d.mode:'exp';withdrawType=d.withdrawType==='divest'?'divest':'take';formCat=typeof d.category==='string'?d.category:BASE_CATS[expressMode]?.[0]?.n||'';formSource=d.source;formDestination=d.destination;formCur=d.currency||DB.settings.cur;
+  $('amount').value=d.amount||'';$('note').value=d.note||'';$('date').value=d.date??proISO(new Date());initScanForm(d);formDateChoice=$('date').value===proISO(new Date())?'today':$('date').value===yesterdayISO()?'yesterday':'other';$('rate').value=d.rate||'';formReceipt=null;if(d.receiptQr){try{formReceipt=KassaFinance.parseFiscalReceipt(d.receiptQr);}catch(e){}}
   const missing=[formSource,formDestination].filter(id=>id&& !accById(id));if(missing.length){formSource=missing.includes(formSource)?null:formSource;formDestination=missing.includes(formDestination)?null:formDestination;txError('Счёт из черновика удалён. Выбери счёт вручную.');}
   setExpressType(expressMode,false);$('txDraftBar').hidden=true;$('amount').focus({preventScroll:true});
 };
-$('txRepeat').onclick=()=>{const t=DB.txs.slice().reverse().find(x=>!x.proOriginals);if(!t){txError('В истории пока нет операции для повтора.');return;}openTxSheet(t);editingId=null;formDateChoice='today';$('txTitle').textContent='Повтор операции';$('txDeleteBtn').style.display='none';$('date').value=proISO(new Date());setExpressType(expressMode,false);};
+$('txRepeat').onclick=()=>{const t=DB.txs.slice().reverse().find(x=>!x.proOriginals&&x.type!=='adjust');if(!t){txError('В истории пока нет операции для повтора.');return;}openTxSheet(t);editingId=null;formReceipt=null;initScanForm(null);formDateChoice='today';$('txTitle').textContent='Повтор операции';$('txDeleteBtn').style.display='none';$('date').value=proISO(new Date());setExpressType(expressMode,false);};
 $('txTemplates').onclick=()=>{$('tplBtn').click();};
+function receiptFailure(message){$('receiptError').textContent=message;}
+function applyReceipt(raw){
+  if(editingId||!sheetWrap.classList.contains('open'))return;
+  try{
+    const receipt=KassaFinance.parseFiscalReceipt(raw);
+    if(receipt.kind!==1)throw Error('Это не чек обычной покупки. Возвраты и другие фискальные операции пока вводятся вручную.');
+    if(receipt.date>proISO(new Date()))throw Error('Дата чека в будущем. Проверь дату телефона.');
+    if(KassaFinance.receiptAlreadyRecorded(DB.txs,receipt))throw Error('Этот чек уже записан.');
+    const candidates=DB.txs.filter(t=>t.type==='exp'&&t.date===receipt.date&&!t.receiptQr&&(DB.settings.cur==='₽'&&!t.fx&&Math.round(t.sum*100)===Math.round(receipt.amount*100)||t.fx?.cur==='₽'&&Math.round(t.fx.sum*100)===Math.round(receipt.amount*100)));
+    if(candidates.length&&!confirm('В истории уже есть расход с такой датой и суммой. Проверь, не записана ли эта покупка. Продолжить только если это другая покупка?'))return;
+    if(($('amount').value.trim()||$('note').value.trim()||formReceipt||scanDraft)&&!confirm('Заменить текущий черновик данными чека?'))return;
+    initScanForm(null);formReceipt=receipt;setExpressType('exp',true);initScanForm({smartScan:{items:[],time:receipt.time,fiscal:receipt.key}});formCat='';formSource=null;formCur='₽';
+    $('amount').value=String(receipt.amount).replace('.',',');$('date').value=receipt.date;$('note').value='';$('rate').value='';
+    formDateChoice=receipt.date===proISO(new Date())?'today':receipt.date===yesterdayISO()?'yesterday':'other';
+    renderCurChips();renderChips();updateTxSummary();persistDraft();
+    if($('receiptDialog').open)$('receiptDialog').close();$('amount').blur();$('categoryField').scrollIntoView({block:'nearest'});
+  }catch(e){receiptFailure(e.message);if(!$('receiptDialog').open)$('receiptDialog').showModal();}
+}
+$('scanReceiptBtn').onclick=()=>{
+  if(editingId)return;
+  $('receiptRaw').value='';receiptFailure('');
+  $('receiptCamera').hidden=!(window.KassaAndroid&&typeof window.KassaAndroid.scanReceipt==='function');
+  $('receiptDialog').showModal();
+};
+$('receiptCamera').onclick=()=>{receiptFailure('');try{window.KassaAndroid.scanReceipt();}catch(e){receiptFailure('Камера недоступна. Вставь текст QR-кода.');}};
+$('receiptParse').onclick=()=>applyReceipt($('receiptRaw').value);
+$('receiptCancel').onclick=()=>$('receiptDialog').close();
+$('receiptDetach').onclick=()=>{if(confirm('Убрать привязку чека? Сумма и дата останутся в форме.')){formReceipt=null;renderScanFields();updateTxSummary();persistDraft();}};
+window.proReceiptResult=raw=>{if(typeof raw==='string'&&raw&&$('receiptDialog').open&&sheetWrap.classList.contains('open'))applyReceipt(raw);};
+
 
 $('txDeleteBtn').onclick = () => {
   if (editingId && confirm('Удалить эту запись?')){
@@ -3442,12 +3618,20 @@ function buildExpressRecord(){
     }
   }
   if(formSource&&formSource===formDestination)throw Error('Источник и назначение должны отличаться.');
+  delete rec.receiptQr;
+  if(formReceipt){
+    if(expressMode!=='exp'||formCur!=='₽'||Math.round(inputSum*100)!==Math.round(formReceipt.amount*100)||date!==formReceipt.date)throw Error('Сумма, дата и валюта должны совпадать с чеком. Чтобы изменить их, сначала убери привязку чека.');
+    if(!scanParts.length&&(!formCat||!getCats('exp').some(c=>c.n===formCat)))throw Error('Выбери категорию покупки.');
+    if(KassaFinance.receiptAlreadyRecorded(DB.txs,formReceipt,editingId))throw Error('Этот чек уже записан.');
+    rec.receiptQr=formReceipt.qr;
+  }
+  attachScan(rec);
   return {rec,prevRecord};
 }
 function saveExpress(){
   if(txSaving)return;txSaving=true;$('saveBtn').disabled=true;$('saveMoreBtn').disabled=true;$('txFormError').hidden=true;
   let built;try{built=buildExpressRecord();}catch(e){txError(e.message);txSaving=false;$('saveBtn').disabled=false;$('saveMoreBtn').disabled=false;return;}
-  const {rec}=built,next=JSON.parse(JSON.stringify(DB));
+  const {rec}=built,next={...DB,txs:DB.txs.slice(),settings:JSON.parse(JSON.stringify(DB.settings))};
   const signature=JSON.stringify({...rec,id:''}),now=Date.now();
   if(!editingId&&lastExpressCommit&&lastExpressCommit.signature===signature&&now-lastExpressCommit.at<1500){txError('Эта операция уже записана.');txSaving=false;$('saveBtn').disabled=false;$('saveMoreBtn').disabled=false;return;}
   if(['exp','move','take','divest','save','invest'].includes(rec.type)){
@@ -3467,7 +3651,7 @@ function saveExpress(){
       const similar=k?next.txs.filter(t=>t.id!==editingId&&t.type==='exp'&&t.bank&&merchantKey(t.note)===k&&t.cat!==rec.cat):[];
       if(similar.length&&confirm('Применить категорию к '+similar.length+' похожим операциям в истории?')) similar.forEach(t => {
         if (t.id!==editingId && t.type==='exp' && t.bank && merchantKey(t.note)===k && t.cat!==rec.cat){
-          t.cat = rec.cat; n++;
+          next.txs[next.txs.indexOf(t)]={...t,cat:rec.cat}; n++;
         }
       });
       // Category changes are committed together with the edited record.
@@ -3475,17 +3659,17 @@ function saveExpress(){
     if(prev&&prev.bank){rec.bank=prev.bank;rec.ref=prev.ref;}if(prev&&prev.proOriginals)rec.proOriginals=prev.proOriginals;if(prev&&prev.type===rec.type&&prev.planId&&prev.planMonth){rec.planId=prev.planId;rec.planMonth=prev.planMonth;}
     if (i>=0) next.txs[i] = rec; else next.txs.push(rec);
   } else next.txs.push(rec);
-  expressPreference(next);if(rec.fx)next.settings.rates[rec.fx.cur]=rec.fx.rate;
+  learnScan(next,rec);expressPreference(next);if(rec.fx)next.settings.rates[rec.fx.cur]=rec.fx.rate;
   try{storage.save(next);DB=next;storageDirty=false;$('storageWarning').hidden=true;if(!editingId)lastExpressCommit={signature,at:Date.now()};}catch(e){if(e.code==='STALE_STORAGE')storageWarning(e);txError('Запись не сохранена: '+e.message);txSaving=false;$('saveBtn').disabled=false;$('saveMoreBtn').disabled=false;return;}
   const origin=txOriginalView;
   if(!editingId&&origin?.viewMode==='month'&&origin.proPage==='home'){const d=new Date(rec.date+'T00:00');viewYear=d.getFullYear();viewMonth=d.getMonth();}
   clearDraft();const added=!editingId;txSaving=false;$('saveBtn').disabled=false;$('saveMoreBtn').disabled=false;render();
-  if(saveAndContinue&&added){saveAndContinue=false;editingId=null;$('amount').value='';$('note').value='';$('date').value=proISO(new Date());formDateChoice='today';setExpressType(expressMode,false);$('amount').focus({preventScroll:true});showAddedUndo(rec);return;}
+  if(saveAndContinue&&added){saveAndContinue=false;editingId=null;formReceipt=null;initScanForm(null);$('amount').value='';$('note').value='';$('date').value=proISO(new Date());formDateChoice='today';setExpressType(expressMode,false);$('amount').focus({preventScroll:true});showAddedUndo(rec);return;}
   saveAndContinue=false;closeTxSheet();clearDraft();if(added)showAddedUndo(rec);
 }
 $('saveBtn').onclick=()=>{saveAndContinue=false;saveExpress();};
 $('saveMoreBtn').onclick=()=>{saveAndContinue=true;saveExpress();};
-function showAddedUndo(rec){lastDeleted=null;undoAction={type:'added',record:rec};const s=$('snack');s.querySelector('span').textContent='Операция записана';$('undoBtn').textContent='Отменить';s.style.display='flex';clearTimeout(snackTimer);snackTimer=setTimeout(()=>{s.style.display='none';undoAction=null;},7000);}
+function showAddedUndo(rec){rec=DB.txs.find(t=>t.id===rec.id)||rec;lastDeleted=null;undoAction={type:'added',record:rec};const s=$('snack');s.querySelector('span').textContent='Операция записана';$('undoBtn').textContent='Отменить';s.style.display='flex';clearTimeout(snackTimer);snackTimer=setTimeout(()=>{s.style.display='none';undoAction=null;},7000);}
 // баланс счёта без учёта редактируемой записи
 function balanceWithout(accId, exceptId, date=proISO(new Date())){
   const rows=DB.txs.filter(t=>t.id!==exceptId&&t.date<=date);
@@ -3856,44 +4040,157 @@ $('reportClose').onclick=()=>$('reportPreview').close();
 $('reportPrint').onclick=()=>$('reportFrame').contentWindow.print();
 $('reportPdf').onclick=()=>{
   try{
-    const source=load(JSON.stringify(savedDatabaseForBackup()));
+    if(storageDirty)throw Error('Сначала сохрани изменения.');
+    const source=load(storage.read(),storageBackend?.detachedPhotos===true);
     const report=KassaFinance.financialReport(source,$('reportPeriod').value,$('reportMonth').value,proISO(new Date()));
     if(window.KassaAndroid?.printReport){window.KassaAndroid.printReport(report.html);return;}
     $('reportFrame').srcdoc=report.html;$('reportPreview').showModal();
   }catch(error){alert('Отчёт не сформирован. '+error.message);}
 };
+let packing=false;
+function refreshStoragePanel(){
+  const info=$('storageInfo'),list=$('storageList');list.replaceChildren();
+  if(!$('storagePanel').open)return;
+  try{
+    const scans=DB.txs.filter(t=>t.smartScan||t.receiptQr);
+    const photos=scans.filter(t=>t.smartScan?.photo||t.smartScan?.photoRef).reverse();
+    const native=storageBackend.detachedPhotos&&nativeStorage.sqliteStats;
+    $('storageNative').hidden=!native;
+    const size=n=>(n/1024).toLocaleString('ru-RU',{maximumFractionDigits:1})+' КБ';
+    let summary;
+    if(native){
+      const s=JSON.parse(nativeStorage.sqliteStats(KEY));
+      summary='История с точками восстановления · '+size(s.ledger)+'\nФотографии · '+size(s.images)+'\nВременный архив · '+size(s.temp);
+    }else summary='Текущая база с фото · '+size(new TextEncoder().encode(storage.read()).length)+'\nИз них фото · '+size(photos.reduce((s,t)=>s+t.smartScan.photo.length,0));
+    info.textContent='Чеков '+scans.length+', с фото '+photos.length+'\n'+summary;
+    function button(parent,label,action){
+      const b=document.createElement('button');b.type='button';b.className='pro-switch';b.style.minHeight='44px';b.textContent=label;
+      b.onclick=()=>{try{action(b);}catch(e){alert(e.message);}};parent.append(b);
+    }
+    let i=0;
+    function page(){
+      for(const t of photos.slice(i,i+20)){
+        const d=document.createElement('details'),s=document.createElement('summary');list.append(d);d.append(s);
+        s.style.minHeight='44px';s.textContent=t.date+' · '+fmt(t.sum)+' · '+(t.smartScan.store||'Чек');
+        const img=document.createElement('img');img.alt='Фото покупки';img.style.width='100%';d.append(img);
+        d.ontoggle=()=>{
+          if(!d.open){img.removeAttribute('src');return;}
+          list.querySelectorAll('details[open]').forEach(other=>{if(other!==d)other.open=false;});
+          try{const a=t.smartScan,v=a.photo||storageBackend.readPhoto(a.photoRef,a.checksum);
+            if(!v||KassaFinance.photoChecksum(v)!==a.checksum)throw Error('Фото повреждено.');
+            img.src=v;
+          }catch(e){img.alt=e.message;}
+        };
+        button(d,'Убрать фото из истории',()=>{
+          if(storageDirty||!DB.txs.includes(t))throw Error('Состояние изменилось. Открой раздел заново.');
+          if(!confirm('Убрать фото? Расход останется. В прежних копиях фото сохранится.'))return;
+          const scan={...t.smartScan};delete scan.photo;delete scan.photoRef;delete scan.checksum;
+          const next={...DB,txs:DB.txs.map(x=>x===t?{...x,smartScan:scan}:x)};
+          storage.save(next);DB=next;render();
+        });
+      }
+      i+=20;if(i<photos.length)button(list,'Ещё фото',b=>{b.remove();page();});
+    }
+    page();
+  }catch(e){info.textContent='Не удалось прочитать хранилище. '+e.message;}
+}
+$('storagePanel').ontoggle=refreshStoragePanel;
+$('storageClean').onclick=()=>{
+  if(packing||!nativeStorage.cleanArchive(KEY))return alert('Дождись окончания записи копии.');
+  refreshStoragePanel();
+};
+$('storageGc').onclick=()=>{
+  try{
+    if(storageDirty||packing||$('importBtn').disabled||!storage.isCurrent())throw Error('Заверши текущие изменения перед очисткой.');
+    const envelope=nativeStorage.sqliteRead(KEY),pins=new Set();
+    function pin(raw){JSON.parse(raw,(k,v)=>{if(k==='photoRef')pins.add(v);return v;});}
+    for(const raw of Object.values(JSON.parse(envelope))){KassaFinance.validateLocalSnapshot(JSON.parse(raw));pin(raw);}
+    pin(JSON.stringify([DB,undoAction,lastDeleted,scanDraft]));
+    const draft=localStorage.getItem(EXPRESS_DRAFT_KEY);if(draft)pin(draft);
+    for(let i=0;i<localStorage.length;i++){
+      const key=localStorage.key(i);if(!key.startsWith(KEY))continue;
+      const raw=localStorage.getItem(key);if(raw?.includes('photoRef'))pin(raw);
+    }
+    if(!confirm('Удалить вложения без ссылок? История и точки восстановления останутся.'))return;
+    const n=nativeStorage.sqliteCollect(KEY,envelope,JSON.stringify([...pins]));
+    refreshStoragePanel();alert('Удалено неиспользуемых фото · '+n);
+  }catch(e){alert('Очистка остановлена. '+e.message);}
+};
+function usePhotoPack(){
+  return storageBackend.detachedPhotos&&DB.txs.filter(t=>t.smartScan?.photoRef).length>10;
+}
+async function exportState(name,raw){
+  try{
+    if(storageBackend.detachedPhotos){
+      const data=KassaFinance.validateLocalSnapshot(JSON.parse(raw));
+      if(data.txs.filter(t=>t.smartScan?.photoRef).length>10){
+        await writePhotoPack(null,JSON.stringify(data),name);return;
+      }
+      raw=JSON.stringify(KassaFinance.portableBackup(data,(id,c)=>storageBackend.readPhoto(id,c)));
+    }
+    download(name+'.json',raw,'application/json');
+  }catch(e){alert('Не удалось создать полную копию. '+e.message);}
+}
+async function writePhotoPack(password,alternate=null,name=null){
+  if(packing||(!alternate&&(storageDirty||!storage.isCurrent())))throw Error('Заверши текущие изменения перед копированием.');
+  const raw=alternate||storage.read(),status=$('restoreFeedback');
+  KassaFinance.validateLocalSnapshot(JSON.parse(raw));
+  if(!nativeStorage.archiveStart(KEY))throw Error('Заверши предыдущее сохранение или очисти временный файл.');
+  packing=true;
+  try{
+    await KassaSQLiteStorage.pack(raw,password,(id,c)=>storageBackend.readPhoto(id,c),part=>{
+      if(!nativeStorage.archiveAppend(KassaSQLiteStorage.b64(part)))throw Error('Не удалось записать часть копии. Проверь свободное место.');
+    },(n,total)=>status.textContent='Копируем фото '+n+' из '+total);
+    if(!alternate&&raw!==storage.read())throw Error('База изменилась во время копирования. Повтори сохранение.');
+    status.textContent='Для восстановления этого архива потребуется КАССА PRO с хранилищем 2.0.';
+    nativeStorage.archiveFinish((name||'kassa-archive-'+proISO(new Date()))+'.kassa');
+  }catch(e){nativeStorage.cleanArchive(KEY);status.textContent='Архив не создан.';throw e;}
+  finally{packing=false;}
+}
+async function readBackup(file,status){
+  if(await file.slice(0,4).text()!==KassaSQLiteStorage.magic){
+    const raw=await decodeBackupFile(await file.text());return raw===null?null:load(raw);
+  }
+  if(!storageBackend?.detachedPhotos)throw Error('Открой этот архив в Android-версии с хранилищем 2.0.');
+  return KassaSQLiteStorage.unpack(file,()=>askBackupPassword(false),raw=>load(raw,true),(id,encoded,c)=>{
+    if(KassaFinance.photoChecksum('data:image/jpeg;base64,'+encoded)!==c||nativeStorage.stagePhoto(KEY,encoded,id)!==id)
+      throw Error('Ошибка проверки вложения. История сохранена.');
+  },(n,total)=>status.textContent='Проверяем фото '+n+' из '+total);
+}
 function savedDatabaseForBackup(){
   if(storageDirty)throw Error('Есть несохранённые изменения. Повтори запись или выгрузи черновик.');
   const raw=storage.read();
   if(raw===null)throw Error('Сохранённая база недоступна.');
-  return JSON.parse(raw);
+  const data=JSON.parse(raw);
+  return storageBackend?.detachedPhotos?KassaFinance.portableBackup(data,(id,checksum)=>storageBackend.readPhoto(id,checksum)):data;
 }
 $('exportEncryptedBtn').onclick=async()=>{
   if(!globalThis.crypto?.subtle){alert('Защищённая копия недоступна: нужен безопасный HTTPS-контекст.');return;}
   const password=await askBackupPassword(true);if(password===null)return;
   const btn=$('exportEncryptedBtn');btn.disabled=true;btn.textContent='Шифрование…';
-  try{const data=await KassaFinance.encryptBackup(savedDatabaseForBackup(),password);download('kassa-pro-protected-'+proISO(new Date())+'.kassa',JSON.stringify(data),'application/json',true);}catch(e){alert('Не удалось создать защищённую копию: '+e.message);}finally{btn.disabled=false;btn.textContent='Защищённая копия с паролем';}
+  try{if(usePhotoPack()){await writePhotoPack(password);return;}const data=await KassaFinance.encryptBackup(savedDatabaseForBackup(),password);download('kassa-pro-protected-'+proISO(new Date())+'.kassa',JSON.stringify(data),'application/json',true);}catch(e){alert('Не удалось создать защищённую копию: '+e.message);}finally{btn.disabled=false;btn.textContent='Защищённая копия с паролем';}
 };
 $('restoreCheckpointBtn').onclick=()=>{
-  try{const raw=storage.checkpoint();if(raw===null)throw Error('Предыдущее состояние недоступно');const next=load(raw);
+  try{const raw=storage.checkpoint();if(raw===null)throw Error('Предыдущее состояние недоступно');const next=load(raw,storageBackend?.detachedPhotos===true);
     if(!confirm('Вернуть предыдущую сохранённую версию? Операций в ней: '+next.txs.length+'. Последние изменения могут быть потеряны.'))return;
     storage.replace(next);DB=next;applyTheme();applyAllSecs();render();
   }catch(e){alert('Восстановление не выполнено: '+e.message);}
 };
-$('exportBtn').onclick=()=>{
+$('exportBtn').onclick=async()=>{
   try{
+    if(usePhotoPack()){await writePhotoPack(null);return;}
     const saved=KassaFinance.validateBackup(savedDatabaseForBackup());
     download('kassa-pro-backup-'+proISO(new Date())+'.json',JSON.stringify(saved,null,2),'application/json',true);
   }catch(error){alert('Не удалось создать резервную копию: '+error.message);}
 };
 
 function exportTransactions(txs,filename){
-  const types={inc:'Доход',exp:'Расход',save:'В накопления',take:'Из накоплений',invest:'В инвестиции',divest:'Из инвестиций',move:'Перевод'};
+  const types={adjust:'Корректировка',inc:'Доход',exp:'Расход',save:'В накопления',take:'Из накоплений',invest:'В инвестиции',divest:'Из инвестиций',move:'Перевод'};
   const rows=[['Дата','Тип','Категория','Счёт','Сумма','Валюта операции','Банк','Заметка']];
   [...txs].sort((a,b)=>a.date.localeCompare(b.date)||String(a.id).localeCompare(String(b.id))).forEach(t=>{
     const a=accById(t.acc||t.src||t.dst);
     const account=t.type==='move'?(a?a.name:'?')+' → '+(accById(t.to)?.name||'?'):(a?a.name:'На руках');
-    rows.push([t.date,types[t.type]||t.type,KIND_OF[t.type]?'—':t.cat,account,t.sum,t.fx?(String(t.fx.sum).replace('.',',')+' '+t.fx.cur+' по '+String(t.fx.rate).replace('.',',')):'—',t.bank||'—',t.note||'']);
+    rows.push([t.date,types[t.type]||t.type,KIND_OF[t.type]?'—':t.cat,account,t.delta<0?-t.sum:t.sum,t.type==='adjust'?fmtC(t.delta,t.currency):t.fx?(String(t.fx.sum).replace('.',',')+' '+t.fx.cur+' по '+String(t.fx.rate).replace('.',',')):'—',t.bank||'—',t.note||'']);
   });
   download(filename,KassaFinance.encodeCsv(rows),'text/csv;charset=utf-8');
 }
@@ -3940,11 +4237,11 @@ $('importFile').onchange=async e=>{
   button.disabled=true;
   status.textContent='Проверяем файл…';
   try{
-    const decoded=await decodeBackupFile(await file.text());
-    if(decoded===null||viewMode!=='set'||moreSection!=='data'){status.textContent='';return;}
-    const next=load(decoded);
+    const expected=storage.read(),next=await readBackup(file,status);
+    if(next===null||viewMode!=='set'||moreSection!=='data'){status.textContent='';return;}
     status.textContent='';
     if(!await reviewBackup(file.name,next))return;
+    if(expected!==storage.read())throw Error('База изменилась во время проверки копии. Повтори восстановление.');
     if(storageDirty)throw Error('Есть несохранённые изменения. Проверь предупреждение о записи.');
     storage.replace(next);
     DB=next;
@@ -3979,7 +4276,7 @@ function buildAiReport(){
   }
   // категории текущего месяца
   const spent = {};
-  monthTx(now.getFullYear(), now.getMonth()).filter(t=>t.type==='exp').forEach(t=>spent[t.cat]=(spent[t.cat]||0)+t.sum);
+  KassaFinance.categoryRows(monthTx(now.getFullYear(), now.getMonth())).filter(t=>t.type==='exp').forEach(t=>spent[t.cat]=(spent[t.cat]||0)+t.sum);
   const cats = Object.entries(spent).sort((a,b)=>b[1]-a[1]);
   if (cats.length){
     L.push('');
@@ -4397,7 +4694,7 @@ $('bankCancelBtn').onclick=closeBankImport;
 bankWrap.onclick=e=>{if(e.target===bankWrap)closeBankImport();};
 $('bankPickBtn').onclick = () => $('bankFile').click();
 // подгружаем библиотеку чтения PDF по требованию
-const PDF_CDN = window.KassaAndroid ? './vendor/' : 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+const PDF_CDN = './vendor/';
 function loadPdfLib(){
   if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
   return new Promise((res, rej) => {
@@ -4683,7 +4980,7 @@ window.proRefreshSecurity=function(){
   $('proBio').onchange=()=>{const requested=$('proBio').checked;$('proBio').checked=native.securityEnabled();native.setSecurity(requested);};
 };
 const WIDGET_META={
-  home:{assistant:['Финансовый помощник','proAssistant'],daily:['Дневной бюджет','proDaily'],month:['Итоги месяца','proMonthFlow'],trend:['Динамика за полгода','proTrend'],payments:['Ближайшие платежи','proUpcomingV3'],categories:['Категории расходов','proCategories'],budget:['Контроль бюджета','proBudget'],recent:['Последние операции','proRecent'],favorites:['Избранные операции','proFavorites']},
+  home:{assistant:['Финансовый помощник','proAssistant'],daily:['Дневной бюджет','proDaily'],month:['Итоги месяца','proMonthFlow'],trend:['Динамика за полгода','proTrend'],payments:['Ближайшие платежи','proUpcomingV3'],categories:['Категории расходов','proCategories'],budget:['Контроль бюджета','proBudget'],recent:['Последние операции','proRecent'],favorites:['Избранные операции','proFavorites'],capital:['Капитал и накопления','proCapitalHome']},
   plans:{goals:['Цели накоплений','proSavingsV3'],recurring:['Регулярные расходы','proRecurringV3'],credit:['Кредитный центр','proCreditCenter'],calendar:['Финансовый календарь','proCalendarV3'],fact:['План и факт','proPlanFact'],forecast:['Финансовый навигатор','proForecast30'],payments:['Ближайшие платежи','proPlanPayments'],daily:['Бюджет до поступления','proDailyPlan'],simulator:['Симулятор покупки','proSimulator'],debts:['Кредиты и займы','proDebtBlock'],loan:['Кредитный калькулятор','proLoanCalc'],lines:['Кредитные карты и линии','proCreditLines']}
 };
 let widgetScreen='home',widgetSection='overview',widgetReturnFocus=null,widgetDragCancel=null;
@@ -4843,12 +5140,12 @@ function renderRecoveryCopies(){
   $('backupCheckpointStatus').textContent=checkpoint?'Операций в предыдущем сохранении: '+checkpoint.count+'.':'Предыдущее сохранение пока недоступно.';
   box.innerHTML=copies.length?'<details><summary>Локальные страховочные копии · '+copies.length+'</summary><p class="pro-caption">Это полные состояния базы, а не отдельные операции. Сначала выгрузи текущую копию, если хочешь сохранить последние изменения.</p>'+copies.map((r,i)=>'<div class="v3-goal"><div class="pro-row"><span>'+esc(labels[r.suffix])+'</span><strong>'+r.count+' оп.</strong></div><div class="v3-ledger-actions"><button type="button" class="pro-switch" data-copy-export="'+i+'">Выгрузить JSON</button><button type="button" class="pro-switch" data-copy-restore="'+i+'">Восстановить</button></div></div>').join('')+'</details>':'<p class="pro-caption">Страховочные копии появятся после изменений.</p>';
   box.querySelectorAll('[data-copy-export]').forEach(el=>el.onclick=()=>{
-    const r=copies[Number(el.dataset.copyExport)];download('kassa-'+r.suffix.slice(1)+'-'+proISO(new Date())+'.json',r.raw,'application/json');
+    const r=copies[Number(el.dataset.copyExport)];exportState('kassa-'+r.suffix.slice(1)+'-'+proISO(new Date()),r.raw);
   });
   box.querySelectorAll('[data-copy-restore]').forEach(el=>el.onclick=()=>{
     const r=copies[Number(el.dataset.copyRestore)];
     if(!confirm('Восстановить состояние «'+labels[r.suffix]+'»? Текущая база будет заменена полностью. Операций в копии: '+r.count+'.'))return;
-    try{const next=load(r.raw);storage.replace(next);DB=next;applyTheme();applyAllSecs();render();}catch(e){alert('Восстановление не выполнено: '+e.message);}
+    try{const next=load(r.raw,storageBackend?.detachedPhotos===true);storage.replace(next);DB=next;applyTheme();applyAllSecs();render();}catch(e){alert('Восстановление не выполнено: '+e.message);}
   });
 }
 function openMore(key='menu'){moreSection=key;viewMode='set';render();proScrollTop();}
@@ -4929,7 +5226,7 @@ function renderSettings(){
   window.proRefreshReminders();
   renderMoreNavigation();
   if(moreSection==='bank')renderCategoryRules();
-  if(moreSection==='data')renderRecoveryCopies();
+  if(moreSection==='data'){renderRecoveryCopies();refreshStoragePanel();}
   window.proRefreshSecurity();
   const native=window.KassaAndroid;
   let familyUpdates=false;
@@ -5005,7 +5302,7 @@ if (!window.KassaAndroid && 'serviceWorker' in navigator){
 // ============ СТАРТ ============
 function switchDemo(enable){if(storageDirty&&!confirm('Есть несохранённые изменения. Выгрузи черновик перед переключением. Продолжить без сохранения?'))return;const url=new URL(location.href);if(enable)url.searchParams.set('demo','1');else url.searchParams.delete('demo');location.href=url.href;}
 $('proDemoBadge').hidden=!DEMO_MODE;$('proDemoBadge').onclick=()=>switchDemo(false);
-$('storageDraft').onclick=()=>download('kassa-unsaved-'+proISO(new Date())+'.json',JSON.stringify(DB,null,2),'application/json');
+$('storageDraft').onclick=()=>exportState('kassa-unsaved-'+proISO(new Date()),JSON.stringify(DB));
 $('storageRetry').onclick=()=>{if(save())render();};
 $('storageReload').onclick=()=>{if(confirm('Перезагрузить сохранённую базу? Несохранённые изменения в этом окне будут потеряны. Сначала выгрузи черновик.'))location.reload();};
 window.addEventListener('beforeunload',event=>{if(storageDirty){event.preventDefault();event.returnValue='';}});
@@ -5026,7 +5323,7 @@ window.proHandleNativeAction=action=>{
   setExpressType(action,true);
   $('amount').focus({preventScroll:true});
 };
-save(); // сохраняем результат миграции
+if(!storageBackend.detachedPhotos||storage.initialValue()!==JSON.stringify(DB))save(); // сохраняем результат миграции
 const now0 = new Date();
 viewYear = now0.getFullYear(); viewMonth = now0.getMonth();
 applyTheme();

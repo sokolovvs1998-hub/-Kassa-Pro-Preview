@@ -32,6 +32,7 @@
     return {payment,interest:normal.interest,extraInterest:faster.interest,saved:Math.max(0,normal.interest-faster.interest),months:faster.count,shorter:months-faster.count};
   }
   function walletFlow(t){
+    if(t.type==='adjust')return t.acc?0:t.delta;
     if(t.type==='move')return 0;
     if(t.type==='inc')return t.dst?0:t.sum;
     if(t.type==='exp')return t.src?0:-t.sum;
@@ -49,6 +50,7 @@
         if(t.to===id)return s+movementAmount(t,'to');
         return s;
       }
+      if(t.type==='adjust')return t.acc===id?s+t.delta:s;
       if(t.acc===id)s+=((t.type==='save'||t.type==='invest')?movementAmount(t,'to'):-movementAmount(t,'from'));
       if((t.type==='save'||t.type==='invest')&&t.src===id)s-=movementAmount(t,'from');
       if((t.type==='take'||t.type==='divest')&&t.dst===id)s+=movementAmount(t,'to');
@@ -93,7 +95,7 @@
     }
     throw Error('Проверь '+label+'. Пример суммы: 12 345,67.');
   }
-  function checkBackup(input){
+  function checkBackup(input,allowPhotoRefs=false){
     const data=Array.isArray(input)?{txs:input}:input;
     const record=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
     const id=x=>typeof x==='string'&&x.trim().length>0;
@@ -111,10 +113,24 @@
       accounts.add(a.id);
     }
     for(const t of data.txs){
-      if(!record(t)||!id(t.id)||ids.has(t.id)||!['inc','exp','save','take','invest','divest','move'].includes(t.type)||!Number.isFinite(t.sum)||t.sum<0)throw Error('Неверная или повторная операция');
+      if(!record(t)||!id(t.id)||ids.has(t.id)||!['inc','exp','save','take','invest','divest','move','adjust'].includes(t.type)||!Number.isFinite(t.sum)||t.sum<0)throw Error('Неверная или повторная операция');
       const d=new Date(t.date+'T00:00:00Z');
       if(typeof t.date!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(t.date)||!Number.isFinite(d.getTime())||d.toISOString().slice(0,10)!==t.date)throw Error('Неверная дата операции');
       ids.add(t.id);
+      if(t.type==='adjust'&&(!Number.isFinite(t.delta)||!t.delta||!t.sum||!id(t.currency)))throw Error('Неверная корректировка остатка');
+      if(t.split!==undefined){
+        if(t.type!=='exp'||!Array.isArray(t.split)||t.split.length<2||
+          t.split.some(p=>!p||!id(p.cat)||!Number.isFinite(p.sum)||p.sum<=0||Math.round(p.sum*100)/100!==p.sum)||
+          new Set(t.split.map(p=>p.cat)).size!==t.split.length||
+          t.split.reduce((s,p)=>s+Math.round(p.sum*100),0)!==Math.round(t.sum*100))throw Error('Проверь категории и сумму распределения');
+      }
+      if(t.smartScan!==undefined){
+        const a=t.smartScan;
+        if(!record(a)||t.type!=='exp'||!Array.isArray(a.items)||a.items.some(p=>!record(p)))throw Error('Повреждены данные чека');
+        if(Object.hasOwn(a,'photoRef')){
+          if(!allowPhotoRefs||Object.hasOwn(a,'photo')||typeof a.photoRef!=='string'||!/^[0-9a-f]{64}$/.test(a.photoRef)||typeof a.checksum!=='string'||!/^[0-9a-f]{1,8}$/.test(a.checksum))throw Error('Недопустимая ссылка на фото чека');
+        }else if((a.photo||a.checksum)&&(!/^data:image\/jpeg;base64,[A-Za-z0-9+/]+=*$/.test(a.photo)||photoChecksum(a.photo)!==a.checksum))throw Error('Повреждено фото чека');
+      }
       for(const k of ['acc','to','src','dst'])if(t[k]&&!accounts.has(t[k]))throw Error('Не найден счёт операции');
       if(t.type==='move'&&(!accounts.has(t.acc)||!accounts.has(t.to)||t.acc===t.to))throw Error('Неверный перевод');
       if(t.exchange!==undefined){
@@ -126,8 +142,58 @@
     }
     return data;
   }
+  // A fiscal QR contains no shop name, product list or payment method.
+  function parseFiscalReceipt(raw){
+    if(typeof raw!=='string'||raw.length>512)throw Error('Это не QR-код кассового чека');
+    const parts=raw.trim().split('&'),values=Object.create(null);
+    if(parts.length!==6)throw Error('Нужны шесть реквизитов кассового QR-кода');
+    for(const part of parts){
+      const m=/^(t|s|fn|i|fp|n)=([0-9T.]+)$/.exec(part);
+      if(!m||Object.prototype.hasOwnProperty.call(values,m[1]))throw Error('Некорректный кассовый QR-код');
+      values[m[1]]=m[2];
+    }
+    const t=/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})?$/.exec(values.t||'');
+    if(!t)throw Error('Некорректная дата чека');
+    const date=t[1]+'-'+t[2]+'-'+t[3],d=new Date(date+'T00:00:00Z');
+    if(!Number.isFinite(d.getTime())||d.toISOString().slice(0,10)!==date||Number(t[4])>23||Number(t[5])>59||(t[6]&&Number(t[6])>59))throw Error('Некорректная дата или время чека');
+    if(!/^\d{1,12}\.\d{2}$/.test(values.s||'')||Number(values.s)<=0)throw Error('Некорректная сумма чека');
+    if(!/^\d{1,20}$/.test(values.fn||'')||! /^(?:[1-9]\d{0,14})$/.test(values.i||'')||! /^(?:0|[1-9]\d{0,19})$/.test(values.fp||'')||! /^[1-4]$/.test(values.n||''))throw Error('Некорректные фискальные реквизиты');
+    return {date,time:t[4]+':'+t[5]+(t[6]?':'+t[6]:''),amount:Number(values.s),kind:Number(values.n),key:[values.fn,values.i,values.fp].join(':'),qr:['t','s','fn','i','fp','n'].map(k=>k+'='+values[k]).join('&')};
+  }
+  function receiptAlreadyRecorded(txs,receipt,exceptId=null){
+    return txs.some(t=>{
+      if(t.id===exceptId||typeof t.receiptQr!=='string')return false;
+      try{return parseFiscalReceipt(t.receiptQr).key===receipt.key;}catch(e){return false;}
+    });
+  }
+  function reconcileBalance(expected,actual){
+    if(!Number.isFinite(expected)||typeof actual!=='string'||! /^-?\d{1,12}(?:[.,]\d{1,2})?$/.test(actual.trim().replace(/\s/g,'')))throw Error('Введи фактический остаток, до двух знаков после запятой');
+    const value=Number(actual.trim().replace(/\s/g,'').replace(',','.')),difference=Math.round((value-expected)*100)/100;
+    return {actual:value,difference,matched:difference===0};
+  }
   function validateBackup(input){
     return JSON.parse(JSON.stringify(checkBackup(input)));
+  }
+  // Internal reference-bearing snapshots are not portable backups.
+  // Native storage must additionally verify the referenced BLOBs.
+  function validateLocalSnapshot(input){
+    return JSON.parse(JSON.stringify(checkBackup(input,true)));
+  }
+  function portableBackup(input,readPhoto){
+    const data=validateLocalSnapshot(input),cache=new Map();
+    for(const tx of data.txs){
+      const scan=tx.smartScan;
+      if(!scan||!Object.hasOwn(scan,'photoRef'))continue;
+      if(typeof readPhoto!=='function')throw Error('Хранилище фотографий недоступно');
+      const key=scan.photoRef+':'+scan.checksum;
+      if(!cache.has(key)){
+        const photo=readPhoto(scan.photoRef,scan.checksum);
+        if(typeof photo!=='string'||!/^data:image\/jpeg;base64,[A-Za-z0-9+/]+=*$/.test(photo)||photoChecksum(photo)!==scan.checksum)throw Error('Не удалось восстановить фото чека');
+        cache.set(key,photo);
+      }
+      scan.photo=cache.get(key);delete scan.photoRef;
+    }
+    return validateBackup(data);
   }
   function dashboardOverview(balances,simple,debts,creditLines,events){
     const showCapital=!simple&&!balances.past&&!balances.future;
@@ -141,14 +207,23 @@
     const valid=Array.isArray(saved)?saved.filter(k=>defaults.includes(k)):[];
     return [...new Set([...valid,...defaults])];
   }
+  // Category projections never enter the ledger or account balances.
+  function categoryRows(rows){
+    return rows.some(t=>t.split)?rows.flatMap(t=>t.split?t.split.map(p=>({...t,cat:p.cat,sum:p.sum,split:undefined,partOf:t.sum})):t):rows;
+  }
+  function photoChecksum(data){
+    let hash=2166136261;
+    for(let i=0;i<data.length;i++)hash=Math.imul(hash^data.charCodeAt(i),16777619);
+    return (hash>>>0).toString(16);
+  }
   function historyView(txs,{type='all',account='',category=null,query='',label=t=>t.cat||'',via=()=>''}={}){
     const norm=s=>String(s??'').toLocaleLowerCase('ru-RU').replace(/ё/g,'е');
     const q=norm(query).trim(),num=q.replace(/\s/g,'').replace(',','.');
-    const matches=txs.filter(t=>{
+    const matches=(category===null?txs:categoryRows(txs)).filter(t=>{
       if(type!=='all'&&(type==='transfer'?!['save','take','invest','divest','move'].includes(t.type):t.type!==type))return false;
       if(category!==null&&(t.cat||'Без категории')!==category)return false;
       if(account==='@wallet'){
-        if(t.type==='move'||(t.type==='inc'&&t.dst)||(t.type==='exp'&&t.src))return false;
+        if(t.type==='move'||t.src||t.dst||(t.type==='adjust'&&t.acc))return false;
       }else if(account&&![t.acc,t.to,t.src,t.dst].includes(account))return false;
       if(!q)return true;
       return [label(t),via(t),t.note,t.cat,t.date].some(v=>norm(v).includes(q))||String(t.sum).includes(num);
@@ -224,7 +299,7 @@
   }
   function expenseBreakdown(txs){
     const map=new Map();let total=0;
-    for(const t of txs){if(t.type!=='exp')continue;const category=t.cat||'Без категории';const amount=Number(t.sum);if(!Number.isFinite(amount)||amount<=0)continue;const row=map.get(category)||{category,amount:0,count:0};row.amount+=amount;row.count++;map.set(category,row);total+=amount;}
+    for(const t of categoryRows(txs)){if(t.type!=='exp')continue;const category=t.cat||'Без категории';const amount=Number(t.sum);if(!Number.isFinite(amount)||amount<=0)continue;const row=map.get(category)||{category,amount:0,count:0};row.amount+=amount;row.count++;map.set(category,row);total+=amount;}
     const rows=[...map.values()].sort((a,b)=>b.amount-a.amount||a.category.localeCompare(b.category,'ru')).map(r=>({...r,share:total?r.amount/total*100:0}));
     return {total,rows};
   }
@@ -234,7 +309,7 @@
     const deficit=(p.points||[]).find(x=>x.balance<0);
     if(deficit)out.push({id:'forecast',level:'warn',amount:-deficit.balance,day:deficit.day});
     const cats=new Map();
-    for(const t of txs)if(t.date<=today&&t.date.slice(0,7)===today.slice(0,7)&&t.type==='exp')cats.set(t.cat||'Без категории',(cats.get(t.cat||'Без категории')||0)+t.sum);
+    for(const t of categoryRows(txs))if(t.date<=today&&t.date.slice(0,7)===today.slice(0,7)&&t.type==='exp')cats.set(t.cat||'Без категории',(cats.get(t.cat||'Без категории')||0)+t.sum);
     const exceeded=[...cats].map(([category,spent])=>({category,amount:spent-Number(budgets[category]),limit:Number(budgets[category])})).filter(x=>x.limit>0&&x.amount>0).sort((a,b)=>b.amount-a.amount);
     for(const x of exceeded.slice(0,2))out.push({id:'limit',level:'warn',...x});
     if(!p.next)out.push({id:'no-income',level:'info'});
@@ -327,7 +402,7 @@
       if(!valid(r.from)||!valid(r.to)||r.from>r.to||!valid(today))throw Error('Проверь даты периода');
       const to=r.to>today?today:r.to;
       let income=0,expense=0,count=0;const categories=new Map();
-      for(const t of txs){if(t.date<r.from||t.date>to)continue;if(t.type==='inc'){income+=t.sum;count++;}else if(t.type==='exp'){expense+=t.sum;count++;const cat=t.cat||'Без категории';categories.set(cat,(categories.get(cat)||0)+t.sum);}}
+      for(const t of txs){if(t.date<r.from||t.date>to)continue;if(t.type==='inc'){income+=t.sum;count++;}else if(t.type==='exp'){expense+=t.sum;count++;for(const p of t.split||[t]){const cat=p.cat||'Без категории';categories.set(cat,(categories.get(cat)||0)+p.sum);}}}
       return {income,expense,net:income-expense,count,categories,days:Math.max(0,Math.round((Date.parse(to)-Date.parse(r.from))/86400000)+1)};
     };
     const a=period(current),b=period(previous);
@@ -373,13 +448,13 @@
   function widgetLayout(settings,simple,screen,context={}){
     const mode=simple?'simple':'pro',home=screen==='home';
     const debts=Array.isArray(settings.proDebts)?settings.proDebts:[],lines=Array.isArray(settings.proCreditLines)?settings.proCreditLines:[];
-    const defs=home?(simple?['month','payments','recent','assistant','categories','daily','trend','budget','favorites']:['assistant','daily','month','trend','payments','categories','budget','recent','favorites']):(simple?['calendar','payments','goals','recurring','fact','forecast','daily','simulator','credit','debts','lines','loan']:['credit','calendar','goals','recurring','fact','forecast','payments','daily','simulator','debts','loan','lines']);
+    const defs=home?(simple?['month','categories','payments','recent','assistant','daily','trend','budget','favorites','capital']:['month','categories','payments','daily','recent','assistant','trend','budget','favorites','capital']):(simple?['calendar','payments','goals','recurring','fact','forecast','daily','simulator','credit','debts','lines','loan']:['credit','calendar','goals','recurring','fact','forecast','payments','daily','simulator','debts','loan','lines']);
     const saved=(home?settings.proWidgetOrder:settings.proPlanWidgetOrder)?.[mode];
     const order=[...new Set([...(Array.isArray(saved)?saved.filter(k=>defs.includes(k)):[]),...defs])];
     const prefs=settings.proWidgetVisibility?.[mode]?.[screen]||{};
     const legacy={categories:'category',recent:'recent',budget:'budget',assistant:'assistant'};
     return order.map(key=>{
-      let auto=home?(!simple||!['daily','trend','categories','budget'].includes(key)):(!simple||['calendar','payments','goals'].includes(key));
+      let auto=home?(!simple||!['daily','trend','budget'].includes(key)):(!simple||['calendar','payments','goals'].includes(key));
       if(home&&legacy[key]&&settings.proWidgets?.[legacy[key]]&&!Object.prototype.hasOwnProperty.call(prefs,key))auto=false;
       if(!home&&['credit','debts','lines','loan'].includes(key)){
         auto=!simple&&(key==='credit'?debts.length+lines.length>0:key==='lines'?lines.length>0:debts.some(d=>Number(d.balance)>0));
@@ -486,7 +561,7 @@
     const matches=txs.filter(t=>selected.has(t.id));
     if(matches.length!==selected.size||matches.some(t=>t.type!==type))throw Error('Выбор изменился: обнови список');
     let changed=0;
-    const rows=txs.map(t=>{if(!selected.has(t.id)||t.cat===category)return t;changed++;return {...t,cat:category};});
+    const rows=txs.map(t=>{if(selected.has(t.id)&&t.split)throw Error('Измени распределение в самом чеке');if(!selected.has(t.id)||t.cat===category)return t;changed++;return {...t,cat:category};});
     return {rows,changed};
   }
   function updateCategoryRule(rules,key,category){
@@ -497,7 +572,7 @@
   function transferCandidates(txs){
     const groups=new Map();
     for(const t of txs){
-      if(!['inc','exp'].includes(t.type)||!t.bank||t.fx||t.planId||!Number.isFinite(t.sum)||t.sum<=0||!validISODate(t.date)||!(/перевод|transfer|сбп|между счет/i.test(t.note||'')))continue;
+      if(!['inc','exp'].includes(t.type)||!t.bank||t.fx||t.split||t.smartScan||t.receiptQr||t.planId||!Number.isFinite(t.sum)||t.sum<=0||!validISODate(t.date)||!(/перевод|transfer|сбп|между счет/i.test(t.note||'')))continue;
       if(t.type==='inc'&&!t.dst||t.type==='exp'&&!t.src)continue;
       const key=JSON.stringify([t.date,Math.round(t.sum*100)]);
       if(!groups.has(key))groups.set(key,{inc:[],exp:[]});
@@ -715,13 +790,33 @@
     count('bank-ref','Повторяющиеся банковские идентификаторы', [...refs.values()].reduce((n,v)=>n+Math.max(0,v-1),0));
     return {findings,operations:rows.length,accounts:accounts.length,plans:(db.plans||[]).length};
   }
-  function recoveryCheckpoint(previous,next){
+  function recoveryCheckpoint(previous,next,allowPhotoRefs=false){
     if(typeof previous!=='string'||previous===next)return null;
-    try{checkBackup(JSON.parse(previous));return previous;}catch(e){return null;}
+    try{checkBackup(JSON.parse(previous),allowPhotoRefs);return previous;}catch(e){return null;}
   }
   function createStorageAdapter(storage,key){
     const read=()=>storage.getItem(key),checkpoint=()=>storage.getItem(key+'_last_good');
     let expected=read();
+    const detached=storage.detachedPhotos===true&&typeof storage.transactCommitted==='function';
+    const validate=detached?validateLocalSnapshot:validateBackup;
+    function commit(apply,db,next){
+      if(detached){
+        const committed=storage.transactCommitted(apply);
+        // Use the exact CAS result, never a second read that might see another writer.
+        const saved=committed.getItem(key);
+        if(saved!==next){
+          const parsed=checkBackup(JSON.parse(saved),true);
+          // Native detachment may reserialize the entire live slot.
+          for(const k of Object.keys(db))if(!Object.hasOwn(parsed,k))delete db[k];
+          Object.defineProperties(db,Object.getOwnPropertyDescriptors(parsed));
+        }
+        expected=saved;
+        return committed.result;
+      }
+      const result=typeof storage.transact==='function'?storage.transact(apply):apply(storage);
+      expected=next;
+      return result;
+    }
     function check(raw){
       if(raw!==expected){const error=Error('База изменилась в другом окне. Сохрани черновик и перезагрузи приложение.');error.code='STALE_STORAGE';throw error;}
     }
@@ -731,8 +826,8 @@
       const apply=draft=>{
         const previous=draft.getItem(key);check(previous);
         if(previous===next)return {saved:true,changed:false,checkpointSaved:false};
-        checkBackup(JSON.parse(next));
-        const copy=recoveryCheckpoint(previous,next);
+        checkBackup(JSON.parse(next),detached);
+        const copy=recoveryCheckpoint(previous,next,detached);
         draft.setItem(key,next);
         let checkpointSaved=false;
         if(copy!==null){
@@ -741,8 +836,7 @@
         }
         return {saved:true,changed:true,checkpointSaved};
       };
-      const result=typeof storage.transact==='function'?storage.transact(apply):apply(storage);
-      expected=next;return result;
+      return commit(apply,db,next);
     }
     function recoveryCopies(){
       const suffixes=['_last_good','_before_restore','_before_transfer','_before_bank_import'];
@@ -750,7 +844,7 @@
       const values=storage.getItems?storage.getItems(keys):keys.map(k=>storage.getItem(k));
       return values.flatMap((raw,i)=>{
         if(raw===null)return [];
-        try{return [{suffix:suffixes[i],raw,count:checkBackup(JSON.parse(raw)).txs.length}];}
+        try{return [{suffix:suffixes[i],raw,count:checkBackup(JSON.parse(raw),detached).txs.length}];}
         catch(e){return [];}
       });
     }
@@ -760,22 +854,20 @@
     }
     function replace(db){return guardedBatch(db,'_before_restore');}
     function reset(db){
-      const next=JSON.stringify(validateBackup(db));
+      const next=JSON.stringify(validate(db));
       const apply=draft=>{check(draft.getItem(key));draft.setItem(key,next);for(const suffix of ['_last_good','_before_restore','_before_transfer','_before_bank_import'])draft.removeItem(key+suffix);};
-      if(typeof storage.transact==='function')storage.transact(apply);
-      else apply(storage);
-      expected=next;
+      commit(apply,db,next);
     }
     function guardedBatch(db,suffix='_before_bank_import'){
       if(!['_before_bank_import','_before_transfer','_before_restore'].includes(suffix))throw Error('Недопустимый ключ копии');
-      const next=JSON.stringify(validateBackup(db));
+      const next=JSON.stringify(validate(db));
       const apply=draft=>{
         const old=draft.getItem(key);check(old);
         if(old===next)return;
         const slot=key+suffix;
         const previousCopy=draft===storage?draft.getItem(slot):null;
         if(old!==null)draft.setItem(slot,old);
-        const copy=recoveryCheckpoint(old,next);
+        const copy=recoveryCheckpoint(old,next,detached);
         if(draft!==storage&&copy!==null)draft.setItem(key+'_last_good',copy);
         try{draft.setItem(key,next);}
         catch(error){
@@ -788,16 +880,15 @@
         }
         if(draft===storage&&copy!==null){try{draft.setItem(key+'_last_good',copy);}catch(e){}}
       };
-      if(typeof storage.transact==='function')storage.transact(apply);else apply(storage);
-      expected=next;
+      commit(apply,db,next);
     }
     const importBatch=db=>guardedBatch(db,'_before_bank_import');
-    return Object.freeze({read,checkpoint,save,replace,reset,safetyCopy,importBatch,guardedBatch,recoveryCopies,isCurrent});
+    return Object.freeze({initialValue:()=>expected,read,checkpoint,save,replace,reset,safetyCopy,importBatch,guardedBatch,recoveryCopies,isCurrent});
   }
   function transactionIndex(rows,today){
     const months=new Map(),actual=[];
     for(const t of rows){const key=t.date.slice(0,7);if(!months.has(key))months.set(key,[]);months.get(key).push(t);if(t.date<=today)actual.push(t);}
     return {actual,month(year,month){return months.get(String(year).padStart(4,'0')+'-'+String(month+1).padStart(2,'0'))||[];}};
   }
-  return Object.freeze({monthSummary,calculateLoan,prepaymentScenarios,walletFlow,accountDelta,movementAmount,rankCategories,expressPreferences,parseAccountAmount,validateBackup,dashboardOverview,normalizeWidgetOrder,historyView,ledgerScope,ledgerPage,encodeCsv,csvRecords,detectBankCsv,expenseBreakdown,financeInsights,loanSchedule,forecastCalendar,cashNavigator,simulateCash,creditOverview,comparePeriods,periodReport,financialReport,storageKey,demoDatabase,widgetLayout,reorderWidgetGroup,cashAllocation,favoriteTemplates,savingsGoal,recurringExpenses,recurringKey,recurringStatus,planOccurrenceDone,reviewImport,categoryRule,bulkCategory,updateCategoryRule,transferCandidates,mergeTransfer,splitTransfer,spendingChanges,hasInvestmentValue,markInvestment,investmentStats,capitalSnapshot,capitalHistory,recordCapitalSnapshot,loanDetails,recordLoanPayment,creditReminders,creditForecastEvents,isEncryptedBackup,backupEnvelope,encryptBackup,decryptBackup,recoveryCheckpoint,dataAudit,createStorageAdapter,transactionIndex});
+  return Object.freeze({categoryRows,photoChecksum,parseFiscalReceipt,receiptAlreadyRecorded,reconcileBalance,validateLocalSnapshot,portableBackup,monthSummary,calculateLoan,prepaymentScenarios,walletFlow,accountDelta,movementAmount,rankCategories,expressPreferences,parseAccountAmount,validateBackup,dashboardOverview,normalizeWidgetOrder,historyView,ledgerScope,ledgerPage,encodeCsv,csvRecords,detectBankCsv,expenseBreakdown,financeInsights,loanSchedule,forecastCalendar,cashNavigator,simulateCash,creditOverview,comparePeriods,periodReport,financialReport,storageKey,demoDatabase,widgetLayout,reorderWidgetGroup,cashAllocation,favoriteTemplates,savingsGoal,recurringExpenses,recurringKey,recurringStatus,planOccurrenceDone,reviewImport,categoryRule,bulkCategory,updateCategoryRule,transferCandidates,mergeTransfer,splitTransfer,spendingChanges,hasInvestmentValue,markInvestment,investmentStats,capitalSnapshot,capitalHistory,recordCapitalSnapshot,loanDetails,recordLoanPayment,creditReminders,creditForecastEvents,isEncryptedBackup,backupEnvelope,encryptBackup,decryptBackup,recoveryCheckpoint,dataAudit,createStorageAdapter,transactionIndex});
 });

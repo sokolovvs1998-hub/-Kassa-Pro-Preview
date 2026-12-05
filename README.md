@@ -1,3 +1,7 @@
-# Kassa PRO — isolated Studio preview
-Source: 38b19acd17dffa584199ccb88c0e52aad46cad8f
-Synthetic test data only. Do not import real backups. Open with ?demo=1. Stable Kassa and stable APK remain unchanged.
+# КАССА PRO 3.0 RC1 — отдельное превью
+
+Источник приложения [2f46b5147ba6a061b0252a0ae1b7478686cfa2e4](https://github.com/sokolovvs1998-hub/Kassa-Pro/commit/2f46b5147ba6a061b0252a0ae1b7478686cfa2e4).
+
+Превью использует отдельный ключ хранилища и демонстрационные операции. Не импортируйте сюда личную резервную копию.
+
+Русский и английский OCR, QR и PDF запускаются из файлов этого репозитория. Дождитесь окончания первого кэширования перед использованием без сети. Превью служит для проверки интерфейса. Подписанный тестовый APK поставляется артефактом CI основного репозитория.
